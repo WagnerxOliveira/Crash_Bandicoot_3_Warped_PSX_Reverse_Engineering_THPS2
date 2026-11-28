@@ -1,0 +1,47 @@
+================================================================================
+01. MAPA GERAL DE PASTAS, ARQUIVOS E TAMANHOS - BUNDLE CRASH 3 -> THPS2
+================================================================================
+
+Pasta raiz unica e portavel: crash3_thps2_master/
+Pode ser movida ou copiada integralmente para qualquer pasta do projeto THPS2.
+
+ARQUIVOS NA RAIZ DE crash3_thps2_master/:
+  - LEIA_PRIMEIRO_GUIA_COPIA_THPS2.txt   (Guia completo de copia e organizacao)
+  - .gitignore_recomendado_thps2.txt     (Regras Git prontas para projetos THPS2)
+  - verification_report.json             (Relatorio estruturado dos 15 testes)
+
+DETALHAMENTO DE 01_crash_thps2_skater_ready/:
+  01_crash_thps2_skater_ready/01_rigged_skater_unified/ :     15 arquivos |      1,81 MB -> Modelos unificados rigados com 18 ossos (GLB/GLTF/DAE A-Pose e T-Pose, OBJ soldado)
+  01_crash_thps2_skater_ready/02_thps2_rigid_16_body_parts/ :     84 arquivos |      1,85 MB -> 16 partes rigidas soldadas em pivo local + montadas + costura + hierarquia
+  01_crash_thps2_skater_ready/03_textures_psx_and_modern/ :    109 arquivos |      2,27 MB -> Texturas PNG 512/256/128, pura 256, BMP/TGA 256c, PSX .TIM 4bpp/8bpp e Cr10T
+  01_crash_thps2_skater_ready/04_thps2_trick_pose_tests_and_blender/ :      4 arquivos |      0,21 MB -> Demo animada de 6 manobras THPS2, script Blender Z-up e retargeting map
+  01_crash_thps2_skater_ready/05_crash_all_original_animations_and_variants/ :    405 arquivos |     43,60 MB -> 89 animacoes originais SVTX do Cr10G + 35 variantes TGEO do Crash
+  01_crash_thps2_skater_ready/06_crash_sfx_for_thps2/ :     80 arquivos |      1,15 MB -> 79 efeitos sonoros WAV originais do Crash (22.050 Hz mono)
+  01_crash_thps2_skater_ready/07_visual_verification_renders/ :      5 arquivos |      0,39 MB -> Renders de verificacao visual (turntable, partes, T-Pose, manobras, cenario)
+  01_crash_thps2_skater_ready/README_INTEGRACAO_THPS2.md :      1 arquivos |      0,00 MB -> Guia de integracao em Markdown
+  SUBTOTAL 01_crash_thps2_skater_ready/         :    703 arquivos |     51,27 MB
+
+DETALHAMENTO DE 02_extracted_crash3_complete/:
+  02_extracted_crash3_complete/01_disc_raw_iso/ :     99 arquivos |    293,85 MB -> 91 arquivos completos ISO 9660 + setores de sistema LBA 0..22 + disc_manifest.json
+  02_extracted_crash3_complete/02_nsf_chunks_and_entries_raw/ : 201323 arquivos |    144,39 MB -> 42 NSFs/NSDs desempacotados em 2.282 chunks e 14.778 entries brutos
+  02_extracted_crash3_complete/03_textures_tpag/ :   6538 arquivos |    153,30 MB -> 122 paginas TPAG + CLUTs + folhas paletizadas
+  02_extracted_crash3_complete/04_models_3d_objects/ :   4169 arquivos |    122,23 MB -> 1.042 modelos TGEO exportados em GLB e OBJ soldado + PNG (sem dupla COLOR_0)
+  02_extracted_crash3_complete/05_world_geometry_wgeo/ :    480 arquivos |    977,52 MB -> 445 chunks WGEO por fase + 34 cenarios combinados GLB
+  02_extracted_crash3_complete/06_audio_sfx_music_speech/ :   1685 arquivos |     69,85 MB -> 394 ADIO SFX, 166 SDIO falas, 28 MIDI/VH/SEQ e 76 bancos INST
+  02_extracted_crash3_complete/07_scripts_zones_misc/ :    861 arquivos |      4,00 MB -> 113 GOOL, 1.717 ZDAT, 2.006 SLST, 6 VCOL, 18 RAWD, 7 PBAK, 27 VIDO
+  02_extracted_crash3_complete/08_bonus_spyro_demo_dragon/ :     18 arquivos |     65,37 MB -> Demo secreta do Spyro (SPYRO.EXE, 12 slots WAD + sub-WADs, 3 WAVs CD-XA)
+  SUBTOTAL 02_extracted_crash3_complete/       : 215173 arquivos |  1.830,50 MB
+
+DETALHAMENTO DE 03_tools_portaveis/:
+  03_tools_portaveis/                           :     14 arquivos |      0,60 MB -> Scripts portaveis de extracao, build THPS2, docs e testes
+
+DETALHAMENTO DE 00_especificacoes_cirurgicas_txt/:
+  - crash_cr10g_surgical_master_data.json       (Base JSON exata: 305 verts, 574 tris, 18 ossos, matrizes, costuras)
+  - 01_MAPA_GERAL_DE_PASTAS_E_ARQUIVOS.txt
+  - 02_ESQUELETO_18_OSSOS_E_CONVERSAO_COORDENADAS_THPS2.txt
+  - 03_16_PARTES_RIGIDAS_PIVOS_BBOX_E_COSTURAS.txt
+  - 04_TEXTURAS_UV_TIM_CLUT_VRAM_SPEC.txt
+  - 05_ANIMACOES_CR10G_E_VARIANTES_CRASH.txt
+  - 06_AUDIO_SFX_CRASH_E_DISCO_COMPLETO.txt
+  - 07_GUIA_MODIFICACOES_FUTURAS_THPS2.txt
+  - RELATORIO_TESTES_INTEGRIDADE.txt            (Gerado ao executar verify_bundle_integrity.py)

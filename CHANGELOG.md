@@ -1,0 +1,21 @@
+# Changelog — Engenharia Reversa Crash Bandicoot 3 (PS1) -> THPS2
+
+## [v1.3.0] — Publicação GitHub, Documentação Completa & Web Showcase Interativo
+- Estruturado repositório público portável [`Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2`](https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2) livre de binários comerciais protegidos (`.bin`, `.cue`, `.nsf`, `.glb`).
+- Adicionada série documental completa `Docs/00_..09_.md`, `HISTORIA_E_ENGENHARIA_DO_PROJETO.md`, `CHANGELOG.md` e `README.md` detalhando **para que serve cada arquivo** do repositório.
+- Gerada telemetria real de execução Windows em [`Specs_And_Reports/pc_memory_telemetry.json`](Specs_And_Reports/pc_memory_telemetry.json) via `tracemalloc` + Win32 `psapi!GetProcessMemoryInfo` (corrigindo ponteiros 64-bit `GetCurrentProcess`/`GetProcessMemoryInfo` no `ctypes`).
+- Geradas 12 pranchas visuais reais (`01_`..`12_*.png`), corrigindo `WF10G` para `Cd1cG` (Crash + Baby-T), caminho `instruments_inst/` e janela FFT de maior RMS em `12_audio_spu_xa_waveforms.png`.
+- Publicado site estático interativo em `/index.html` e **GitHub Pages** com Laboratório Interativo de Memória do PC (estágios medidos), Inspetor de `18` Ossos / `16` Partes Rígidas, Explorador pesquisável e Galeria Lightbox.
+
+## [v1.2.0] — Auditoria Cirúrgica 15/15 PASS & Documentação THPS2 Portável
+- Removidos `100%` dos caminhos absolutos fixos nos scripts Python, JSONs, OBJs e guias `.txt` (`T01_portability_no_hardcoded_paths: PASS`, `executed_from_external_cwd: true`).
+- Gerados `11` guias e manifestos técnicos em `Specs_And_Reports/` e validador completo `Tools/verify_bundle_integrity.py` validando `215.902` arquivos do pacote local sem erros (`summary: "15/15 PASS"`).
+
+## [v1.1.0] — Pipeline Skatista Crash Bandicoot -> THPS2
+- Mapeado esqueleto completo de `18` ossos + Inverse Bind Matrices (`err < 1e-4`), geradas versões A-Pose e T-Pose em `170 cm`, `115 cm` e `70 in` THPS2 nativo (`.glb`, `.gltf`, `.dae`, `.obj`).
+- Implementada soldagem rígida das `16` partes anatômicas (`max = 138 <= 255` vértices por parte) com `145` pares de costura (`distancia_max = 1,41e-06 m`) e script Blender Z-up (`(px, -pz, py)`).
+- Exportação dupla de texturas modernas (`512/256/128 PNG`, `BMP/TGA 256 cores`) e PlayStation `.TIM` (`8bpp` e `4bpp`) com round-trip binário validado.
+
+## [v1.0.0] — Extração Integral do CD-ROM `SCUS-94244`
+- Implementado leitor ISO-9660 + setores RAW `2.352 B` extraindo `91` arquivos do disco (incluindo demo oculta de *Spyro*: `SPYRO.EXE`, `12` slots `WAD.WAD`, `3` canais XA `CDEMO.STR`).
+- Implementado extrator completo de `42` `.NSF` (`2.282` chunks / `14.778` entries), `122` páginas `TPAG` (`5.927` folhas), áudio (`394` ADIO, `166` SDIO, `76` INST, `28` MIDI) e `1.042` `TGEO` + `445` `WGEO` (`34` fases combinadas) com remoção cirúrgica do bug `COLOR_0`.

@@ -1,0 +1,138 @@
+{
+  "host_os": "Windows 64-bit x86-64 (Python 3.14 + NumPy)",
+  "process_end_memory": {
+    "working_set_bytes": 71475200,
+    "peak_working_set_bytes": 76922880,
+    "private_bytes": 263204864,
+    "page_faults": 44418
+  },
+  "exact_struct_footprints_bytes": {
+    "cr10g_305_verts_f64_bytes": 7320,
+    "cr10g_1722_corner_pos_f32_bytes": 20664,
+    "cr10g_1722_normals_f32_bytes": 20664,
+    "cr10g_1722_uv_f32_bytes": 13776,
+    "cr10g_1722_joints_u16_bytes": 13776,
+    "cr10g_1722_weights_f32_bytes": 27552,
+    "cr10g_indices_u32_bytes": 6888,
+    "total_gpu_vbo_ibo_bytes": 103320,
+    "bone_matrices_18x_mat4_f32_bytes": 1152,
+    "atlas_512_rgba_gpu_bytes": 1048576,
+    "software_zbuffer_480x520_f64_bytes": 1996800,
+    "software_framebuffer_480x520_rgb_bytes": 748800,
+    "psx_tpag_page_bytes": 65536,
+    "psx_ram_total_bytes": 2097152,
+    "psx_vram_total_bytes": 1048576,
+    "psx_spu_ram_bytes": 524288,
+    "psx_scratchpad_bytes": 1024
+  },
+  "measured_stages": [
+    {
+      "stage": "Stage 1: ISO 9660 + 256 Setores MODE2/2352 (602 KB)",
+      "ps1_counterpart": "CD-ROM Controller + 2 MB RAM (DMA 300 KB/s)",
+      "duration_ms": 6.025,
+      "python_heap_retained_bytes": 38173,
+      "python_heap_peak_bytes": 771809,
+      "win32_working_set_before_bytes": 34582528,
+      "win32_working_set_after_bytes": 34615296,
+      "win32_working_set_delta_bytes": 32768,
+      "win32_private_delta_bytes": -86016,
+      "win32_page_faults_delta": 190
+    },
+    {
+      "stage": "Stage 1B: Index JSON 42 NSFs / 14.778 Entries",
+      "ps1_counterpart": "NSD Header + Paging de 64 KB em KSEG0",
+      "duration_ms": 385.355,
+      "python_heap_retained_bytes": 14043,
+      "python_heap_peak_bytes": 21821282,
+      "win32_working_set_before_bytes": 34619392,
+      "win32_working_set_after_bytes": 36491264,
+      "win32_working_set_delta_bytes": 1871872,
+      "win32_private_delta_bytes": 3067904,
+      "win32_page_faults_delta": 17363
+    },
+    {
+      "stage": "Stage 2: TPAG 64 KB Zero-Copy + CLUT ABGR1555 -> RGBA",
+      "ps1_counterpart": "1 MB VRAM Framebuffer/Texture Cache (1024x512x16-bit)",
+      "duration_ms": 2.025,
+      "python_heap_retained_bytes": 334171,
+      "python_heap_peak_bytes": 761081,
+      "win32_working_set_before_bytes": 36491264,
+      "win32_working_set_after_bytes": 38543360,
+      "win32_working_set_delta_bytes": 2052096,
+      "win32_private_delta_bytes": 1736704,
+      "win32_page_faults_delta": 502
+    },
+    {
+      "stage": "Stage 2B: Decoder SPU ADPCM (512 blocos -> int16 PCM)",
+      "ps1_counterpart": "512 KB SPU Sound RAM + 24 vozes ADPCM hardware",
+      "duration_ms": 107.341,
+      "python_heap_retained_bytes": 7774,
+      "python_heap_peak_bytes": 308256,
+      "win32_working_set_before_bytes": 38543360,
+      "win32_working_set_after_bytes": 38854656,
+      "win32_working_set_delta_bytes": 311296,
+      "win32_private_delta_bytes": 49152,
+      "win32_page_faults_delta": 76
+    },
+    {
+      "stage": "Stage 3A: Bitstream TGEO+SVTX Cr10G (305 verts / 574 tris)",
+      "ps1_counterpart": "GTE 1 KB Scratchpad (0x1F800000) + OT Table",
+      "duration_ms": 45.262,
+      "python_heap_retained_bytes": 624404,
+      "python_heap_peak_bytes": 632773,
+      "win32_working_set_before_bytes": 57757696,
+      "win32_working_set_after_bytes": 58863616,
+      "win32_working_set_delta_bytes": 1105920,
+      "win32_private_delta_bytes": 356352,
+      "win32_page_faults_delta": 270
+    },
+    {
+      "stage": "Stage 3B: Baking Atlas 512x512 RGBA (1,0 MB pixels)",
+      "ps1_counterpart": "GP0 POLY_G3/POLY_GT3 modulacao C*T/128 em tempo real",
+      "duration_ms": 301.221,
+      "python_heap_retained_bytes": 1305387,
+      "python_heap_peak_bytes": 2341035,
+      "win32_working_set_before_bytes": 58863616,
+      "win32_working_set_after_bytes": 60309504,
+      "win32_working_set_delta_bytes": 1445888,
+      "win32_private_delta_bytes": 2048000,
+      "win32_page_faults_delta": 626
+    },
+    {
+      "stage": "Stage 3C: Decode WGEO 9__aW (52 KB chunk)",
+      "ps1_counterpart": "Streaming NSF 64 KB chunks -> OT + GTE world clipping",
+      "duration_ms": 373.898,
+      "python_heap_retained_bytes": 3524836,
+      "python_heap_peak_bytes": 3540618,
+      "win32_working_set_before_bytes": 60313600,
+      "win32_working_set_after_bytes": 63799296,
+      "win32_working_set_delta_bytes": 3485696,
+      "win32_private_delta_bytes": 3547136,
+      "win32_page_faults_delta": 2275
+    },
+    {
+      "stage": "Stage 4: FK 18 Ossos + IBM + LBS Skinning (305 verts)",
+      "ps1_counterpart": "GTE Matrix RotTrans 16 partes rigidas (.PSX) na Scratchpad",
+      "duration_ms": 11.966,
+      "python_heap_retained_bytes": 11344,
+      "python_heap_peak_bytes": 13136,
+      "win32_working_set_before_bytes": 65925120,
+      "win32_working_set_after_bytes": 66068480,
+      "win32_working_set_delta_bytes": 143360,
+      "win32_private_delta_bytes": 33619968,
+      "win32_page_faults_delta": 35
+    },
+    {
+      "stage": "Stage 5: Rasterizador Software Z-Buffer (480x520 float64)",
+      "ps1_counterpart": "Hardware Ordering Table (OT) sem Z-Buffer no PS1!",
+      "duration_ms": 1044.689,
+      "python_heap_retained_bytes": 14568,
+      "python_heap_peak_bytes": 3305852,
+      "win32_working_set_before_bytes": 69029888,
+      "win32_working_set_after_bytes": 71475200,
+      "win32_working_set_delta_bytes": 2445312,
+      "win32_private_delta_bytes": 1753088,
+      "win32_page_faults_delta": 1088
+    }
+  ]
+}

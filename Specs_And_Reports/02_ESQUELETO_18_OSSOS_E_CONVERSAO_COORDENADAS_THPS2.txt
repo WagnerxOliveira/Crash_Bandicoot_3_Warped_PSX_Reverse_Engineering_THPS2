@@ -1,0 +1,67 @@
+================================================================================
+02. ESQUELETO THPS2 (18 OSSOS), ESCALAS E CONVERSAO DE COORDENADAS - CRASH 3
+================================================================================
+
+Fonte canônica : Cr10G + Cr10T + Cr10V
+Sistema nativo : Right-handed Y-up (+Y up, +Z forward, +X anatomical left / viewer right)
+Altura bruta   : 738.6328125 unidades Crash 3
+Escala 1,70 m  : 0.0023015495 (padrao skatista THPS2)
+Escala 1,15 m  : 0.0015569306 (altura canonica Crash)
+Escala 70 in   : 0.0947696864 (unidades THPS2 PSX/PC)
+
+MATRIZES EXATAS DE CONVERSAO DE EIXOS:
+  - Blender (Z-up)           : (x, y, z)_Y_up -> (x, -z, y)       [3x3: [[1,0,0],[0,0,-1],[0,1,0]]]
+  - PS1 GTE / THPS2 (.PSX)   : (x, y, z)_Y_up -> (x, -y, z)       [Y-down na tela/GTE]
+  - Unity (Left-Handed Y-up) : (x, y, z)_Y_up -> (-x, y, z)      [Inverter X]
+  - Unreal Engine (cm Z-up)  : (x, y, z)_m    -> (z*100, -x*100, y*100)
+
+NOTA SOBRE SINAL DO BRACO E TEXTURA:
+  - +X e o lado ESQUERDO anatomico do Crash (lado direito de quem olha de frente).
+  - Para bracos pendentes (-Y): Rx negativo balanca para FRENTE (+Z); Rz(+deg) levanta
+    bicep_l (+X) para CIMA; Rz(-deg) levanta bicep_r (-X) para CIMA.
+  - Todos os GLB/GLTF/OBJ/DAE ja estao sem COLOR_0 duplicado (vertex colors PSX
+    POLY_G3/POLY_GT3 estao assados no albedo 512x512).
+
+TABELA 1 - OS 18 OSSOS (A-POSE 1.70m, T-POSE 1.70m, BLENDER Z-UP, 70in THPS2):
+Idx Nome       Pai       Pivo_APose_170m(X,Y,Z)      Offset_Local_APose(X,Y,Z)   Pivo_TPose_170m(X,Y,Z)      Blender_Zup_APose(X,Y,Z)
+--- ---------- --------- --------------------------- --------------------------- --------------------------- ---------------------------
+  0 root       -         ( 0.0000, 0.0000, 0.0000) ( 0.0000, 0.0000, 0.0000) ( 0.0000, 0.0000, 0.0000) ( 0.0000,-0.0000, 0.0000)
+  1 pelvis     root      ( 0.0000, 0.5955, 0.0205) ( 0.0000, 0.5955, 0.0205) ( 0.0000, 0.5955, 0.0205) ( 0.0000,-0.0205, 0.5955)
+  2 stomach    pelvis    ( 0.0000, 0.7109,-0.0192) ( 0.0000, 0.1154,-0.0398) ( 0.0000, 0.7109,-0.0192) ( 0.0000, 0.0192, 0.7109)
+  3 torso      stomach   ( 0.0000, 0.8407,-0.0693) ( 0.0000, 0.1298,-0.0500) ( 0.0000, 0.8407,-0.0693) ( 0.0000, 0.0693, 0.8407)
+  4 head       torso     ( 0.0000, 1.1396,-0.0619) ( 0.0000, 0.2989, 0.0074) ( 0.0000, 1.1396,-0.0619) ( 0.0000, 0.0619, 1.1396)
+  5 bicep_l    torso     ( 0.3469, 1.0553,-0.1485) ( 0.3469, 0.2146,-0.0792) ( 0.3469, 1.0553,-0.1485) ( 0.3469, 0.1485, 1.0553)
+  6 forearm_l  bicep_l   ( 0.4620, 0.8469,-0.0693) ( 0.1151,-0.2084, 0.0792) ( 0.5943, 1.0721,-0.1097) ( 0.4620, 0.0693, 0.8469)
+  7 hand_l     forearm_l ( 0.4795, 0.6421, 0.0735) ( 0.0175,-0.2048, 0.1428) ( 0.8301, 1.1237,-0.0436) ( 0.4795,-0.0735, 0.6421)
+  8 bicep_r    torso     (-0.3469, 1.0553,-0.1485) (-0.3469, 0.2146,-0.0792) (-0.3469, 1.0553,-0.1485) (-0.3469, 0.1485, 1.0553)
+  9 forearm_r  bicep_r   (-0.4620, 0.8469,-0.0693) (-0.1151,-0.2084, 0.0792) (-0.5943, 1.0721,-0.1097) (-0.4620, 0.0693, 0.8469)
+ 10 hand_r     forearm_r (-0.4795, 0.6421, 0.0735) (-0.0175,-0.2048, 0.1428) (-0.8301, 1.1237,-0.0436) (-0.4795,-0.0735, 0.6421)
+ 11 thigh_l    pelvis    ( 0.1305, 0.4861, 0.0455) ( 0.1305,-0.1094, 0.0250) ( 0.1305, 0.4861, 0.0455) ( 0.1305,-0.0455, 0.4861)
+ 12 shin_l     thigh_l   ( 0.1856, 0.3569, 0.0490) ( 0.0552,-0.1293, 0.0035) ( 0.1856, 0.3569, 0.0490) ( 0.1856,-0.0490, 0.3569)
+ 13 foot_l     shin_l    ( 0.2011, 0.2936, 0.0231) ( 0.0154,-0.0632,-0.0259) ( 0.2011, 0.2936, 0.0231) ( 0.2011,-0.0231, 0.2936)
+ 14 thigh_r    pelvis    (-0.1305, 0.4861, 0.0455) (-0.1305,-0.1094, 0.0250) (-0.1305, 0.4861, 0.0455) (-0.1305,-0.0455, 0.4861)
+ 15 shin_r     thigh_r   (-0.1856, 0.3569, 0.0490) (-0.0552,-0.1293, 0.0035) (-0.1856, 0.3569, 0.0490) (-0.1856,-0.0490, 0.3569)
+ 16 foot_r     shin_r    (-0.2011, 0.2936, 0.0231) (-0.0154,-0.0632,-0.0259) (-0.2011, 0.2936, 0.0231) (-0.2011,-0.0231, 0.2936)
+ 17 board      root      ( 0.0000, 0.0000, 0.0000) ( 0.0000, 0.0000, 0.0000) ( 0.0000, 0.0000, 0.0000) ( 0.0000,-0.0000, 0.0000)
+
+TABELA 2 - RETARGETING 1-PARA-1 ENTRE ENGINES (bone_retargeting_map.json):
+Osso_Crash  THPS2_PSX_PC    THUG_THUGPro        Mixamo                 Unity_Humanoid  Unreal_Mannequin
+----------- --------------- ------------------- ---------------------- --------------- ----------------
+root        Bone_00_Root    Control_Root        mixamorig:Hips_root    Root            root            
+pelvis      Pelvis          Bone_Pelvis         mixamorig:Hips         Hips            pelvis          
+stomach     Stomach         Bone_Stomach_Lower  mixamorig:Spine        Spine           spine_01        
+torso       Torso           Bone_Chest          mixamorig:Spine2       Chest           spine_03        
+head        Head            Bone_Head           mixamorig:Head         Head            head            
+bicep_l     Bicep_L         Bone_Bicep_L        mixamorig:LeftArm      LeftUpperArm    upperarm_l      
+forearm_l   Forearm_L       Bone_Forearm_L      mixamorig:LeftForeArm  LeftLowerArm    lowerarm_l      
+hand_l      Hand_L          Bone_Hand_L         mixamorig:LeftHand     LeftHand        hand_l          
+bicep_r     Bicep_R         Bone_Bicep_R        mixamorig:RightArm     RightUpperArm   upperarm_r      
+forearm_r   Forearm_R       Bone_Forearm_R      mixamorig:RightForeArm RightLowerArm   lowerarm_r      
+hand_r      Hand_R          Bone_Hand_R         mixamorig:RightHand    RightHand       hand_r          
+thigh_l     Thigh_L         Bone_Thigh_L        mixamorig:LeftUpLeg    LeftUpperLeg    thigh_l         
+shin_l      Shin_L          Bone_Knee_L         mixamorig:LeftLeg      LeftLowerLeg    calf_l          
+foot_l      Foot_L          Bone_Ankle_L        mixamorig:LeftFoot     LeftFoot        foot_l          
+thigh_r     Thigh_R         Bone_Thigh_R        mixamorig:RightUpLeg   RightUpperLeg   thigh_r         
+shin_r      Shin_R          Bone_Knee_R         mixamorig:RightLeg     RightLowerLeg   calf_r          
+foot_r      Foot_R          Bone_Ankle_R        mixamorig:RightFoot    RightFoot       foot_r          
+board       Board           Bone_Board_Root     None                   Custom_Board    board_root      

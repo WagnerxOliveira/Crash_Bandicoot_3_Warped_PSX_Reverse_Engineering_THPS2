@@ -1,0 +1,1429 @@
+{
+  "scale": "1.70m (meters, Y-up, +Z forward, +X anatomical left)",
+  "scales_summary": {
+    "raw_height_units": 738.6328125,
+    "to_170cm_m": 0.0023015495266804167,
+    "to_115cm_m": 0.001556930562166164,
+    "to_thps2_70in": 0.09476968639272304
+  },
+  "bones": [
+    {
+      "index": 0,
+      "name": "root",
+      "parent_index": -1,
+      "parent_name": null,
+      "world_pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_offset_apose_170cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_115cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_thps2_70in": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_raw_crash3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "vertex_count": 0,
+      "owned_vertex_count": 0,
+      "welded_obj_vertex_count": 0,
+      "tri_count": 0,
+      "fits_psx_uint8_255": true
+    },
+    {
+      "index": 1,
+      "name": "pelvis",
+      "parent_index": 0,
+      "parent_name": "root",
+      "world_pivot_m": [
+        0.0,
+        0.595515,
+        0.020532
+      ],
+      "local_offset_m": [
+        0.0,
+        0.595515,
+        0.020532
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.0,
+        0.595515,
+        0.020532
+      ],
+      "local_offset_apose_170cm_m": [
+        0.0,
+        0.595515,
+        0.020532
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.0,
+        0.595515,
+        0.020532
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.0,
+        0.595515,
+        0.020532
+      ],
+      "world_pivot_115cm_m": [
+        0.0,
+        0.402848,
+        0.013889
+      ],
+      "world_pivot_thps2_70in": [
+        0.0,
+        24.521212,
+        0.845425
+      ],
+      "world_pivot_raw_crash3": [
+        0.0,
+        258.7453,
+        8.9208
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.0,
+        -0.020532,
+        0.595515
+      ],
+      "vertex_count": 15,
+      "owned_vertex_count": 15,
+      "welded_obj_vertex_count": 28,
+      "tri_count": 32,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.236538,
+        -0.162788,
+        -0.136023
+      ],
+      "local_bbox_max_m": [
+        0.236538,
+        0.177212,
+        0.133456
+      ],
+      "world_bbox_min_m": [
+        -0.236538,
+        0.432727,
+        -0.115491
+      ],
+      "world_bbox_max_m": [
+        0.236538,
+        0.772727,
+        0.153988
+      ]
+    },
+    {
+      "index": 2,
+      "name": "stomach",
+      "parent_index": 1,
+      "parent_name": "pelvis",
+      "world_pivot_m": [
+        0.0,
+        0.710909,
+        -0.019249
+      ],
+      "local_offset_m": [
+        0.0,
+        0.115394,
+        -0.03978
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.0,
+        0.710909,
+        -0.019249
+      ],
+      "local_offset_apose_170cm_m": [
+        0.0,
+        0.115394,
+        -0.03978
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.0,
+        0.710909,
+        -0.019249
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.0,
+        0.115394,
+        -0.03978
+      ],
+      "world_pivot_115cm_m": [
+        0.0,
+        0.480909,
+        -0.013021
+      ],
+      "world_pivot_thps2_70in": [
+        0.0,
+        29.272727,
+        -0.792586
+      ],
+      "world_pivot_raw_crash3": [
+        0.0,
+        308.8828,
+        -8.3633
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.0,
+        0.019249,
+        0.710909
+      ],
+      "vertex_count": 9,
+      "owned_vertex_count": 9,
+      "welded_obj_vertex_count": 20,
+      "tri_count": 18,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.141923,
+        -0.061818,
+        -0.13474
+      ],
+      "local_bbox_max_m": [
+        0.141923,
+        0.34,
+        0.096243
+      ],
+      "world_bbox_min_m": [
+        -0.141923,
+        0.649091,
+        -0.153988
+      ],
+      "world_bbox_max_m": [
+        0.141923,
+        1.050909,
+        0.076994
+      ]
+    },
+    {
+      "index": 3,
+      "name": "torso",
+      "parent_index": 2,
+      "parent_name": "stomach",
+      "world_pivot_m": [
+        0.0,
+        0.840727,
+        -0.069295
+      ],
+      "local_offset_m": [
+        0.0,
+        0.129818,
+        -0.050046
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.0,
+        0.840727,
+        -0.069295
+      ],
+      "local_offset_apose_170cm_m": [
+        0.0,
+        0.129818,
+        -0.050046
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.0,
+        0.840727,
+        -0.069295
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.0,
+        0.129818,
+        -0.050046
+      ],
+      "world_pivot_115cm_m": [
+        0.0,
+        0.568727,
+        -0.046876
+      ],
+      "world_pivot_thps2_70in": [
+        0.0,
+        34.618182,
+        -2.853308
+      ],
+      "world_pivot_raw_crash3": [
+        0.0,
+        365.2875,
+        -30.1078
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.0,
+        0.069295,
+        0.840727
+      ],
+      "vertex_count": 10,
+      "owned_vertex_count": 10,
+      "welded_obj_vertex_count": 28,
+      "tri_count": 20,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.425769,
+        -0.098909,
+        -0.12319
+      ],
+      "local_bbox_max_m": [
+        0.425769,
+        0.457455,
+        0.184786
+      ],
+      "world_bbox_min_m": [
+        -0.425769,
+        0.741818,
+        -0.192485
+      ],
+      "world_bbox_max_m": [
+        0.425769,
+        1.298182,
+        0.115491
+      ]
+    },
+    {
+      "index": 4,
+      "name": "head",
+      "parent_index": 3,
+      "parent_name": "torso",
+      "world_pivot_m": [
+        0.0,
+        1.139605,
+        -0.06193
+      ],
+      "local_offset_m": [
+        0.0,
+        0.298877,
+        0.007365
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.0,
+        1.139605,
+        -0.06193
+      ],
+      "local_offset_apose_170cm_m": [
+        0.0,
+        0.298877,
+        0.007365
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.0,
+        1.139605,
+        -0.06193
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.0,
+        0.298877,
+        0.007365
+      ],
+      "world_pivot_115cm_m": [
+        0.0,
+        0.770909,
+        -0.041894
+      ],
+      "world_pivot_thps2_70in": [
+        0.0,
+        46.924901,
+        -2.550058
+      ],
+      "world_pivot_raw_crash3": [
+        0.0,
+        495.1467,
+        -26.9079
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.0,
+        0.06193,
+        1.139605
+      ],
+      "vertex_count": 119,
+      "owned_vertex_count": 119,
+      "welded_obj_vertex_count": 138,
+      "tri_count": 226,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.473076,
+        -0.27415,
+        -0.130555
+      ],
+      "local_bbox_max_m": [
+        0.473076,
+        0.560395,
+        0.716379
+      ],
+      "world_bbox_min_m": [
+        -0.473076,
+        0.865455,
+        -0.192485
+      ],
+      "world_bbox_max_m": [
+        0.473076,
+        1.7,
+        0.654449
+      ]
+    },
+    {
+      "index": 5,
+      "name": "bicep_l",
+      "parent_index": 3,
+      "parent_name": "torso",
+      "world_pivot_m": [
+        0.346923,
+        1.055325,
+        -0.148488
+      ],
+      "local_offset_m": [
+        0.346923,
+        0.214597,
+        -0.079194
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.346923,
+        1.055325,
+        -0.148488
+      ],
+      "local_offset_apose_170cm_m": [
+        0.346923,
+        0.214597,
+        -0.079194
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.346923,
+        1.055325,
+        -0.148488
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.346923,
+        0.214597,
+        -0.079194
+      ],
+      "world_pivot_115cm_m": [
+        0.234683,
+        0.713896,
+        -0.100448
+      ],
+      "world_pivot_thps2_70in": [
+        14.285049,
+        43.454545,
+        -6.114231
+      ],
+      "world_pivot_raw_crash3": [
+        150.7344,
+        458.5279,
+        -64.5167
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.346923,
+        0.148488,
+        1.055325
+      ],
+      "vertex_count": 12,
+      "owned_vertex_count": 12,
+      "welded_obj_vertex_count": 21,
+      "tri_count": 24,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.126154,
+        -0.313506,
+        -0.043997
+      ],
+      "local_bbox_max_m": [
+        0.173461,
+        0.15013,
+        0.186985
+      ],
+      "world_bbox_min_m": [
+        0.220769,
+        0.741818,
+        -0.192485
+      ],
+      "world_bbox_max_m": [
+        0.520384,
+        1.205455,
+        0.038497
+      ]
+    },
+    {
+      "index": 6,
+      "name": "forearm_l",
+      "parent_index": 5,
+      "parent_name": "bicep_l",
+      "world_pivot_m": [
+        0.462038,
+        0.846909,
+        -0.069295
+      ],
+      "local_offset_m": [
+        0.115115,
+        -0.208416,
+        0.079194
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.462038,
+        0.846909,
+        -0.069295
+      ],
+      "local_offset_apose_170cm_m": [
+        0.115115,
+        -0.208416,
+        0.079194
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.594256,
+        1.072053,
+        -0.109675
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.247334,
+        0.016729,
+        0.038814
+      ],
+      "world_pivot_115cm_m": [
+        0.312555,
+        0.572909,
+        -0.046876
+      ],
+      "world_pivot_thps2_70in": [
+        19.025089,
+        34.872727,
+        -2.853308
+      ],
+      "world_pivot_raw_crash3": [
+        200.7508,
+        367.9734,
+        -30.1078
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.462038,
+        0.069295,
+        0.846909
+      ],
+      "vertex_count": 12,
+      "owned_vertex_count": 12,
+      "welded_obj_vertex_count": 19,
+      "tri_count": 24,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.083577,
+        -0.259636,
+        -0.084693
+      ],
+      "local_bbox_max_m": [
+        0.058346,
+        0.111273,
+        0.300277
+      ],
+      "world_bbox_min_m": [
+        0.378461,
+        0.587273,
+        -0.153988
+      ],
+      "world_bbox_max_m": [
+        0.520384,
+        0.958182,
+        0.230982
+      ]
+    },
+    {
+      "index": 7,
+      "name": "hand_l",
+      "parent_index": 6,
+      "parent_name": "forearm_l",
+      "world_pivot_m": [
+        0.479527,
+        0.642066,
+        0.073494
+      ],
+      "local_offset_m": [
+        0.017489,
+        -0.204843,
+        0.142789
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.479527,
+        0.642066,
+        0.073494
+      ],
+      "local_offset_apose_170cm_m": [
+        0.017489,
+        -0.204843,
+        0.142789
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.830101,
+        1.123694,
+        -0.043603
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.235845,
+        0.051641,
+        0.066071
+      ],
+      "world_pivot_115cm_m": [
+        0.324386,
+        0.434339,
+        0.049717
+      ],
+      "world_pivot_thps2_70in": [
+        19.745244,
+        26.438017,
+        3.026236
+      ],
+      "world_pivot_raw_crash3": [
+        208.3498,
+        278.9712,
+        31.9325
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.479527,
+        -0.073494,
+        0.642066
+      ],
+      "vertex_count": 13,
+      "owned_vertex_count": 13,
+      "welded_obj_vertex_count": 16,
+      "tri_count": 24,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.195682,
+        -0.240248,
+        -0.073494
+      ],
+      "local_bbox_max_m": [
+        0.040857,
+        0.068843,
+        0.157488
+      ],
+      "world_bbox_min_m": [
+        0.283846,
+        0.401818,
+        0.0
+      ],
+      "world_bbox_max_m": [
+        0.520384,
+        0.710909,
+        0.230982
+      ]
+    },
+    {
+      "index": 8,
+      "name": "bicep_r",
+      "parent_index": 3,
+      "parent_name": "torso",
+      "world_pivot_m": [
+        -0.346923,
+        1.055325,
+        -0.148488
+      ],
+      "local_offset_m": [
+        -0.346923,
+        0.214597,
+        -0.079194
+      ],
+      "world_pivot_apose_170cm_m": [
+        -0.346923,
+        1.055325,
+        -0.148488
+      ],
+      "local_offset_apose_170cm_m": [
+        -0.346923,
+        0.214597,
+        -0.079194
+      ],
+      "world_pivot_tpose_170cm_m": [
+        -0.346923,
+        1.055325,
+        -0.148488
+      ],
+      "local_offset_tpose_170cm_m": [
+        -0.346923,
+        0.214597,
+        -0.079194
+      ],
+      "world_pivot_115cm_m": [
+        -0.234683,
+        0.713896,
+        -0.100448
+      ],
+      "world_pivot_thps2_70in": [
+        -14.285049,
+        43.454545,
+        -6.114231
+      ],
+      "world_pivot_raw_crash3": [
+        -150.7344,
+        458.5279,
+        -64.5167
+      ],
+      "blender_zup_world_pivot_170cm": [
+        -0.346923,
+        0.148488,
+        1.055325
+      ],
+      "vertex_count": 12,
+      "owned_vertex_count": 12,
+      "welded_obj_vertex_count": 21,
+      "tri_count": 24,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.173461,
+        -0.313506,
+        -0.043997
+      ],
+      "local_bbox_max_m": [
+        0.126154,
+        0.15013,
+        0.186985
+      ],
+      "world_bbox_min_m": [
+        -0.520384,
+        0.741818,
+        -0.192485
+      ],
+      "world_bbox_max_m": [
+        -0.220769,
+        1.205455,
+        0.038497
+      ]
+    },
+    {
+      "index": 9,
+      "name": "forearm_r",
+      "parent_index": 8,
+      "parent_name": "bicep_r",
+      "world_pivot_m": [
+        -0.462038,
+        0.846909,
+        -0.069295
+      ],
+      "local_offset_m": [
+        -0.115115,
+        -0.208416,
+        0.079194
+      ],
+      "world_pivot_apose_170cm_m": [
+        -0.462038,
+        0.846909,
+        -0.069295
+      ],
+      "local_offset_apose_170cm_m": [
+        -0.115115,
+        -0.208416,
+        0.079194
+      ],
+      "world_pivot_tpose_170cm_m": [
+        -0.594256,
+        1.072053,
+        -0.109675
+      ],
+      "local_offset_tpose_170cm_m": [
+        -0.247334,
+        0.016729,
+        0.038814
+      ],
+      "world_pivot_115cm_m": [
+        -0.312555,
+        0.572909,
+        -0.046876
+      ],
+      "world_pivot_thps2_70in": [
+        -19.025089,
+        34.872727,
+        -2.853308
+      ],
+      "world_pivot_raw_crash3": [
+        -200.7508,
+        367.9734,
+        -30.1078
+      ],
+      "blender_zup_world_pivot_170cm": [
+        -0.462038,
+        0.069295,
+        0.846909
+      ],
+      "vertex_count": 12,
+      "owned_vertex_count": 12,
+      "welded_obj_vertex_count": 19,
+      "tri_count": 24,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.058346,
+        -0.259636,
+        -0.084693
+      ],
+      "local_bbox_max_m": [
+        0.083577,
+        0.111273,
+        0.300277
+      ],
+      "world_bbox_min_m": [
+        -0.520384,
+        0.587273,
+        -0.153988
+      ],
+      "world_bbox_max_m": [
+        -0.378461,
+        0.958182,
+        0.230982
+      ]
+    },
+    {
+      "index": 10,
+      "name": "hand_r",
+      "parent_index": 9,
+      "parent_name": "forearm_r",
+      "world_pivot_m": [
+        -0.479527,
+        0.642066,
+        0.073494
+      ],
+      "local_offset_m": [
+        -0.017489,
+        -0.204843,
+        0.142789
+      ],
+      "world_pivot_apose_170cm_m": [
+        -0.479527,
+        0.642066,
+        0.073494
+      ],
+      "local_offset_apose_170cm_m": [
+        -0.017489,
+        -0.204843,
+        0.142789
+      ],
+      "world_pivot_tpose_170cm_m": [
+        -0.830101,
+        1.123694,
+        -0.043603
+      ],
+      "local_offset_tpose_170cm_m": [
+        -0.235845,
+        0.051641,
+        0.066071
+      ],
+      "world_pivot_115cm_m": [
+        -0.324386,
+        0.434339,
+        0.049717
+      ],
+      "world_pivot_thps2_70in": [
+        -19.745244,
+        26.438017,
+        3.026236
+      ],
+      "world_pivot_raw_crash3": [
+        -208.3498,
+        278.9712,
+        31.9325
+      ],
+      "blender_zup_world_pivot_170cm": [
+        -0.479527,
+        -0.073494,
+        0.642066
+      ],
+      "vertex_count": 13,
+      "owned_vertex_count": 13,
+      "welded_obj_vertex_count": 16,
+      "tri_count": 24,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.040857,
+        -0.240248,
+        -0.073494
+      ],
+      "local_bbox_max_m": [
+        0.195682,
+        0.068843,
+        0.157488
+      ],
+      "world_bbox_min_m": [
+        -0.520384,
+        0.401818,
+        0.0
+      ],
+      "world_bbox_max_m": [
+        -0.283846,
+        0.710909,
+        0.230982
+      ]
+    },
+    {
+      "index": 11,
+      "name": "thigh_l",
+      "parent_index": 1,
+      "parent_name": "pelvis",
+      "world_pivot_m": [
+        0.130454,
+        0.486116,
+        0.045496
+      ],
+      "local_offset_m": [
+        0.130454,
+        -0.109399,
+        0.024965
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.130454,
+        0.486116,
+        0.045496
+      ],
+      "local_offset_apose_170cm_m": [
+        0.130454,
+        -0.109399,
+        0.024965
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.130454,
+        0.486116,
+        0.045496
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.130454,
+        -0.109399,
+        0.024965
+      ],
+      "world_pivot_115cm_m": [
+        0.088249,
+        0.328843,
+        0.030777
+      ],
+      "world_pivot_thps2_70in": [
+        5.371651,
+        20.016529,
+        1.873384
+      ],
+      "world_pivot_raw_crash3": [
+        56.6811,
+        211.2124,
+        19.7678
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.130454,
+        -0.045496,
+        0.486116
+      ],
+      "vertex_count": 8,
+      "owned_vertex_count": 8,
+      "welded_obj_vertex_count": 16,
+      "tri_count": 16,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.130454,
+        -0.207934,
+        -0.12249
+      ],
+      "local_bbox_max_m": [
+        0.153391,
+        0.070248,
+        0.108492
+      ],
+      "world_bbox_min_m": [
+        0.0,
+        0.278182,
+        -0.076994
+      ],
+      "world_bbox_max_m": [
+        0.283846,
+        0.556364,
+        0.153988
+      ]
+    },
+    {
+      "index": 12,
+      "name": "shin_l",
+      "parent_index": 11,
+      "parent_name": "thigh_l",
+      "world_pivot_m": [
+        0.185647,
+        0.35686,
+        0.048996
+      ],
+      "local_offset_m": [
+        0.055192,
+        -0.129256,
+        0.0035
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.185647,
+        0.35686,
+        0.048996
+      ],
+      "local_offset_apose_170cm_m": [
+        0.055192,
+        -0.129256,
+        0.0035
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.185647,
+        0.35686,
+        0.048996
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.055192,
+        -0.129256,
+        0.0035
+      ],
+      "world_pivot_115cm_m": [
+        0.125584,
+        0.241405,
+        0.033144
+      ],
+      "world_pivot_thps2_70in": [
+        7.644272,
+        14.694215,
+        2.01749
+      ],
+      "world_pivot_raw_crash3": [
+        80.6616,
+        155.0518,
+        21.2884
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.185647,
+        -0.048996,
+        0.35686
+      ],
+      "vertex_count": 5,
+      "owned_vertex_count": 5,
+      "welded_obj_vertex_count": 9,
+      "tri_count": 5,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.075262,
+        -0.078678,
+        -0.12599
+      ],
+      "local_bbox_max_m": [
+        0.098199,
+        0.075868,
+        0.104992
+      ],
+      "world_bbox_min_m": [
+        0.110384,
+        0.278182,
+        -0.076994
+      ],
+      "world_bbox_max_m": [
+        0.283846,
+        0.432727,
+        0.153988
+      ]
+    },
+    {
+      "index": 13,
+      "name": "foot_l",
+      "parent_index": 12,
+      "parent_name": "shin_l",
+      "world_pivot_m": [
+        0.201057,
+        0.293636,
+        0.023098
+      ],
+      "local_offset_m": [
+        0.015411,
+        -0.063223,
+        -0.025898
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.201057,
+        0.293636,
+        0.023098
+      ],
+      "local_offset_apose_170cm_m": [
+        0.015411,
+        -0.063223,
+        -0.025898
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.201057,
+        0.293636,
+        0.023098
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.015411,
+        -0.063223,
+        -0.025898
+      ],
+      "world_pivot_115cm_m": [
+        0.136009,
+        0.198636,
+        0.015625
+      ],
+      "world_pivot_thps2_70in": [
+        8.278835,
+        12.090909,
+        0.951103
+      ],
+      "world_pivot_raw_crash3": [
+        87.3574,
+        127.582,
+        10.0359
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.201057,
+        -0.023098,
+        0.293636
+      ],
+      "vertex_count": 26,
+      "owned_vertex_count": 26,
+      "welded_obj_vertex_count": 26,
+      "tri_count": 46,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.074904,
+        -0.293636,
+        -0.100092
+      ],
+      "local_bbox_max_m": [
+        0.24048,
+        0.015455,
+        0.323375
+      ],
+      "world_bbox_min_m": [
+        0.126154,
+        0.0,
+        -0.076994
+      ],
+      "world_bbox_max_m": [
+        0.441538,
+        0.309091,
+        0.346473
+      ]
+    },
+    {
+      "index": 14,
+      "name": "thigh_r",
+      "parent_index": 1,
+      "parent_name": "pelvis",
+      "world_pivot_m": [
+        -0.130454,
+        0.486116,
+        0.045496
+      ],
+      "local_offset_m": [
+        -0.130454,
+        -0.109399,
+        0.024965
+      ],
+      "world_pivot_apose_170cm_m": [
+        -0.130454,
+        0.486116,
+        0.045496
+      ],
+      "local_offset_apose_170cm_m": [
+        -0.130454,
+        -0.109399,
+        0.024965
+      ],
+      "world_pivot_tpose_170cm_m": [
+        -0.130454,
+        0.486116,
+        0.045496
+      ],
+      "local_offset_tpose_170cm_m": [
+        -0.130454,
+        -0.109399,
+        0.024965
+      ],
+      "world_pivot_115cm_m": [
+        -0.088249,
+        0.328843,
+        0.030777
+      ],
+      "world_pivot_thps2_70in": [
+        -5.371651,
+        20.016529,
+        1.873384
+      ],
+      "world_pivot_raw_crash3": [
+        -56.6811,
+        211.2124,
+        19.7678
+      ],
+      "blender_zup_world_pivot_170cm": [
+        -0.130454,
+        -0.045496,
+        0.486116
+      ],
+      "vertex_count": 8,
+      "owned_vertex_count": 8,
+      "welded_obj_vertex_count": 16,
+      "tri_count": 16,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.153391,
+        -0.207934,
+        -0.12249
+      ],
+      "local_bbox_max_m": [
+        0.130454,
+        0.070248,
+        0.108492
+      ],
+      "world_bbox_min_m": [
+        -0.283846,
+        0.278182,
+        -0.076994
+      ],
+      "world_bbox_max_m": [
+        0.0,
+        0.556364,
+        0.153988
+      ]
+    },
+    {
+      "index": 15,
+      "name": "shin_r",
+      "parent_index": 14,
+      "parent_name": "thigh_r",
+      "world_pivot_m": [
+        -0.185647,
+        0.35686,
+        0.048996
+      ],
+      "local_offset_m": [
+        -0.055192,
+        -0.129256,
+        0.0035
+      ],
+      "world_pivot_apose_170cm_m": [
+        -0.185647,
+        0.35686,
+        0.048996
+      ],
+      "local_offset_apose_170cm_m": [
+        -0.055192,
+        -0.129256,
+        0.0035
+      ],
+      "world_pivot_tpose_170cm_m": [
+        -0.185647,
+        0.35686,
+        0.048996
+      ],
+      "local_offset_tpose_170cm_m": [
+        -0.055192,
+        -0.129256,
+        0.0035
+      ],
+      "world_pivot_115cm_m": [
+        -0.125584,
+        0.241405,
+        0.033144
+      ],
+      "world_pivot_thps2_70in": [
+        -7.644272,
+        14.694215,
+        2.01749
+      ],
+      "world_pivot_raw_crash3": [
+        -80.6616,
+        155.0518,
+        21.2884
+      ],
+      "blender_zup_world_pivot_170cm": [
+        -0.185647,
+        -0.048996,
+        0.35686
+      ],
+      "vertex_count": 5,
+      "owned_vertex_count": 5,
+      "welded_obj_vertex_count": 9,
+      "tri_count": 5,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.098199,
+        -0.078678,
+        -0.12599
+      ],
+      "local_bbox_max_m": [
+        0.075262,
+        0.075868,
+        0.104992
+      ],
+      "world_bbox_min_m": [
+        -0.283846,
+        0.278182,
+        -0.076994
+      ],
+      "world_bbox_max_m": [
+        -0.110384,
+        0.432727,
+        0.153988
+      ]
+    },
+    {
+      "index": 16,
+      "name": "foot_r",
+      "parent_index": 15,
+      "parent_name": "shin_r",
+      "world_pivot_m": [
+        -0.201057,
+        0.293636,
+        0.023098
+      ],
+      "local_offset_m": [
+        -0.015411,
+        -0.063223,
+        -0.025898
+      ],
+      "world_pivot_apose_170cm_m": [
+        -0.201057,
+        0.293636,
+        0.023098
+      ],
+      "local_offset_apose_170cm_m": [
+        -0.015411,
+        -0.063223,
+        -0.025898
+      ],
+      "world_pivot_tpose_170cm_m": [
+        -0.201057,
+        0.293636,
+        0.023098
+      ],
+      "local_offset_tpose_170cm_m": [
+        -0.015411,
+        -0.063223,
+        -0.025898
+      ],
+      "world_pivot_115cm_m": [
+        -0.136009,
+        0.198636,
+        0.015625
+      ],
+      "world_pivot_thps2_70in": [
+        -8.278835,
+        12.090909,
+        0.951103
+      ],
+      "world_pivot_raw_crash3": [
+        -87.3574,
+        127.582,
+        10.0359
+      ],
+      "blender_zup_world_pivot_170cm": [
+        -0.201057,
+        -0.023098,
+        0.293636
+      ],
+      "vertex_count": 26,
+      "owned_vertex_count": 26,
+      "welded_obj_vertex_count": 26,
+      "tri_count": 46,
+      "fits_psx_uint8_255": true,
+      "local_bbox_min_m": [
+        -0.24048,
+        -0.293636,
+        -0.100092
+      ],
+      "local_bbox_max_m": [
+        0.074904,
+        0.015455,
+        0.323375
+      ],
+      "world_bbox_min_m": [
+        -0.441538,
+        0.0,
+        -0.076994
+      ],
+      "world_bbox_max_m": [
+        -0.126154,
+        0.309091,
+        0.346473
+      ]
+    },
+    {
+      "index": 17,
+      "name": "board",
+      "parent_index": 0,
+      "parent_name": "root",
+      "world_pivot_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_apose_170cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_offset_apose_170cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_tpose_170cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "local_offset_tpose_170cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_115cm_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_thps2_70in": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_pivot_raw_crash3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "blender_zup_world_pivot_170cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "vertex_count": 0,
+      "owned_vertex_count": 0,
+      "welded_obj_vertex_count": 0,
+      "tri_count": 0,
+      "fits_psx_uint8_255": true
+    }
+  ]
+}

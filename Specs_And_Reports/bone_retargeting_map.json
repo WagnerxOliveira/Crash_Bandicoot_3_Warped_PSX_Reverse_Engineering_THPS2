@@ -1,0 +1,131 @@
+{
+  "notes": "Maps Crash THPS2 18-bone rig to THPS2 PSX/PC, THUG/THUGPro, Mixamo, Unity Humanoid, and Unreal Mannequin.",
+  "bones": {
+    "root": {
+      "thps2_psx": "Bone_00_Root",
+      "thug": "Control_Root",
+      "mixamo": "mixamorig:Hips_root",
+      "unity": "Root",
+      "unreal": "root"
+    },
+    "pelvis": {
+      "thps2_psx": "Pelvis",
+      "thug": "Bone_Pelvis",
+      "mixamo": "mixamorig:Hips",
+      "unity": "Hips",
+      "unreal": "pelvis"
+    },
+    "stomach": {
+      "thps2_psx": "Stomach",
+      "thug": "Bone_Stomach_Lower",
+      "mixamo": "mixamorig:Spine",
+      "unity": "Spine",
+      "unreal": "spine_01"
+    },
+    "torso": {
+      "thps2_psx": "Torso",
+      "thug": "Bone_Chest",
+      "mixamo": "mixamorig:Spine2",
+      "unity": "Chest",
+      "unreal": "spine_03"
+    },
+    "head": {
+      "thps2_psx": "Head",
+      "thug": "Bone_Head",
+      "mixamo": "mixamorig:Head",
+      "unity": "Head",
+      "unreal": "head"
+    },
+    "bicep_l": {
+      "thps2_psx": "Bicep_L",
+      "thug": "Bone_Bicep_L",
+      "mixamo": "mixamorig:LeftArm",
+      "unity": "LeftUpperArm",
+      "unreal": "upperarm_l"
+    },
+    "forearm_l": {
+      "thps2_psx": "Forearm_L",
+      "thug": "Bone_Forearm_L",
+      "mixamo": "mixamorig:LeftForeArm",
+      "unity": "LeftLowerArm",
+      "unreal": "lowerarm_l"
+    },
+    "hand_l": {
+      "thps2_psx": "Hand_L",
+      "thug": "Bone_Hand_L",
+      "mixamo": "mixamorig:LeftHand",
+      "unity": "LeftHand",
+      "unreal": "hand_l"
+    },
+    "bicep_r": {
+      "thps2_psx": "Bicep_R",
+      "thug": "Bone_Bicep_R",
+      "mixamo": "mixamorig:RightArm",
+      "unity": "RightUpperArm",
+      "unreal": "upperarm_r"
+    },
+    "forearm_r": {
+      "thps2_psx": "Forearm_R",
+      "thug": "Bone_Forearm_R",
+      "mixamo": "mixamorig:RightForeArm",
+      "unity": "RightLowerArm",
+      "unreal": "lowerarm_r"
+    },
+    "hand_r": {
+      "thps2_psx": "Hand_R",
+      "thug": "Bone_Hand_R",
+      "mixamo": "mixamorig:RightHand",
+      "unity": "RightHand",
+      "unreal": "hand_r"
+    },
+    "thigh_l": {
+      "thps2_psx": "Thigh_L",
+      "thug": "Bone_Thigh_L",
+      "mixamo": "mixamorig:LeftUpLeg",
+      "unity": "LeftUpperLeg",
+      "unreal": "thigh_l"
+    },
+    "shin_l": {
+      "thps2_psx": "Shin_L",
+      "thug": "Bone_Knee_L",
+      "mixamo": "mixamorig:LeftLeg",
+      "unity": "LeftLowerLeg",
+      "unreal": "calf_l"
+    },
+    "foot_l": {
+      "thps2_psx": "Foot_L",
+      "thug": "Bone_Ankle_L",
+      "mixamo": "mixamorig:LeftFoot",
+      "unity": "LeftFoot",
+      "unreal": "foot_l"
+    },
+    "thigh_r": {
+      "thps2_psx": "Thigh_R",
+      "thug": "Bone_Thigh_R",
+      "mixamo": "mixamorig:RightUpLeg",
+      "unity": "RightUpperLeg",
+      "unreal": "thigh_r"
+    },
+    "shin_r": {
+      "thps2_psx": "Shin_R",
+      "thug": "Bone_Knee_R",
+      "mixamo": "mixamorig:RightLeg",
+      "unity": "RightLowerLeg",
+      "unreal": "calf_r"
+    },
+    "foot_r": {
+      "thps2_psx": "Foot_R",
+      "thug": "Bone_Ankle_R",
+      "mixamo": "mixamorig:RightFoot",
+      "unity": "RightFoot",
+      "unreal": "foot_r"
+    },
+    "board": {
+      "thps2_psx": "Board",
+      "thug": "Bone_Board_Root",
+      "mixamo": "None",
+      "unity": "Custom_Board",
+      "unreal": "board_root"
+    }
+  }
+}

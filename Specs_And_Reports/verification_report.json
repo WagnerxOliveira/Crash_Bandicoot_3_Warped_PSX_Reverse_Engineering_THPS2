@@ -1,0 +1,98 @@
+{
+  "bundle_root_checked": "crash3_thps2_master",
+  "executed_from_external_cwd": true,
+  "tests": {
+    "T01_portability_no_hardcoded_paths": {
+      "status": "PASS",
+      "detail": "0 ocorrencias de caminho absoluto fixo em scripts, docs, manifests e 3D"
+    },
+    "T02_windows_max_path_safety": {
+      "status": "PASS",
+      "detail": "maior caminho relativo=152 chars (< 160), total_arquivos=215902"
+    },
+    "T03_iso_and_nsf_raw": {
+      "status": "PASS",
+      "detail": "91/91 arquivos ISO + 42 NSFs, 2.282 chunks, 14.778 entries OK"
+    },
+    "T04_stage2_assets": {
+      "status": "PASS",
+      "detail": "122 TPAG, 394 ADIO, 166 SDIO, 28 MIDI, 12 WAD slots, 3 CDEMO WAVs OK"
+    },
+    "T05_stage3_all_1521_glbs_and_objs": {
+      "status": "PASS",
+      "detail": "1.042 TGEO + 445 WGEO + 34 cenarios combinados GLB sem COLOR_0 + 25 OBJs soldados OK"
+    },
+    "T06_rigged_skater_7_files_math": {
+      "status": "PASS",
+      "detail": "5 GLBs + 2 GLTFs rigados: 18 ossos, IBM exact (<1e-4), WEIGHTS=1, normals=1, sem COLOR_0 OK",
+      "data": [
+        {
+          "file": "crash_thps2_skater_apose_170cm.glb",
+          "verts": 1722
+        },
+        {
+          "file": "crash_thps2_skater_tpose_170cm.glb",
+          "verts": 1722
+        },
+        {
+          "file": "crash_thps2_skater_apose_original_115cm.glb",
+          "verts": 1722
+        },
+        {
+          "file": "crash_thps2_skater_thps2_psx_units.glb",
+          "verts": 1722
+        },
+        {
+          "file": "crash_thps2_trick_demo_animated.glb",
+          "verts": 1722
+        },
+        {
+          "file": "crash_thps2_skater_apose_170cm.gltf",
+          "verts": 1722
+        },
+        {
+          "file": "crash_thps2_skater_tpose_170cm.gltf",
+          "verts": 1722
+        }
+      ]
+    },
+    "T07_collada_dae_apose_tpose": {
+      "status": "PASS",
+      "detail": "Ambos .dae (A-Pose e T-Pose) XML validos, 18 juntas/IBMs exatos e pesos=1.0 OK"
+    },
+    "T08_welded_unified_and_16_parts": {
+      "status": "PASS",
+      "detail": "unified=305v/574f, 16 partes soldadas max_v=138<=255, err_pivo=1.00e-06 OK"
+    },
+    "T09_seam_stitch_math": {
+      "status": "PASS",
+      "detail": "145 pares soldados verificados nos OBJs, distancia_max=1.41e-06 m OK"
+    },
+    "T10_textures_and_psx_tim_roundtrip": {
+      "status": "PASS",
+      "detail": "PNGs 512/256/128 + BMP/TGA 256c + round-trip binario .TIM 8bpp & 4bpp OK"
+    },
+    "T11_master_json_cross_consistency": {
+      "status": "PASS",
+      "detail": "crash_cr10g_surgical_master_data.json: 305v/574t/18 ossos batem exatos (<1e-4) com OBJ e GLB"
+    },
+    "T12_all_89_anims_and_35_variants": {
+      "status": "PASS",
+      "detail": "89/89 animacoes GLB + 35/35 variantes GLB/OBJ soldados e sem COLOR_0 OK"
+    },
+    "T13_all_79_crash_sfx_wavs": {
+      "status": "PASS",
+      "detail": "79/79 WAVs SFX validos (22.050 Hz, mono 16-bit, nao silenciosos) OK"
+    },
+    "T14_blender_compile_and_zup_dryrun": {
+      "status": "PASS",
+      "detail": "py_compile + dry-run bpy OK: GLB T-Pose + 16 partes convertidas para Blender Z-up (px,-pz,py)"
+    },
+    "T15_surgical_txt_docs_validation": {
+      "status": "PASS",
+      "detail": "9 arquivos .txt UTF-8 validados, nao vazios e caminhos cruzados existentes OK"
+    }
+  },
+  "errors": [],
+  "summary": "15/15 PASS"
+}

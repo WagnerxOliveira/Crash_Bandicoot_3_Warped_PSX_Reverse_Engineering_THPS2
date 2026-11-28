@@ -1,0 +1,159 @@
+================================================================================
+05. CATALOGO DE ANIMACOES (Cr10G SVTX), VARIANTES CRASH (TGEO) E MANOBRAS THPS2
+================================================================================
+
+TOTAL DE ANIMACOES ORIGINAIS Cr10G : 89 arquivos .glb (15 FPS, morph targets)
+TOTAL DE VARIANTES CRASH/WILLY     : 35 modelos .glb + .obj
+TOTAL DE POSES DE MANOBRAS THPS2   : 6 poses em 04_.../crash_thps2_trick_demo_animated.glb
+
+SECAO A - 89 ANIMACOES ORIGINAIS DO MODELO Cr10G (SVTX):
+SVTX    Frames Keyframes OBJ_Seq Arquivo_GLB
+------- ------ --------- ------- ----------------------------------------------
+CC10V       18        18 -       CC10V_4d302073.glb
+CC20V       10        10 -       CC20V_4d304073.glb
+CCw1V       10        10 -       CCw1V_4d3400f3.glb
+CCw2V        3         3 -       CCw2V_4d340173.glb
+CD10V       53        24 -       CD10V_4d382073.glb
+CD20V       53        24 -       CD20V_4d384073.glb
+CD30V        6         6 -       CD30V_4d386073.glb
+CI10V        9         9 -       CI10V_4d602073.glb
+CI20V        2         2 -       CI20V_4d604073.glb
+CI30V        3         3 -       CI30V_4d606073.glb
+CI40V        7         7 -       CI40V_4d608073.glb
+CI50V        8         8 -       CI50V_4d60a073.glb
+CI60V        2         2 -       CI60V_4d60c073.glb
+CI70V        4         4 -       CI70V_4d60e073.glb
+CI80V        4         4 -       CI80V_4d610073.glb
+CI90V        4         4 -       CI90V_4d612073.glb
+CJF1V       17        17 -       CJF1V_4d6d20f3.glb
+CJL1V       13        13 -       CJL1V_4d6de0f3.glb
+CJR1V        3         3 -       CJR1V_4d6ea0f3.glb
+CJR2V        2         2 -       CJR2V_4d6ea173.glb
+CJS1V        3         3 -       CJS1V_4d6ec0f3.glb
+CJU1V        8         8 SIM     CJU1V_4d6f00f3.glb
+CJh1V       11        11 -       CJh1V_4d6a20f3.glb
+CWD0V       12        12 -       CWD0V_4dd4e073.glb
+Cd1iV       11        11 -       Cd1iV_4c682973.glb
+CdFmV       16        16 -       CdFmV_4c6d2b73.glb
+CdPcV       11        11 -       CdPcV_4c6e6673.glb
+CdSiV       10        10 -       CdSiV_4c6ec973.glb
+CdfmV       21        21 -       CdfmV_4c69eb73.glb
+CdvmV       25        24 -       CdvmV_4c6beb73.glb
+Ce10V       25        24 -       Ce10V_4c702073.glb
+Ce20V        2         2 -       Ce20V_4c704073.glb
+Ce30V        4         4 -       Ce30V_4c706073.glb
+Ce40V        2         2 -       Ce40V_4c708073.glb
+Cf1bV       14        14 -       Cf1bV_4c7825f3.glb
+Cf2bV        4         4 -       Cf2bV_4c7845f3.glb
+Cf3bV        2         2 -       Cf3bV_4c7865f3.glb
+Cf4bV        3         3 -       Cf4bV_4c7885f3.glb
+Cf5bV        2         2 -       Cf5bV_4c78a5f3.glb
+Cf6bV        3         3 -       Cf6bV_4c78c5f3.glb
+CfS1V        4         4 -       CfS1V_4c7ec0f3.glb
+CfS2V        3         3 -       CfS2V_4c7ec173.glb
+CfS3V        3         3 -       CfS3V_4c7ec1f3.glb
+CfS4V        3         3 -       CfS4V_4c7ec273.glb
+CfS5V        3         3 -       CfS5V_4c7ec2f3.glb
+CfS6V        9         9 -       CfS6V_4c7ec373.glb
+Cg1tV        5         5 -       Cg1tV_4c802ef3.glb
+ChcmV        8         8 -       ChcmV_4c898b73.glb
+Cm10V       16        16 -       Cm10V_4cb02073.glb
+Cm1cV       16        16 -       Cm1cV_4cb02673.glb
+Cm1oV       89        24 -       Cm1oV_4cb02c73.glb
+Co1iV       14        14 -       Co1iV_4cc02973.glb
+Co2iV       15        15 -       Co2iV_4cc04973.glb
+Co3iV        8         8 -       Co3iV_4cc06973.glb
+Cp10V        5         5 -       Cp10V_4cc82073.glb
+Cr10V       11        11 SIM     Cr10V_4cd82073.glb
+Cr20V       36        24 SIM     Cr20V_4cd84073.glb
+CrD1V        4         4 -       CrD1V_4cdce0f3.glb
+CrD2V        1         1 -       CrD2V_4cdce173.glb
+CrR0V       11        11 SIM     CrR0V_4cdea073.glb
+CrS1V        5         5 SIM     CrS1V_4cdec0f3.glb
+CrW0V       13        13 SIM     CrW0V_4cdf4073.glb
+CrW2V        2         2 -       CrW2V_4cdf4173.glb
+CrW3V        2         2 -       CrW3V_4cdf41f3.glb
+Cs1bV        4         4 -       Cs1bV_4ce025f3.glb
+Cs1iV        4         4 -       Cs1iV_4ce02973.glb
+Cs2iV        2         2 -       Cs2iV_4ce04973.glb
+Cs2kV       26        24 -       Cs2kV_4ce04a73.glb
+Cs3kV       36        24 -       Cs3kV_4ce06a73.glb
+Cs5kV       31        24 -       Cs5kV_4ce0aa73.glb
+Cs6kV       51        24 -       Cs6kV_4ce0ca73.glb
+Ct10V        7         7 -       Ct10V_4ce82073.glb
+Cu1rV       24        24 -       Cu1rV_4cf02df3.glb
+Cv1iV        6         6 -       Cv1iV_4cf82973.glb
+Cv2iV       14        14 -       Cv2iV_4cf84973.glb
+Cv3iV        9         9 -       Cv3iV_4cf86973.glb
+Cw10V       17        17 -       Cw10V_4d002073.glb
+Cw12V       43        24 -       Cw12V_4d002173.glb
+Cw1bV        3         3 -       Cw1bV_4d0025f3.glb
+Cw20V       13        13 -       Cw20V_4d004073.glb
+Cw22V       34        24 -       Cw22V_4d004173.glb
+Cw30V        2         2 -       Cw30V_4d006073.glb
+Cw32V       16        16 -       Cw32V_4d006173.glb
+Cw40V        2         2 -       Cw40V_4d008073.glb
+Cw42V        8         8 -       Cw42V_4d008173.glb
+Cw52V       24        24 -       Cw52V_4d00a173.glb
+Cw62V       18        18 -       Cw62V_4d00c173.glb
+Cw63V       18        18 -       Cw63V_4d00c1f3.glb
+Cy10V       99        24 -       Cy10V_4d102073.glb
+
+SECAO B - 35 VARIANTES OFICIAIS DO PERSONAGEM CRASH NO JOGO:
+TGEO    NSF_Orig  Verts  Tris SVTX_Ref nSVTX Arquivo_GLB
+------- -------- ------ ----- -------- ----- ----------------------------------
+CA1dG   S000000D     26    39 CA1dV        1 CA1dG_4d2026d5.glb
+CB15G   S0000005    185   339 CB15V        1 CB15G_4d2822d5.glb
+CB1jG   S0000017     75    97 CB1jV        6 CB1jG_4d2829d5.glb
+CB2jG   S0000013     70    95 CBajV        3 CB2jG_4d2849d5.glb
+CD1dG   S000000D    165   210 CD1dV        2 CD1dG_4d3826d5.glb
+CE10G   S0000003    122   220 CE10V       19 CE10G_4d402055.glb
+CM1kG   S0000014    448   832 CM1kV       84 CM1kG_4d802a55.glb
+CS1eG   S000000E    257   470 CS1eV       20 CS1eG_4db02755.glb
+CS2eG   S000000E    363   434 CS4eV        2 CS2eG_4db04755.glb
+CS3eG   S000000E    304   556 CS5eV       30 CS3eG_4db06755.glb
+Cc1iG   S0000012    305   574 Cc1iV        4 Cc1iG_4c602955.glb
+Cd16G   S0000006    313   582 Ci16V        3 Cd16G_4c682355.glb
+Cd1cG   S0000010    443   840 Cd1cV       12 Cd1cG_4c682655.glb
+CdKeG   S000000E    257   470 CdKeV        2 CdKeG_4c6dc755.glb
+Cda0G   S0000003    306   568 Cda0V       23 Cda0G_4c694055.glb
+CdkeG   S000000E    348   551 CdkeV        2 CdkeG_4c6a8755.glb
+CdpmG   S0000016    321   574 CdpmV        3 CdpmG_4c6b2b55.glb
+CdsiG   S0000012    130   242 CdsiV        3 CdsiG_4c6b8955.glb
+Cf1rG   S0000004   1367   574 Cf1rV        3 Cf1rG_4c782dd5.glb
+Cgb0G   S000000B     93   164 Cgb0V       39 Cgb0G_4c816055.glb
+Ch10G   S0000016    305   574 Ch10V       20 Ch10G_4c882055.glb
+Ch20G   S0000016    570   819 Ch40V        2 Ch20G_4c884055.glb
+Ci13G   S0000003    313   582 Ci13V        2 Ci13G_4c9021d5.glb
+Cr10G   S0000002    305   574 Cr10V     1214 Cr10G_4cd82055.glb
+Cw2bG   S000000F    129   202 Cw2bV        2 Cw2bG_4d0045d5.glb
+Cy00G   S0000002     26    48 Cy00V       22 Cy00G_4d100055.glb
+Si10G   S000000A    286   537 Cw6aV       22 Si10G_6c902055.glb
+Si12G   S0000002    286   537 Si12V        8 Si12G_6c902155.glb
+Si1dG   S000000D    119   208 CjfdV       16 Si1dG_6c9026d5.glb
+Sj1dG   S000000D    159   269 Sj1dV       60 Sj1dG_6c9826d5.glb
+Sj2dG   S000000D    119   208 SjhdV        8 Sj2dG_6c9846d5.glb
+St1aG   S000000A    412   789 Sr1aV       16 St1aG_6ce82555.glb
+WF10G   S0000003    829   732 WF10V       17 WF10G_75482055.glb
+WiBcG   S000000B    248   386 WiBcV        9 WiBcG_7494a655.glb
+WiBlG   S0000002    435   586 WiBlV       11 WiBlG_7494aad5.glb
+
+SECAO C - 6 POSES DE MANOBRA THPS2 (Euler XYZ graus no esqueleto de 18 ossos):
+  * 01_Skater_Stance_Regular:
+      pelvis_trans_m=[0.0, -0.09, 0.0] | board_trans_m=[0.0, 0.0, 0.0] | board_rot_deg=[0.0, 0.0, 0.0]
+      rotacoes_ossos: pelvis=[8.0, -72.0, 0.0], stomach=[6.0, 16.0, 0.0], torso=[8.0, 28.0, 0.0], head=[-12.0, 32.0, 0.0], bicep_l=[-12.0, 0.0, 24.0], forearm_l=[-25.0, 15.0, 10.0], bicep_r=[-12.0, 0.0, -24.0], forearm_r=[-25.0, -15.0, -10.0], thigh_l=[-30.0, 10.0, 8.0], shin_l=[48.0, 0.0, 0.0], foot_l=[-15.0, 0.0, 0.0], thigh_r=[-30.0, -10.0, -8.0], shin_r=[48.0, 0.0, 0.0], foot_r=[-15.0, 0.0, 0.0]
+  * 02_Ollie_Pop_Crouch:
+      pelvis_trans_m=[0.0, -0.22, -0.02] | board_trans_m=[0.0, 0.08, 0.02] | board_rot_deg=[-24.0, 0.0, 0.0]
+      rotacoes_ossos: pelvis=[18.0, -68.0, 0.0], stomach=[14.0, 14.0, 0.0], torso=[12.0, 22.0, 0.0], head=[-20.0, 28.0, 0.0], bicep_l=[-20.0, 0.0, 42.0], forearm_l=[-30.0, 0.0, 15.0], bicep_r=[-20.0, 0.0, -42.0], forearm_r=[-30.0, 0.0, -15.0], thigh_l=[-62.0, 10.0, 12.0], shin_l=[92.0, 0.0, 0.0], foot_l=[-25.0, 0.0, 0.0], thigh_r=[-48.0, -10.0, -12.0], shin_r=[78.0, 0.0, 0.0], foot_r=[-18.0, 0.0, 0.0]
+  * 03_Indy_Grab_Air:
+      pelvis_trans_m=[0.0, -0.14, 0.0] | board_trans_m=[0.0, 0.24, 0.06] | board_rot_deg=[10.0, 0.0, -22.0]
+      rotacoes_ossos: pelvis=[22.0, -68.0, -8.0], stomach=[16.0, 12.0, 0.0], torso=[18.0, 22.0, 0.0], head=[-25.0, 28.0, 0.0], bicep_l=[10.0, 0.0, 58.0], forearm_l=[0.0, 0.0, 15.0], bicep_r=[-58.0, 12.0, 14.0], forearm_r=[-32.0, 0.0, 15.0], thigh_l=[-76.0, 14.0, 15.0], shin_l=[106.0, 0.0, 0.0], foot_l=[-18.0, 0.0, 0.0], thigh_r=[-72.0, -14.0, -15.0], shin_r=[100.0, 0.0, 0.0], foot_r=[-18.0, 0.0, 0.0]
+  * 04_Christ_Air_Special:
+      pelvis_trans_m=[0.0, 0.04, 0.0] | board_trans_m=[0.24, -0.16, 0.1] | board_rot_deg=[12.0, 8.0, -32.0]
+      rotacoes_ossos: pelvis=[-8.0, 0.0, 0.0], stomach=[-5.0, 0.0, 0.0], torso=[-6.0, 0.0, 0.0], head=[8.0, 0.0, 0.0], bicep_l=[0.0, 0.0, 68.0], forearm_l=[0.0, 0.0, 14.0], bicep_r=[0.0, 0.0, -68.0], forearm_r=[0.0, 0.0, -14.0], thigh_l=[-6.0, 0.0, 4.0], shin_l=[16.0, 0.0, 0.0], foot_l=[15.0, 0.0, 0.0], thigh_r=[-6.0, 0.0, -4.0], shin_r=[16.0, 0.0, 0.0], foot_r=[15.0, 0.0, 0.0]
+  * 05_Nose_Manual_Balance:
+      pelvis_trans_m=[0.0, -0.12, 0.06] | board_trans_m=[0.0, 0.05, 0.0] | board_rot_deg=[16.0, 0.0, 0.0]
+      rotacoes_ossos: pelvis=[8.0, -72.0, -6.0], stomach=[10.0, 18.0, 0.0], torso=[10.0, 26.0, 0.0], head=[-14.0, 28.0, 0.0], bicep_l=[-8.0, 0.0, 38.0], forearm_l=[-15.0, 0.0, 12.0], bicep_r=[-8.0, 0.0, -38.0], forearm_r=[-15.0, 0.0, -12.0], thigh_l=[-45.0, 8.0, 10.0], shin_l=[68.0, 0.0, 0.0], foot_l=[-10.0, 0.0, 0.0], thigh_r=[-30.0, -8.0, -10.0], shin_r=[48.0, 0.0, 0.0], foot_r=[-15.0, 0.0, 0.0]
+  * 06_Kickflip_Tuck:
+      pelvis_trans_m=[0.0, -0.14, 0.0] | board_trans_m=[0.0, 0.02, 0.0] | board_rot_deg=[6.0, 0.0, 145.0]
+      rotacoes_ossos: pelvis=[12.0, -66.0, 0.0], stomach=[10.0, 16.0, 0.0], torso=[8.0, 24.0, 0.0], head=[-16.0, 26.0, 0.0], bicep_l=[-15.0, 0.0, 44.0], forearm_l=[-25.0, 0.0, 10.0], bicep_r=[-15.0, 0.0, -44.0], forearm_r=[-25.0, 0.0, -10.0], thigh_l=[-72.0, 14.0, 12.0], shin_l=[105.0, 0.0, 0.0], foot_l=[-22.0, 0.0, 0.0], thigh_r=[-65.0, -14.0, -12.0], shin_r=[95.0, 0.0, 0.0], foot_r=[-18.0, 0.0, 0.0]

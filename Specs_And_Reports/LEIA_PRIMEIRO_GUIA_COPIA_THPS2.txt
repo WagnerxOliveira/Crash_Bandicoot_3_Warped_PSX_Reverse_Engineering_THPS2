@@ -1,0 +1,51 @@
+================================================================================
+CRASH BANDICOOT 3 -> TONY HAWK'S PRO SKATER 2 | GUIA DE COPIA E INTEGRACAO
+================================================================================
+
+RESPOSTA DIRETA:
+  SIM! Copie ESTA pasta unica inteira (crash3_thps2_master) com todas as suas
+  subpastas intactas diretamente para dentro da pasta principal do seu projeto THPS2.
+  Exemplo: <SEU_PROJETO_THPS2>\crash3_thps2_master\
+
+O QUE FOI CORRIGIDO E ORGANIZADO PARA PORTABILIDADE 100%:
+  1. Pasta unica mestre autossuficiente (zero arquivos soltos ou caminhos fixos).
+  2. Todos os scripts em 03_tools_portaveis/ calculam o diretorio via BUNDLE_ROOT
+     (funciona em qualquer letra de drive ou subpasta do projeto THPS2).
+  3. Todos os modelos GLB/GLTF/OBJ/DAE (Crash, 1.042 TGEO, 445 WGEO, 89 anims) nao
+     possuem mais dupla multiplicacao COLOR_0 sobre texturas ja assadas.
+  4. Todos os OBJs (unified + 16 partes) sao SOLDADOS (305 v no unificado; <= 138 v
+     por parte rigida, dentro do limite 255 do PlayStation 1) e mapeados em costura.
+  5. build_crash_thps2_in_blender.py corrigido para eixo Blender Z-up (x, -z, y).
+  6. COLLADA .dae exportado tanto em A-Pose quanto em T-Pose calibrada.
+
+RESUMO REAL EM DISCO:
+  - 00_especificacoes_cirurgicas_txt/ :      9 arquivos |      0,80 MB
+  - 01_crash_thps2_skater_ready/      :    703 arquivos |     51,27 MB
+  - 02_extracted_crash3_complete/     : 215173 arquivos |  1.830,50 MB
+  - 03_tools_portaveis/               :     14 arquivos |      0,60 MB
+  - TOTAL crash3_thps2_master/        : 215902 arquivos |  1.883,18 MB
+
+COMO COPIAR RAPIDO NO WINDOWS (segundos com PowerShell robocopy):
+  robocopy "crash3_thps2_master" "<CAMINHO_PROJETO_THPS2>\crash3_thps2_master" /E /MT:16
+
+CUIDADOS PARA GIT / UNITY / UNREAL / VS CODE:
+  - A subpasta 02_extracted_crash3_complete/02_nsf_chunks_and_entries_raw/ possui
+    mais de 201 mil arquivos binarios brutos da extracao do disco.
+  - Se o projeto THPS2 usa Git ou engine com auto-importacao, cole o conteudo de
+    .gitignore_recomendado_thps2.txt no seu .gitignore ou mantenha apenas
+    01_crash_thps2_skater_ready/ + 00_especificacoes_cirurgicas_txt/ + 03_tools_portaveis/
+    dentro da pasta ativa de assets monitorada pela engine.
+
+ESPECIFICACOES CIRURGICAS (.TXT e .JSON) PARA CONSULTA E EDICOES FUTURAS:
+  00_especificacoes_cirurgicas_txt/01_MAPA_GERAL_DE_PASTAS_E_ARQUIVOS.txt
+  00_especificacoes_cirurgicas_txt/02_ESQUELETO_18_OSSOS_E_CONVERSAO_COORDENADAS_THPS2.txt
+  00_especificacoes_cirurgicas_txt/03_16_PARTES_RIGIDAS_PIVOS_BBOX_E_COSTURAS.txt
+  00_especificacoes_cirurgicas_txt/04_TEXTURAS_UV_TIM_CLUT_VRAM_SPEC.txt
+  00_especificacoes_cirurgicas_txt/05_ANIMACOES_CR10G_E_VARIANTES_CRASH.txt
+  00_especificacoes_cirurgicas_txt/06_AUDIO_SFX_CRASH_E_DISCO_COMPLETO.txt
+  00_especificacoes_cirurgicas_txt/07_GUIA_MODIFICACOES_FUTURAS_THPS2.txt
+  00_especificacoes_cirurgicas_txt/crash_cr10g_surgical_master_data.json
+
+VALIDACAO POS-COPIA:
+  Depois de copiar crash3_thps2_master para dentro do projeto THPS2, execute:
+    python "<CAMINHO_PROJETO_THPS2>\crash3_thps2_master\03_tools_portaveis\verify_bundle_integrity.py"

@@ -1,0 +1,23 @@
+================================================================================
+RELATORIO DA SUITE DE 15 TESTES CIRURGICOS - CRASH3_THPS2_MASTER
+================================================================================
+
+[PASS] T01_portability_no_hardcoded_paths: 0 ocorrencias de caminho absoluto fixo em scripts, docs, manifests e 3D
+[PASS] T02_windows_max_path_safety: maior caminho relativo=152 chars (< 160), total_arquivos=215902
+[PASS] T03_iso_and_nsf_raw: 91/91 arquivos ISO + 42 NSFs, 2.282 chunks, 14.778 entries OK
+[PASS] T04_stage2_assets: 122 TPAG, 394 ADIO, 166 SDIO, 28 MIDI, 12 WAD slots, 3 CDEMO WAVs OK
+[PASS] T05_stage3_all_1521_glbs_and_objs: 1.042 TGEO + 445 WGEO + 34 cenarios combinados GLB sem COLOR_0 + 25 OBJs soldados OK
+[PASS] T06_rigged_skater_7_files_math: 5 GLBs + 2 GLTFs rigados: 18 ossos, IBM exact (<1e-4), WEIGHTS=1, normals=1, sem COLOR_0 OK
+[PASS] T07_collada_dae_apose_tpose: Ambos .dae (A-Pose e T-Pose) XML validos, 18 juntas/IBMs exatos e pesos=1.0 OK
+[PASS] T08_welded_unified_and_16_parts: unified=305v/574f, 16 partes soldadas max_v=138<=255, err_pivo=1.00e-06 OK
+[PASS] T09_seam_stitch_math: 145 pares soldados verificados nos OBJs, distancia_max=1.41e-06 m OK
+[PASS] T10_textures_and_psx_tim_roundtrip: PNGs 512/256/128 + BMP/TGA 256c + round-trip binario .TIM 8bpp & 4bpp OK
+[PASS] T11_master_json_cross_consistency: crash_cr10g_surgical_master_data.json: 305v/574t/18 ossos batem exatos (<1e-4) com OBJ e GLB
+[PASS] T12_all_89_anims_and_35_variants: 89/89 animacoes GLB + 35/35 variantes GLB/OBJ soldados e sem COLOR_0 OK
+[PASS] T13_all_79_crash_sfx_wavs: 79/79 WAVs SFX validos (22.050 Hz, mono 16-bit, nao silenciosos) OK
+[PASS] T14_blender_compile_and_zup_dryrun: py_compile + dry-run bpy OK: GLB T-Pose + 16 partes convertidas para Blender Z-up (px,-pz,py)
+[PASS] T15_surgical_txt_docs_validation: 9 arquivos .txt UTF-8 validados, nao vazios e caminhos cruzados existentes OK
+
+RESULTADO FINAL: 15/15 TESTES PASSARAM (0 ERROS)
+Executado de diretorio externo ao bundle: True
+Bundle raiz detectado                  : crash3_thps2_master

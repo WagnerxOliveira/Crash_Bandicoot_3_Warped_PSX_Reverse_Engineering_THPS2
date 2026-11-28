@@ -1,0 +1,57 @@
+================================================================================
+07. GUIA CIRURGICO DE MODIFICACOES FUTURAS NO PROJETO THPS2
+================================================================================
+
+Todos os scripts em 03_tools_portaveis/ sao 100% portaveis via BUNDLE_ROOT
+(Path(__file__).resolve().parent.parent). Funciona de qualquer pasta do seu PC.
+
+RECEITA 1 - AJUSTAR ESCALA, PIVOTS OU T-POSE E REGENERAR O CRASH THPS2:
+  1. Edite 03_tools_portaveis/build_crash_thps2_skater.py:
+     - Escalas: variaveis scale_170cm, scale_115cm e scale_thps2_psx (~70.0).
+     - Pivos articulares: funcao compute_joint_positions().
+     - Rotacoes T-Pose: funcao compute_tpose_calibration().
+     - Skin weights: funcao compute_smooth_skin_weights().
+     - Poses de skate: funcao build_thps2_trick_poses().
+  2. Rode:
+       python "03_tools_portaveis/build_crash_thps2_skater.py"
+       python "03_tools_portaveis/generate_surgical_docs_and_data.py"
+       python "03_tools_portaveis/verify_bundle_integrity.py"
+
+RECEITA 2 - COMPILAR SKATISTA PARA THPS2 CLASSICO (PS1 .PSX / PC .DDM / .SKN):
+  1. Carregue os 16 OBJs soldados com pivo local em:
+       01_crash_thps2_skater_ready/02_thps2_rigid_16_body_parts/local_pivot_parts/<parte>.obj
+     Cada parte ja tem origem (0,0,0) no seu pivo articular e <= 138 vertices!
+  2. Monte a hierarquia e offsets exatos usando:
+       01_crash_thps2_skater_ready/02_thps2_rigid_16_body_parts/thps2_hierarchy.json
+     (Para PSX GTE, aplique Y_psx = -Y_yup ou use a tabela 02_ESQUELETO...txt).
+  3. Costure os vertices de junta entre membro pai e filho sem frestas usando:
+       01_crash_thps2_skater_ready/02_thps2_rigid_16_body_parts/seam_stitch_table.json
+     (campo welded_part_stitch_pairs com indices exatos 0-based e 1-based de cada .obj).
+  4. Texturas nativas ja prontas em 01_crash_thps2_skater_ready/03_textures_psx_and_modern/:
+       - crash_256color_8bpp.tim / crash_16color_4bpp.tim (PlayStation TIM)
+       - crash_256color_indexed.bmp / .tga (ferramentas PC/DDM)
+  5. Dados brutos completos por vertice e triangulo (RGB PSX, pesos, UV):
+       00_especificacoes_cirurgicas_txt/crash_cr10g_surgical_master_data.json
+
+RECEITA 3 - BLENDER 3.x / 4.x (.FBX, EDICAO VISUAL E RETARGETING DE MANOBRAS):
+  1. Rode o script portavel incluido:
+       blender --background --python "01_crash_thps2_skater_ready/04_thps2_trick_pose_tests_and_blender/build_crash_thps2_in_blender.py"
+     Ele importa crash_thps2_skater_tpose_170cm.glb, posiciona as 16 partes rigidas
+     ja convertidas para Z-up (px, -pz, py) e exporta crash_thps2_skater_tpose_blender.fbx.
+  2. Para retargeting de animacoes do THPS2/THUG/Mixamo, importe:
+       01_crash_thps2_skater_ready/01_rigged_skater_unified/crash_thps2_skater_tpose_170cm.glb
+       (ou crash_thps2_skater_rigged_tpose.dae)
+     e mapeie os 18 ossos pela tabela bone_retargeting_map.json.
+
+RECEITA 4 - ENGINES MODERNAS (UNITY / UNREAL ENGINE / GODOT / REMAKE THPS2):
+  - Unity Humanoid : Importe crash_thps2_skater_tpose_170cm.glb ou .dae e configure o Avatar
+    usando a coluna Unity_Humanoid do arquivo bone_retargeting_map.json.
+  - Unreal Engine  : Importe o .glb/.fbx, atribua o IK Rig usando a coluna unreal.
+  - Godot 4        : Importe diretamente qualquer .glb (material PBR sem COLOR_0 duplicado).
+  - Variantes extras (Moto/Biker, Scuba, Baby-T, Bazooka, Angel, etc.):
+    Estao todas prontas em 01_.../05_crash_all_original_animations_and_variants/crash_other_tgeo_variants/.
+
+RECEITA 5 - REVALIDACAO POS-EDICAO:
+  Apos qualquer alteracao em modelos, pivos, texturas ou scripts, execute de QUALQUER pasta:
+    python "<CAMINHO>/crash3_thps2_master/03_tools_portaveis/verify_bundle_integrity.py"
+  Todos os 15 testes cirurgicos devem retornar PASS (codigo de saida 0).

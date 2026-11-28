@@ -1,0 +1,138 @@
+================================================================================
+04. ESPECIFICACAO DE TEXTURAS, UVs, PALETAS CLUT E BINARIOS PSX .TIM
+================================================================================
+
+REGRA CRITICA DE RENDERIZACAO:
+  - crash_albedo_baked_512.png / 256.png / 128.png ja contem as cores dos vertices
+    PSX (POLY_G3 e POLY_GT3, modulacao C*T/128) assadas nos pixels do atlas.
+  - Todos os .glb/.gltf/.obj exportados NAO incluem COLOR_0 ou RGB nos vertices,
+    evitando escurecimento duplo em Blender, Unity, Unreal, Godot e glTF viewers.
+  - Convencao UV:
+      * glTF / .glb / .gltf : V top-down (0 = topo da imagem).
+      * .obj / COLLADA .dae : V convertido automaticamente (1.0 - v_gltf).
+
+INVENTARIO DE TEXTURAS EM 01_crash_thps2_skater_ready/03_textures_psx_and_modern/:
+Arquivo                          Tamanho(B)  Resolucao   Formato / Modo
+-------------------------------- ----------- ----------- ------------------------------
+Cr10T_4bpp_gray.png                    48156 1024x128    PNG modo L
+Cr10T_cluts.png                        21070 1024x256    PNG modo RGBA
+Cr10T_raw_64kb.tpag                    65536 VRAM        TPAG bruto PSX (64 KB VRAM page)
+Cr10T_sub0_bpp0_clut_x288_y5.png       15836 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x320_y5.png       16735 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x320_y9.png       27758 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x32_y10.png       21487 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x32_y6.png        26600 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x352_y9.png       27166 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x384_y5.png       26791 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x384_y9.png       27993 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x416_y5.png       18820 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x416_y9.png       27634 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x448_y9.png       28003 256x128     PNG modo RGBA
+Cr10T_sub0_bpp0_clut_x64_y10.png       25540 256x128     PNG modo RGBA
+Cr10T_sub0_bpp1_clut_x0_y1.png         46780 256x128     PNG modo RGBA
+Cr10T_sub0_bpp1_clut_x0_y2.png         46369 256x128     PNG modo RGBA
+Cr10T_sub1_bpp0_clut_x0_y10.png        27484 256x128     PNG modo RGBA
+Cr10T_sub1_bpp0_clut_x256_y0.png       26711 256x128     PNG modo RGBA
+Cr10T_sub1_bpp0_clut_x288_y0.png       26454 256x128     PNG modo RGBA
+Cr10T_sub1_bpp0_clut_x32_y0.png        21608 256x128     PNG modo RGBA
+Cr10T_sub1_bpp0_clut_x416_y0.png       22270 256x128     PNG modo RGBA
+Cr10T_sub1_bpp0_clut_x416_y8.png        4453 256x128     PNG modo RGBA
+Cr10T_sub1_bpp0_clut_x448_y5.png       12657 256x128     PNG modo RGBA
+Cr10T_sub1_bpp0_clut_x480_y0.png       27339 256x128     PNG modo RGBA
+Cr10T_sub1_bpp0_clut_x480_y9.png       28424 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x0_y5.png         23712 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x0_y8.png         20464 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x128_y5.png       24268 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x128_y6.png       23181 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x128_y8.png       20596 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x160_y5.png       21939 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x160_y6.png       19147 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x160_y8.png       20339 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x192_y5.png       24987 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x224_y0.png       17918 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x256_y5.png       15811 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x320_y0.png       22109 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x320_y8.png       13607 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x32_y0.png        18856 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x32_y8.png        20962 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x352_y5.png       25132 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x352_y8.png        9775 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x384_y0.png       18897 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x416_y7.png       21889 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x448_y0.png       23505 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x448_y7.png       20060 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x448_y8.png       12683 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x480_y7.png       19710 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x480_y8.png       11618 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x64_y5.png        18979 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x64_y8.png        20629 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x96_y5.png        23732 256x128     PNG modo RGBA
+Cr10T_sub2_bpp0_clut_x96_y8.png        20735 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x0_y6.png          6958 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x0_y7.png         14456 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x0_y9.png         17891 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x128_y0.png       17025 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x128_y10.png       16285 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x128_y7.png       14679 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x128_y9.png       19206 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x160_y0.png       17559 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x160_y7.png       16399 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x160_y9.png       19276 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x192_y0.png        3195 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x192_y6.png       18729 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x192_y7.png       17287 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x192_y8.png       15806 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x224_y6.png       16435 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x224_y7.png       16616 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x224_y8.png       16294 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x256_y6.png       17602 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x256_y7.png       17813 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x256_y8.png       14388 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x256_y9.png       17227 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x288_y7.png       16185 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x288_y8.png       11494 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x288_y9.png       17056 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x320_y7.png       15719 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x32_y5.png        15127 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x32_y7.png        17385 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x32_y9.png        15258 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x352_y0.png        7306 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x352_y6.png       18246 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x384_y6.png       17251 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x384_y7.png        5481 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x416_y0.png       14850 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x416_y6.png       18860 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x448_y6.png       18675 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x448_y7.png       15394 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x480_y5.png        6949 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x480_y6.png       18609 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x64_y0.png        13871 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x64_y6.png        11689 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x64_y7.png        17423 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x64_y9.png        18004 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x96_y0.png        15295 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x96_y10.png       16620 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x96_y6.png        10559 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x96_y7.png        16370 256x128     PNG modo RGBA
+Cr10T_sub3_bpp0_clut_x96_y9.png        17640 256x128     PNG modo RGBA
+crash_16color_4bpp.tim                 32832 64x256u16   PSX TIM 4bpp (16 cores) (magic=0x10, flags=0x08)
+crash_256color_8bpp.tim                66080 128x256u16  PSX TIM 8bpp (256 cores) (magic=0x10, flags=0x09)
+crash_256color_indexed.bmp             66614 256x256     BMP modo P
+crash_256color_indexed.tga             66322 256x256     TGA modo P
+crash_albedo_baked_128.png             12548 128x128     PNG modo RGBA
+crash_albedo_baked_256.png             27465 256x256     PNG modo RGBA
+crash_albedo_baked_512.png             88784 512x512     PNG modo RGBA
+crash_psx_pure_texture_256.png         25706 256x256     PNG modo RGBA
+
+CABECALHOS BINARIOS EXATOS DOS ARQUIVOS PSX .TIM:
+  - crash_256color_8bpp.tim:
+      magic=0x10, flags=0x09 (8bpp (256 cores)), total=66080 bytes
+      CLUT VRAM : x=0, y=480, w=256 cores, h=1, bloco=524 bytes
+      PIXEL VRAM: x=320, y=0, w_u16=128 words, h=256, bloco=65548 bytes
+  - crash_16color_4bpp.tim:
+      magic=0x10, flags=0x08 (4bpp (16 cores)), total=32832 bytes
+      CLUT VRAM : x=0, y=480, w=16 cores, h=1, bloco=44 bytes
+      PIXEL VRAM: x=320, y=0, w_u16=64 words, h=256, bloco=32780 bytes
+
+PAGINAS DE TEXTURA EXTRAIDAS DO DISCO COMPLETO: 122 TPAGs unicos
+Local: 02_extracted_crash3_complete/03_textures_tpag/

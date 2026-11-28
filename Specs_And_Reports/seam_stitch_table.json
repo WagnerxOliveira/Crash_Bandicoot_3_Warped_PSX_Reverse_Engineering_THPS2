@@ -1,0 +1,4110 @@
+{
+  "seam_links": [
+    {
+      "tri_index": 21,
+      "tri_part": "head",
+      "vert_index": 21,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.09462,
+        0.92727,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 22,
+      "tri_part": "torso",
+      "vert_index": 20,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        -0.17346,
+        1.20545,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 24,
+      "tri_part": "torso",
+      "vert_index": 24,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        -0.22077,
+        1.08182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 25,
+      "tri_part": "head",
+      "vert_index": 23,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.14192,
+        0.89636,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 27,
+      "tri_part": "head",
+      "vert_index": 27,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.45731,
+        0.95818,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 28,
+      "tri_part": "bicep_r",
+      "vert_index": 24,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        -0.22077,
+        1.08182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 29,
+      "tri_part": "bicep_r",
+      "vert_index": 29,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.48885,
+        0.74182,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 30,
+      "tri_part": "bicep_r",
+      "vert_index": 29,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.48885,
+        0.74182,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 31,
+      "tri_part": "forearm_r",
+      "vert_index": 30,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.37846,
+        0.89636,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 32,
+      "tri_part": "bicep_r",
+      "vert_index": 31,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.47308,
+        0.74182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 33,
+      "tri_part": "forearm_r",
+      "vert_index": 32,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.42577,
+        0.86545,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 34,
+      "tri_part": "bicep_r",
+      "vert_index": 33,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.48885,
+        0.74182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 41,
+      "tri_part": "bicep_r",
+      "vert_index": 39,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.23654,
+        1.17455,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 42,
+      "tri_part": "torso",
+      "vert_index": 37,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.39423,
+        0.98909,
+        -0.19249
+      ]
+    },
+    {
+      "tri_index": 43,
+      "tri_part": "torso",
+      "vert_index": 20,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        -0.17346,
+        1.20545,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 44,
+      "tri_part": "head",
+      "vert_index": 39,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.23654,
+        1.17455,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 48,
+      "tri_part": "head",
+      "vert_index": 43,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.29961,
+        1.20545,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 49,
+      "tri_part": "torso",
+      "vert_index": 40,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        -0.17346,
+        1.29818,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 50,
+      "tri_part": "torso",
+      "vert_index": 38,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.42577,
+        0.98909,
+        -0.19249
+      ]
+    },
+    {
+      "tri_index": 51,
+      "tri_part": "bicep_r",
+      "vert_index": 43,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.29961,
+        1.20545,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 52,
+      "tri_part": "head",
+      "vert_index": 43,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.29961,
+        1.20545,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 52,
+      "tri_part": "head",
+      "vert_index": 44,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.47308,
+        0.98909,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 53,
+      "tri_part": "head",
+      "vert_index": 43,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.29961,
+        1.20545,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 82,
+      "tri_part": "head",
+      "vert_index": 64,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.29961,
+        1.20545,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 83,
+      "tri_part": "torso",
+      "vert_index": 17,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.17346,
+        1.29818,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 84,
+      "tri_part": "head",
+      "vert_index": 65,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.23654,
+        1.17455,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 85,
+      "tri_part": "torso",
+      "vert_index": 18,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.17346,
+        1.20545,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 86,
+      "tri_part": "torso",
+      "vert_index": 18,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.17346,
+        1.20545,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 87,
+      "tri_part": "head",
+      "vert_index": 67,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.09462,
+        0.92727,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 88,
+      "tri_part": "torso",
+      "vert_index": 19,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.0,
+        1.23636,
+        -0.19249
+      ]
+    },
+    {
+      "tri_index": 89,
+      "tri_part": "torso",
+      "vert_index": 68,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        0.06308,
+        0.77273,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 90,
+      "tri_part": "stomach",
+      "vert_index": 21,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.09462,
+        0.92727,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 91,
+      "tri_part": "stomach",
+      "vert_index": 70,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        -0.04731,
+        0.68,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 92,
+      "tri_part": "stomach",
+      "vert_index": 70,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        -0.04731,
+        0.68,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 93,
+      "tri_part": "stomach",
+      "vert_index": 21,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.09462,
+        0.92727,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 94,
+      "tri_part": "torso",
+      "vert_index": 71,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        -0.09462,
+        0.74182,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 95,
+      "tri_part": "stomach",
+      "vert_index": 23,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.14192,
+        0.89636,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 96,
+      "tri_part": "torso",
+      "vert_index": 72,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        -0.09462,
+        0.86545,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 96,
+      "tri_part": "torso",
+      "vert_index": 25,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        -0.17346,
+        1.14364,
+        0.11549
+      ]
+    },
+    {
+      "tri_index": 97,
+      "tri_part": "head",
+      "vert_index": 72,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        -0.09462,
+        0.86545,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 98,
+      "tri_part": "stomach",
+      "vert_index": 73,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        -0.04731,
+        1.05091,
+        0.07699
+      ]
+    },
+    {
+      "tri_index": 99,
+      "tri_part": "head",
+      "vert_index": 74,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        0.0,
+        0.86545,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 155,
+      "tri_part": "head",
+      "vert_index": 27,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.45731,
+        0.95818,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 156,
+      "tri_part": "bicep_r",
+      "vert_index": 45,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        -0.29961,
+        1.20545,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 161,
+      "tri_part": "bicep_r",
+      "vert_index": 105,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.52038,
+        0.74182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 162,
+      "tri_part": "forearm_r",
+      "vert_index": 34,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.48885,
+        0.89636,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 163,
+      "tri_part": "forearm_r",
+      "vert_index": 106,
+      "vert_part": "hand_r",
+      "world_pos_170cm": [
+        -0.52038,
+        0.64909,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 164,
+      "tri_part": "forearm_r",
+      "vert_index": 106,
+      "vert_part": "hand_r",
+      "world_pos_170cm": [
+        -0.52038,
+        0.64909,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 170,
+      "tri_part": "forearm_r",
+      "vert_index": 106,
+      "vert_part": "hand_r",
+      "world_pos_170cm": [
+        -0.52038,
+        0.64909,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 171,
+      "tri_part": "hand_r",
+      "vert_index": 109,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.50461,
+        0.71091,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 172,
+      "tri_part": "hand_r",
+      "vert_index": 109,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.50461,
+        0.71091,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 175,
+      "tri_part": "hand_r",
+      "vert_index": 114,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.44154,
+        0.71091,
+        0.11549
+      ]
+    },
+    {
+      "tri_index": 176,
+      "tri_part": "forearm_r",
+      "vert_index": 111,
+      "vert_part": "hand_r",
+      "world_pos_170cm": [
+        -0.50461,
+        0.58727,
+        0.19249
+      ]
+    },
+    {
+      "tri_index": 183,
+      "tri_part": "forearm_r",
+      "vert_index": 113,
+      "vert_part": "hand_r",
+      "world_pos_170cm": [
+        -0.39423,
+        0.61818,
+        0.19249
+      ]
+    },
+    {
+      "tri_index": 184,
+      "tri_part": "hand_r",
+      "vert_index": 107,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.45731,
+        0.68,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 185,
+      "tri_part": "hand_r",
+      "vert_index": 107,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.45731,
+        0.68,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 186,
+      "tri_part": "hand_r",
+      "vert_index": 107,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.45731,
+        0.68,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 197,
+      "tri_part": "forearm_r",
+      "vert_index": 27,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.45731,
+        0.95818,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 198,
+      "tri_part": "bicep_r",
+      "vert_index": 105,
+      "vert_part": "forearm_r",
+      "world_pos_170cm": [
+        -0.52038,
+        0.74182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 299,
+      "tri_part": "head",
+      "vert_index": 166,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        0.09462,
+        0.86545,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 300,
+      "tri_part": "stomach",
+      "vert_index": 75,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.11038,
+        1.05091,
+        0.07699
+      ]
+    },
+    {
+      "tri_index": 303,
+      "tri_part": "stomach",
+      "vert_index": 169,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.14192,
+        0.89636,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 304,
+      "tri_part": "torso",
+      "vert_index": 166,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        0.09462,
+        0.86545,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 304,
+      "tri_part": "torso",
+      "vert_index": 160,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.17346,
+        1.14364,
+        0.11549
+      ]
+    },
+    {
+      "tri_index": 305,
+      "tri_part": "head",
+      "vert_index": 169,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.14192,
+        0.89636,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 306,
+      "tri_part": "torso",
+      "vert_index": 170,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.22077,
+        1.08182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 308,
+      "tri_part": "torso",
+      "vert_index": 168,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        0.09462,
+        0.74182,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 309,
+      "tri_part": "stomach",
+      "vert_index": 67,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.09462,
+        0.92727,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 310,
+      "tri_part": "stomach",
+      "vert_index": 171,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.04731,
+        0.68,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 311,
+      "tri_part": "pelvis",
+      "vert_index": 68,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        0.06308,
+        0.77273,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 315,
+      "tri_part": "pelvis",
+      "vert_index": 175,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.12615,
+        0.43273,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 316,
+      "tri_part": "thigh_l",
+      "vert_index": 174,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.0,
+        0.52545,
+        0.07699
+      ]
+    },
+    {
+      "tri_index": 317,
+      "tri_part": "thigh_l",
+      "vert_index": 177,
+      "vert_part": "shin_l",
+      "world_pos_170cm": [
+        0.11038,
+        0.27818,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 318,
+      "tri_part": "shin_l",
+      "vert_index": 175,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.12615,
+        0.43273,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 319,
+      "tri_part": "thigh_l",
+      "vert_index": 178,
+      "vert_part": "shin_l",
+      "world_pos_170cm": [
+        0.205,
+        0.27818,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 320,
+      "tri_part": "shin_l",
+      "vert_index": 179,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.205,
+        0.43273,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 321,
+      "tri_part": "thigh_l",
+      "vert_index": 180,
+      "vert_part": "shin_l",
+      "world_pos_170cm": [
+        0.28385,
+        0.27818,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 322,
+      "tri_part": "thigh_l",
+      "vert_index": 180,
+      "vert_part": "shin_l",
+      "world_pos_170cm": [
+        0.28385,
+        0.27818,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 323,
+      "tri_part": "shin_l",
+      "vert_index": 182,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.205,
+        0.40182,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 324,
+      "tri_part": "thigh_l",
+      "vert_index": 183,
+      "vert_part": "shin_l",
+      "world_pos_170cm": [
+        0.25231,
+        0.27818,
+        0.11549
+      ]
+    },
+    {
+      "tri_index": 325,
+      "tri_part": "shin_l",
+      "vert_index": 184,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.14192,
+        0.40182,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 326,
+      "tri_part": "shin_l",
+      "vert_index": 184,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.14192,
+        0.40182,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 327,
+      "tri_part": "thigh_l",
+      "vert_index": 177,
+      "vert_part": "shin_l",
+      "world_pos_170cm": [
+        0.11038,
+        0.27818,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 332,
+      "tri_part": "thigh_l",
+      "vert_index": 188,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.14192,
+        0.55636,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 333,
+      "tri_part": "pelvis",
+      "vert_index": 187,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.18923,
+        0.46364,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 334,
+      "tri_part": "thigh_l",
+      "vert_index": 189,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.07885,
+        0.55636,
+        0.11549
+      ]
+    },
+    {
+      "tri_index": 335,
+      "tri_part": "pelvis",
+      "vert_index": 186,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.12615,
+        0.43273,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 336,
+      "tri_part": "thigh_l",
+      "vert_index": 174,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.0,
+        0.52545,
+        0.07699
+      ]
+    },
+    {
+      "tri_index": 337,
+      "tri_part": "pelvis",
+      "vert_index": 167,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        0.06308,
+        0.74182,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 338,
+      "tri_part": "pelvis",
+      "vert_index": 167,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        0.06308,
+        0.74182,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 339,
+      "tri_part": "stomach",
+      "vert_index": 192,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.09462,
+        0.68,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 340,
+      "tri_part": "pelvis",
+      "vert_index": 168,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        0.09462,
+        0.74182,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 343,
+      "tri_part": "pelvis",
+      "vert_index": 175,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.12615,
+        0.43273,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 344,
+      "tri_part": "thigh_l",
+      "vert_index": 193,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.15769,
+        0.55636,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 345,
+      "tri_part": "thigh_l",
+      "vert_index": 193,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.15769,
+        0.55636,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 346,
+      "tri_part": "pelvis",
+      "vert_index": 181,
+      "vert_part": "thigh_l",
+      "world_pos_170cm": [
+        0.23654,
+        0.43273,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 355,
+      "tri_part": "pelvis",
+      "vert_index": 197,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.18923,
+        0.46364,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 356,
+      "tri_part": "thigh_r",
+      "vert_index": 194,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        -0.07885,
+        0.55636,
+        0.11549
+      ]
+    },
+    {
+      "tri_index": 357,
+      "tri_part": "pelvis",
+      "vert_index": 198,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.12615,
+        0.43273,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 358,
+      "tri_part": "thigh_r",
+      "vert_index": 174,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.0,
+        0.52545,
+        0.07699
+      ]
+    },
+    {
+      "tri_index": 363,
+      "tri_part": "thigh_r",
+      "vert_index": 196,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        -0.14192,
+        0.55636,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 364,
+      "tri_part": "pelvis",
+      "vert_index": 202,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.23654,
+        0.43273,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 368,
+      "tri_part": "pelvis",
+      "vert_index": 204,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.12615,
+        0.43273,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 369,
+      "tri_part": "pelvis",
+      "vert_index": 204,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.12615,
+        0.43273,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 370,
+      "tri_part": "thigh_r",
+      "vert_index": 174,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        0.0,
+        0.52545,
+        0.07699
+      ]
+    },
+    {
+      "tri_index": 371,
+      "tri_part": "thigh_r",
+      "vert_index": 205,
+      "vert_part": "shin_r",
+      "world_pos_170cm": [
+        -0.11038,
+        0.27818,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 372,
+      "tri_part": "shin_r",
+      "vert_index": 204,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.12615,
+        0.43273,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 373,
+      "tri_part": "thigh_r",
+      "vert_index": 206,
+      "vert_part": "shin_r",
+      "world_pos_170cm": [
+        -0.205,
+        0.27818,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 374,
+      "tri_part": "shin_r",
+      "vert_index": 207,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.205,
+        0.43273,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 375,
+      "tri_part": "thigh_r",
+      "vert_index": 208,
+      "vert_part": "shin_r",
+      "world_pos_170cm": [
+        -0.28385,
+        0.27818,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 376,
+      "tri_part": "thigh_r",
+      "vert_index": 203,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        -0.15769,
+        0.55636,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 377,
+      "tri_part": "thigh_r",
+      "vert_index": 203,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        -0.15769,
+        0.55636,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 378,
+      "tri_part": "thigh_r",
+      "vert_index": 208,
+      "vert_part": "shin_r",
+      "world_pos_170cm": [
+        -0.28385,
+        0.27818,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 379,
+      "tri_part": "shin_r",
+      "vert_index": 201,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.22077,
+        0.40182,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 380,
+      "tri_part": "thigh_r",
+      "vert_index": 209,
+      "vert_part": "shin_r",
+      "world_pos_170cm": [
+        -0.25231,
+        0.27818,
+        0.11549
+      ]
+    },
+    {
+      "tri_index": 381,
+      "tri_part": "shin_r",
+      "vert_index": 200,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.14192,
+        0.40182,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 382,
+      "tri_part": "shin_r",
+      "vert_index": 200,
+      "vert_part": "thigh_r",
+      "world_pos_170cm": [
+        -0.14192,
+        0.40182,
+        0.15399
+      ]
+    },
+    {
+      "tri_index": 383,
+      "tri_part": "thigh_r",
+      "vert_index": 205,
+      "vert_part": "shin_r",
+      "world_pos_170cm": [
+        -0.11038,
+        0.27818,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 384,
+      "tri_part": "pelvis",
+      "vert_index": 71,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        -0.09462,
+        0.74182,
+        -0.0385
+      ]
+    },
+    {
+      "tri_index": 385,
+      "tri_part": "stomach",
+      "vert_index": 195,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        -0.09462,
+        0.68,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 389,
+      "tri_part": "stomach",
+      "vert_index": 190,
+      "vert_part": "pelvis",
+      "world_pos_170cm": [
+        -0.03154,
+        0.64909,
+        0.07699
+      ]
+    },
+    {
+      "tri_index": 390,
+      "tri_part": "pelvis",
+      "vert_index": 211,
+      "vert_part": "stomach",
+      "world_pos_170cm": [
+        -0.06308,
+        0.74182,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 391,
+      "tri_part": "head",
+      "vert_index": 66,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.22077,
+        1.08182,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 391,
+      "tri_part": "head",
+      "vert_index": 212,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.37846,
+        0.95818,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 392,
+      "tri_part": "bicep_l",
+      "vert_index": 170,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.22077,
+        1.08182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 393,
+      "tri_part": "bicep_l",
+      "vert_index": 170,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.22077,
+        1.08182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 394,
+      "tri_part": "head",
+      "vert_index": 214,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.45731,
+        0.95818,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 401,
+      "tri_part": "head",
+      "vert_index": 64,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.29961,
+        1.20545,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 402,
+      "tri_part": "head",
+      "vert_index": 218,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.47308,
+        0.98909,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 402,
+      "tri_part": "head",
+      "vert_index": 64,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.29961,
+        1.20545,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 403,
+      "tri_part": "bicep_l",
+      "vert_index": 64,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.29961,
+        1.20545,
+        -0.07699
+      ]
+    },
+    {
+      "tri_index": 404,
+      "tri_part": "torso",
+      "vert_index": 219,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.42577,
+        0.98909,
+        -0.19249
+      ]
+    },
+    {
+      "tri_index": 405,
+      "tri_part": "bicep_l",
+      "vert_index": 65,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.23654,
+        1.17455,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 406,
+      "tri_part": "torso",
+      "vert_index": 220,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.39423,
+        0.98909,
+        -0.19249
+      ]
+    },
+    {
+      "tri_index": 407,
+      "tri_part": "bicep_l",
+      "vert_index": 66,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        0.22077,
+        1.08182,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 410,
+      "tri_part": "bicep_l",
+      "vert_index": 222,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.48885,
+        0.74182,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 411,
+      "tri_part": "bicep_l",
+      "vert_index": 222,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.48885,
+        0.74182,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 412,
+      "tri_part": "forearm_l",
+      "vert_index": 214,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.45731,
+        0.95818,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 414,
+      "tri_part": "forearm_l",
+      "vert_index": 225,
+      "vert_part": "hand_l",
+      "world_pos_170cm": [
+        0.52038,
+        0.64909,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 415,
+      "tri_part": "forearm_l",
+      "vert_index": 225,
+      "vert_part": "hand_l",
+      "world_pos_170cm": [
+        0.52038,
+        0.64909,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 416,
+      "tri_part": "forearm_l",
+      "vert_index": 227,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.48885,
+        0.89636,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 417,
+      "tri_part": "bicep_l",
+      "vert_index": 223,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.52038,
+        0.74182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 418,
+      "tri_part": "bicep_l",
+      "vert_index": 223,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.52038,
+        0.74182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 429,
+      "tri_part": "bicep_l",
+      "vert_index": 226,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.48885,
+        0.74182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 430,
+      "tri_part": "forearm_l",
+      "vert_index": 231,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.42577,
+        0.86545,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 431,
+      "tri_part": "bicep_l",
+      "vert_index": 232,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.47308,
+        0.74182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 432,
+      "tri_part": "forearm_l",
+      "vert_index": 221,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.37846,
+        0.89636,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 437,
+      "tri_part": "forearm_l",
+      "vert_index": 236,
+      "vert_part": "hand_l",
+      "world_pos_170cm": [
+        0.50461,
+        0.58727,
+        0.19249
+      ]
+    },
+    {
+      "tri_index": 438,
+      "tri_part": "hand_l",
+      "vert_index": 224,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.52038,
+        0.71091,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 439,
+      "tri_part": "hand_l",
+      "vert_index": 224,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.52038,
+        0.71091,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 441,
+      "tri_part": "hand_l",
+      "vert_index": 239,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.45731,
+        0.68,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 442,
+      "tri_part": "forearm_l",
+      "vert_index": 225,
+      "vert_part": "hand_l",
+      "world_pos_170cm": [
+        0.52038,
+        0.64909,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 453,
+      "tri_part": "forearm_l",
+      "vert_index": 243,
+      "vert_part": "hand_l",
+      "world_pos_170cm": [
+        0.39423,
+        0.61818,
+        0.19249
+      ]
+    },
+    {
+      "tri_index": 454,
+      "tri_part": "hand_l",
+      "vert_index": 235,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.44154,
+        0.68,
+        0.11549
+      ]
+    },
+    {
+      "tri_index": 460,
+      "tri_part": "hand_l",
+      "vert_index": 239,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.45731,
+        0.68,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 461,
+      "tri_part": "hand_l",
+      "vert_index": 239,
+      "vert_part": "forearm_l",
+      "world_pos_170cm": [
+        0.45731,
+        0.68,
+        0.0385
+      ]
+    },
+    {
+      "tri_index": 474,
+      "tri_part": "bicep_l",
+      "vert_index": 217,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        0.29961,
+        1.20545,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 475,
+      "tri_part": "head",
+      "vert_index": 214,
+      "vert_part": "bicep_l",
+      "world_pos_170cm": [
+        0.45731,
+        0.95818,
+        -0.11549
+      ]
+    },
+    {
+      "tri_index": 477,
+      "tri_part": "bicep_r",
+      "vert_index": 22,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.22077,
+        1.08182,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 480,
+      "tri_part": "bicep_r",
+      "vert_index": 24,
+      "vert_part": "head",
+      "world_pos_170cm": [
+        -0.22077,
+        1.08182,
+        0.0
+      ]
+    },
+    {
+      "tri_index": 481,
+      "tri_part": "head",
+      "vert_index": 252,
+      "vert_part": "bicep_r",
+      "world_pos_170cm": [
+        -0.37846,
+        0.95818,
+        -0.15399
+      ]
+    },
+    {
+      "tri_index": 481,
+      "tri_part": "head",
+      "vert_index": 22,
+      "vert_part": "torso",
+      "world_pos_170cm": [
+        -0.22077,
+        1.08182,
+        -0.15399
+      ]
+    }
+  ],
+  "count": 162,
+  "welded_part_stitch_pairs": [
+    {
+      "orig_cr10g_vert": 17,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 0,
+      "part_a_obj_v_1based": 1,
+      "part_b": "head",
+      "part_b_v_0based": 17,
+      "part_b_obj_v_1based": 18,
+      "world_pos_170cm": [
+        0.173461,
+        1.298182,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 18,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 1,
+      "part_a_obj_v_1based": 2,
+      "part_b": "head",
+      "part_b_v_0based": 18,
+      "part_b_obj_v_1based": 19,
+      "world_pos_170cm": [
+        0.173461,
+        1.205455,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 19,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 2,
+      "part_a_obj_v_1based": 3,
+      "part_b": "head",
+      "part_b_v_0based": 19,
+      "part_b_obj_v_1based": 20,
+      "world_pos_170cm": [
+        0.0,
+        1.236364,
+        -0.192485
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 20,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 3,
+      "part_a_obj_v_1based": 4,
+      "part_b": "head",
+      "part_b_v_0based": 20,
+      "part_b_obj_v_1based": 21,
+      "world_pos_170cm": [
+        -0.173461,
+        1.205455,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 21,
+      "primary_owner_part": "torso",
+      "part_a": "stomach",
+      "part_a_v_0based": 0,
+      "part_a_obj_v_1based": 1,
+      "part_b": "torso",
+      "part_b_v_0based": 4,
+      "part_b_obj_v_1based": 5,
+      "world_pos_170cm": [
+        -0.094615,
+        0.927273,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 21,
+      "primary_owner_part": "torso",
+      "part_a": "stomach",
+      "part_a_v_0based": 0,
+      "part_a_obj_v_1based": 1,
+      "part_b": "head",
+      "part_b_v_0based": 21,
+      "part_b_obj_v_1based": 22,
+      "world_pos_170cm": [
+        -0.094615,
+        0.927273,
+        -0.153988
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 21,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 4,
+      "part_a_obj_v_1based": 5,
+      "part_b": "head",
+      "part_b_v_0based": 21,
+      "part_b_obj_v_1based": 22,
+      "world_pos_170cm": [
+        -0.094615,
+        0.927273,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 22,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 5,
+      "part_a_obj_v_1based": 6,
+      "part_b": "head",
+      "part_b_v_0based": 22,
+      "part_b_obj_v_1based": 23,
+      "world_pos_170cm": [
+        -0.220769,
+        1.081818,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 22,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 5,
+      "part_a_obj_v_1based": 6,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        -0.220769,
+        1.081818,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 22,
+      "primary_owner_part": "torso",
+      "part_a": "head",
+      "part_a_v_0based": 22,
+      "part_a_obj_v_1based": 23,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        -0.220769,
+        1.081818,
+        -0.153988
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 23,
+      "primary_owner_part": "torso",
+      "part_a": "stomach",
+      "part_a_v_0based": 1,
+      "part_a_obj_v_1based": 2,
+      "part_b": "torso",
+      "part_b_v_0based": 6,
+      "part_b_obj_v_1based": 7,
+      "world_pos_170cm": [
+        -0.141923,
+        0.896364,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 23,
+      "primary_owner_part": "torso",
+      "part_a": "stomach",
+      "part_a_v_0based": 1,
+      "part_a_obj_v_1based": 2,
+      "part_b": "head",
+      "part_b_v_0based": 23,
+      "part_b_obj_v_1based": 24,
+      "world_pos_170cm": [
+        -0.141923,
+        0.896364,
+        -0.038497
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 23,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 6,
+      "part_a_obj_v_1based": 7,
+      "part_b": "head",
+      "part_b_v_0based": 23,
+      "part_b_obj_v_1based": 24,
+      "world_pos_170cm": [
+        -0.141923,
+        0.896364,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 24,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 7,
+      "part_a_obj_v_1based": 8,
+      "part_b": "head",
+      "part_b_v_0based": 24,
+      "part_b_obj_v_1based": 25,
+      "world_pos_170cm": [
+        -0.220769,
+        1.081818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 24,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 7,
+      "part_a_obj_v_1based": 8,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        -0.220769,
+        1.081818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 24,
+      "primary_owner_part": "head",
+      "part_a": "head",
+      "part_a_v_0based": 24,
+      "part_a_obj_v_1based": 25,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        -0.220769,
+        1.081818,
+        0.0
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 25,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 8,
+      "part_a_obj_v_1based": 9,
+      "part_b": "head",
+      "part_b_v_0based": 25,
+      "part_b_obj_v_1based": 26,
+      "world_pos_170cm": [
+        -0.173461,
+        1.143636,
+        0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 27,
+      "primary_owner_part": "bicep_r",
+      "part_a": "head",
+      "part_a_v_0based": 27,
+      "part_a_obj_v_1based": 28,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        -0.457307,
+        0.958182,
+        -0.115491
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 27,
+      "primary_owner_part": "bicep_r",
+      "part_a": "head",
+      "part_a_v_0based": 27,
+      "part_a_obj_v_1based": 28,
+      "part_b": "forearm_r",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        -0.457307,
+        0.958182,
+        -0.115491
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 27,
+      "primary_owner_part": "bicep_r",
+      "part_a": "bicep_r",
+      "part_a_v_0based": 2,
+      "part_a_obj_v_1based": 3,
+      "part_b": "forearm_r",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        -0.457307,
+        0.958182,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 29,
+      "primary_owner_part": "forearm_r",
+      "part_a": "bicep_r",
+      "part_a_v_0based": 4,
+      "part_a_obj_v_1based": 5,
+      "part_b": "forearm_r",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        -0.488846,
+        0.741818,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 30,
+      "primary_owner_part": "bicep_r",
+      "part_a": "bicep_r",
+      "part_a_v_0based": 5,
+      "part_a_obj_v_1based": 6,
+      "part_b": "forearm_r",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        -0.378461,
+        0.896364,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 31,
+      "primary_owner_part": "forearm_r",
+      "part_a": "bicep_r",
+      "part_a_v_0based": 6,
+      "part_a_obj_v_1based": 7,
+      "part_b": "forearm_r",
+      "part_b_v_0based": 3,
+      "part_b_obj_v_1based": 4,
+      "world_pos_170cm": [
+        -0.473076,
+        0.741818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 32,
+      "primary_owner_part": "bicep_r",
+      "part_a": "bicep_r",
+      "part_a_v_0based": 7,
+      "part_a_obj_v_1based": 8,
+      "part_b": "forearm_r",
+      "part_b_v_0based": 4,
+      "part_b_obj_v_1based": 5,
+      "world_pos_170cm": [
+        -0.425769,
+        0.865455,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 33,
+      "primary_owner_part": "forearm_r",
+      "part_a": "bicep_r",
+      "part_a_v_0based": 8,
+      "part_a_obj_v_1based": 9,
+      "part_b": "forearm_r",
+      "part_b_v_0based": 5,
+      "part_b_obj_v_1based": 6,
+      "world_pos_170cm": [
+        -0.488846,
+        0.741818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 34,
+      "primary_owner_part": "bicep_r",
+      "part_a": "bicep_r",
+      "part_a_v_0based": 9,
+      "part_a_obj_v_1based": 10,
+      "part_b": "forearm_r",
+      "part_b_v_0based": 6,
+      "part_b_obj_v_1based": 7,
+      "world_pos_170cm": [
+        -0.488846,
+        0.896364,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 37,
+      "primary_owner_part": "bicep_r",
+      "part_a": "torso",
+      "part_a_v_0based": 9,
+      "part_a_obj_v_1based": 10,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 12,
+      "part_b_obj_v_1based": 13,
+      "world_pos_170cm": [
+        -0.39423,
+        0.989091,
+        -0.192485
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 38,
+      "primary_owner_part": "bicep_r",
+      "part_a": "torso",
+      "part_a_v_0based": 10,
+      "part_a_obj_v_1based": 11,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 13,
+      "part_b_obj_v_1based": 14,
+      "world_pos_170cm": [
+        -0.425769,
+        0.989091,
+        -0.192485
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 39,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 11,
+      "part_a_obj_v_1based": 12,
+      "part_b": "head",
+      "part_b_v_0based": 28,
+      "part_b_obj_v_1based": 29,
+      "world_pos_170cm": [
+        -0.236538,
+        1.174545,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 39,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 11,
+      "part_a_obj_v_1based": 12,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 14,
+      "part_b_obj_v_1based": 15,
+      "world_pos_170cm": [
+        -0.236538,
+        1.174545,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 39,
+      "primary_owner_part": "torso",
+      "part_a": "head",
+      "part_a_v_0based": 28,
+      "part_a_obj_v_1based": 29,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 14,
+      "part_b_obj_v_1based": 15,
+      "world_pos_170cm": [
+        -0.236538,
+        1.174545,
+        -0.115491
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 40,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 12,
+      "part_a_obj_v_1based": 13,
+      "part_b": "head",
+      "part_b_v_0based": 29,
+      "part_b_obj_v_1based": 30,
+      "world_pos_170cm": [
+        -0.173461,
+        1.298182,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 43,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 13,
+      "part_a_obj_v_1based": 14,
+      "part_b": "head",
+      "part_b_v_0based": 32,
+      "part_b_obj_v_1based": 33,
+      "world_pos_170cm": [
+        -0.299615,
+        1.205455,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 43,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 13,
+      "part_a_obj_v_1based": 14,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 15,
+      "part_b_obj_v_1based": 16,
+      "world_pos_170cm": [
+        -0.299615,
+        1.205455,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 43,
+      "primary_owner_part": "torso",
+      "part_a": "head",
+      "part_a_v_0based": 32,
+      "part_a_obj_v_1based": 33,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 15,
+      "part_b_obj_v_1based": 16,
+      "world_pos_170cm": [
+        -0.299615,
+        1.205455,
+        -0.076994
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 44,
+      "primary_owner_part": "bicep_r",
+      "part_a": "head",
+      "part_a_v_0based": 33,
+      "part_a_obj_v_1based": 34,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 16,
+      "part_b_obj_v_1based": 17,
+      "world_pos_170cm": [
+        -0.473076,
+        0.989091,
+        -0.153988
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 45,
+      "primary_owner_part": "head",
+      "part_a": "head",
+      "part_a_v_0based": 34,
+      "part_a_obj_v_1based": 35,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 17,
+      "part_b_obj_v_1based": 18,
+      "world_pos_170cm": [
+        -0.299615,
+        1.205455,
+        0.0
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 64,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 14,
+      "part_a_obj_v_1based": 15,
+      "part_b": "head",
+      "part_b_v_0based": 53,
+      "part_b_obj_v_1based": 54,
+      "world_pos_170cm": [
+        0.299615,
+        1.205455,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 64,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 14,
+      "part_a_obj_v_1based": 15,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.299615,
+        1.205455,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 64,
+      "primary_owner_part": "torso",
+      "part_a": "head",
+      "part_a_v_0based": 53,
+      "part_a_obj_v_1based": 54,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.299615,
+        1.205455,
+        -0.076994
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 65,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 15,
+      "part_a_obj_v_1based": 16,
+      "part_b": "head",
+      "part_b_v_0based": 54,
+      "part_b_obj_v_1based": 55,
+      "world_pos_170cm": [
+        0.236538,
+        1.174545,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 65,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 15,
+      "part_a_obj_v_1based": 16,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        0.236538,
+        1.174545,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 65,
+      "primary_owner_part": "torso",
+      "part_a": "head",
+      "part_a_v_0based": 54,
+      "part_a_obj_v_1based": 55,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        0.236538,
+        1.174545,
+        -0.115491
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 66,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 16,
+      "part_a_obj_v_1based": 17,
+      "part_b": "head",
+      "part_b_v_0based": 55,
+      "part_b_obj_v_1based": 56,
+      "world_pos_170cm": [
+        0.220769,
+        1.081818,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 66,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 16,
+      "part_a_obj_v_1based": 17,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        0.220769,
+        1.081818,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 66,
+      "primary_owner_part": "torso",
+      "part_a": "head",
+      "part_a_v_0based": 55,
+      "part_a_obj_v_1based": 56,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        0.220769,
+        1.081818,
+        -0.153988
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 67,
+      "primary_owner_part": "torso",
+      "part_a": "stomach",
+      "part_a_v_0based": 2,
+      "part_a_obj_v_1based": 3,
+      "part_b": "torso",
+      "part_b_v_0based": 17,
+      "part_b_obj_v_1based": 18,
+      "world_pos_170cm": [
+        0.094615,
+        0.927273,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 67,
+      "primary_owner_part": "torso",
+      "part_a": "stomach",
+      "part_a_v_0based": 2,
+      "part_a_obj_v_1based": 3,
+      "part_b": "head",
+      "part_b_v_0based": 56,
+      "part_b_obj_v_1based": 57,
+      "world_pos_170cm": [
+        0.094615,
+        0.927273,
+        -0.153988
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 67,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 17,
+      "part_a_obj_v_1based": 18,
+      "part_b": "head",
+      "part_b_v_0based": 56,
+      "part_b_obj_v_1based": 57,
+      "world_pos_170cm": [
+        0.094615,
+        0.927273,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 68,
+      "primary_owner_part": "stomach",
+      "part_a": "pelvis",
+      "part_a_v_0based": 0,
+      "part_a_obj_v_1based": 1,
+      "part_b": "stomach",
+      "part_b_v_0based": 3,
+      "part_b_obj_v_1based": 4,
+      "world_pos_170cm": [
+        0.063077,
+        0.772727,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 68,
+      "primary_owner_part": "stomach",
+      "part_a": "pelvis",
+      "part_a_v_0based": 0,
+      "part_a_obj_v_1based": 1,
+      "part_b": "torso",
+      "part_b_v_0based": 18,
+      "part_b_obj_v_1based": 19,
+      "world_pos_170cm": [
+        0.063077,
+        0.772727,
+        -0.115491
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 68,
+      "primary_owner_part": "stomach",
+      "part_a": "stomach",
+      "part_a_v_0based": 3,
+      "part_a_obj_v_1based": 4,
+      "part_b": "torso",
+      "part_b_v_0based": 18,
+      "part_b_obj_v_1based": 19,
+      "world_pos_170cm": [
+        0.063077,
+        0.772727,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 70,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 1,
+      "part_a_obj_v_1based": 2,
+      "part_b": "stomach",
+      "part_b_v_0based": 5,
+      "part_b_obj_v_1based": 6,
+      "world_pos_170cm": [
+        -0.047308,
+        0.68,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 71,
+      "primary_owner_part": "stomach",
+      "part_a": "pelvis",
+      "part_a_v_0based": 2,
+      "part_a_obj_v_1based": 3,
+      "part_b": "stomach",
+      "part_b_v_0based": 6,
+      "part_b_obj_v_1based": 7,
+      "world_pos_170cm": [
+        -0.094615,
+        0.741818,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 71,
+      "primary_owner_part": "stomach",
+      "part_a": "pelvis",
+      "part_a_v_0based": 2,
+      "part_a_obj_v_1based": 3,
+      "part_b": "torso",
+      "part_b_v_0based": 19,
+      "part_b_obj_v_1based": 20,
+      "world_pos_170cm": [
+        -0.094615,
+        0.741818,
+        -0.038497
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 71,
+      "primary_owner_part": "stomach",
+      "part_a": "stomach",
+      "part_a_v_0based": 6,
+      "part_a_obj_v_1based": 7,
+      "part_b": "torso",
+      "part_b_v_0based": 19,
+      "part_b_obj_v_1based": 20,
+      "world_pos_170cm": [
+        -0.094615,
+        0.741818,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 72,
+      "primary_owner_part": "stomach",
+      "part_a": "stomach",
+      "part_a_v_0based": 7,
+      "part_a_obj_v_1based": 8,
+      "part_b": "torso",
+      "part_b_v_0based": 20,
+      "part_b_obj_v_1based": 21,
+      "world_pos_170cm": [
+        -0.094615,
+        0.865455,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 72,
+      "primary_owner_part": "stomach",
+      "part_a": "stomach",
+      "part_a_v_0based": 7,
+      "part_a_obj_v_1based": 8,
+      "part_b": "head",
+      "part_b_v_0based": 57,
+      "part_b_obj_v_1based": 58,
+      "world_pos_170cm": [
+        -0.094615,
+        0.865455,
+        0.0
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 72,
+      "primary_owner_part": "stomach",
+      "part_a": "torso",
+      "part_a_v_0based": 20,
+      "part_a_obj_v_1based": 21,
+      "part_b": "head",
+      "part_b_v_0based": 57,
+      "part_b_obj_v_1based": 58,
+      "world_pos_170cm": [
+        -0.094615,
+        0.865455,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 73,
+      "primary_owner_part": "head",
+      "part_a": "stomach",
+      "part_a_v_0based": 8,
+      "part_a_obj_v_1based": 9,
+      "part_b": "head",
+      "part_b_v_0based": 58,
+      "part_b_obj_v_1based": 59,
+      "world_pos_170cm": [
+        -0.047308,
+        1.050909,
+        0.076994
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 74,
+      "primary_owner_part": "stomach",
+      "part_a": "stomach",
+      "part_a_v_0based": 9,
+      "part_a_obj_v_1based": 10,
+      "part_b": "head",
+      "part_b_v_0based": 59,
+      "part_b_obj_v_1based": 60,
+      "world_pos_170cm": [
+        0.0,
+        0.865455,
+        0.038497
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 75,
+      "primary_owner_part": "head",
+      "part_a": "stomach",
+      "part_a_v_0based": 10,
+      "part_a_obj_v_1based": 11,
+      "part_b": "head",
+      "part_b_v_0based": 60,
+      "part_b_obj_v_1based": 61,
+      "world_pos_170cm": [
+        0.110384,
+        1.050909,
+        0.076994
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 105,
+      "primary_owner_part": "forearm_r",
+      "part_a": "bicep_r",
+      "part_a_v_0based": 19,
+      "part_a_obj_v_1based": 20,
+      "part_b": "forearm_r",
+      "part_b_v_0based": 7,
+      "part_b_obj_v_1based": 8,
+      "world_pos_170cm": [
+        -0.520384,
+        0.741818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 106,
+      "primary_owner_part": "hand_r",
+      "part_a": "forearm_r",
+      "part_a_v_0based": 8,
+      "part_a_obj_v_1based": 9,
+      "part_b": "hand_r",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        -0.520384,
+        0.649091,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 107,
+      "primary_owner_part": "forearm_r",
+      "part_a": "forearm_r",
+      "part_a_v_0based": 9,
+      "part_a_obj_v_1based": 10,
+      "part_b": "hand_r",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        -0.457307,
+        0.68,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 109,
+      "primary_owner_part": "forearm_r",
+      "part_a": "forearm_r",
+      "part_a_v_0based": 11,
+      "part_a_obj_v_1based": 12,
+      "part_b": "hand_r",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        -0.504615,
+        0.710909,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 111,
+      "primary_owner_part": "hand_r",
+      "part_a": "forearm_r",
+      "part_a_v_0based": 12,
+      "part_a_obj_v_1based": 13,
+      "part_b": "hand_r",
+      "part_b_v_0based": 4,
+      "part_b_obj_v_1based": 5,
+      "world_pos_170cm": [
+        -0.504615,
+        0.587273,
+        0.192485
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 113,
+      "primary_owner_part": "hand_r",
+      "part_a": "forearm_r",
+      "part_a_v_0based": 13,
+      "part_a_obj_v_1based": 14,
+      "part_b": "hand_r",
+      "part_b_v_0based": 6,
+      "part_b_obj_v_1based": 7,
+      "world_pos_170cm": [
+        -0.39423,
+        0.618182,
+        0.192485
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 114,
+      "primary_owner_part": "forearm_r",
+      "part_a": "forearm_r",
+      "part_a_v_0based": 14,
+      "part_a_obj_v_1based": 15,
+      "part_b": "hand_r",
+      "part_b_v_0based": 7,
+      "part_b_obj_v_1based": 8,
+      "world_pos_170cm": [
+        -0.441538,
+        0.710909,
+        0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 160,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 21,
+      "part_a_obj_v_1based": 22,
+      "part_b": "head",
+      "part_b_v_0based": 122,
+      "part_b_obj_v_1based": 123,
+      "world_pos_170cm": [
+        0.173461,
+        1.143636,
+        0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 166,
+      "primary_owner_part": "stomach",
+      "part_a": "stomach",
+      "part_a_v_0based": 11,
+      "part_a_obj_v_1based": 12,
+      "part_b": "torso",
+      "part_b_v_0based": 22,
+      "part_b_obj_v_1based": 23,
+      "world_pos_170cm": [
+        0.094615,
+        0.865455,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 166,
+      "primary_owner_part": "stomach",
+      "part_a": "stomach",
+      "part_a_v_0based": 11,
+      "part_a_obj_v_1based": 12,
+      "part_b": "head",
+      "part_b_v_0based": 128,
+      "part_b_obj_v_1based": 129,
+      "world_pos_170cm": [
+        0.094615,
+        0.865455,
+        0.0
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 166,
+      "primary_owner_part": "stomach",
+      "part_a": "torso",
+      "part_a_v_0based": 22,
+      "part_a_obj_v_1based": 23,
+      "part_b": "head",
+      "part_b_v_0based": 128,
+      "part_b_obj_v_1based": 129,
+      "world_pos_170cm": [
+        0.094615,
+        0.865455,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 167,
+      "primary_owner_part": "stomach",
+      "part_a": "pelvis",
+      "part_a_v_0based": 3,
+      "part_a_obj_v_1based": 4,
+      "part_b": "stomach",
+      "part_b_v_0based": 12,
+      "part_b_obj_v_1based": 13,
+      "world_pos_170cm": [
+        0.063077,
+        0.741818,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 168,
+      "primary_owner_part": "stomach",
+      "part_a": "pelvis",
+      "part_a_v_0based": 4,
+      "part_a_obj_v_1based": 5,
+      "part_b": "stomach",
+      "part_b_v_0based": 13,
+      "part_b_obj_v_1based": 14,
+      "world_pos_170cm": [
+        0.094615,
+        0.741818,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 168,
+      "primary_owner_part": "stomach",
+      "part_a": "pelvis",
+      "part_a_v_0based": 4,
+      "part_a_obj_v_1based": 5,
+      "part_b": "torso",
+      "part_b_v_0based": 23,
+      "part_b_obj_v_1based": 24,
+      "world_pos_170cm": [
+        0.094615,
+        0.741818,
+        -0.038497
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 168,
+      "primary_owner_part": "stomach",
+      "part_a": "stomach",
+      "part_a_v_0based": 13,
+      "part_a_obj_v_1based": 14,
+      "part_b": "torso",
+      "part_b_v_0based": 23,
+      "part_b_obj_v_1based": 24,
+      "world_pos_170cm": [
+        0.094615,
+        0.741818,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 169,
+      "primary_owner_part": "torso",
+      "part_a": "stomach",
+      "part_a_v_0based": 14,
+      "part_a_obj_v_1based": 15,
+      "part_b": "torso",
+      "part_b_v_0based": 24,
+      "part_b_obj_v_1based": 25,
+      "world_pos_170cm": [
+        0.141923,
+        0.896364,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 169,
+      "primary_owner_part": "torso",
+      "part_a": "stomach",
+      "part_a_v_0based": 14,
+      "part_a_obj_v_1based": 15,
+      "part_b": "head",
+      "part_b_v_0based": 129,
+      "part_b_obj_v_1based": 130,
+      "world_pos_170cm": [
+        0.141923,
+        0.896364,
+        -0.038497
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 169,
+      "primary_owner_part": "torso",
+      "part_a": "torso",
+      "part_a_v_0based": 24,
+      "part_a_obj_v_1based": 25,
+      "part_b": "head",
+      "part_b_v_0based": 129,
+      "part_b_obj_v_1based": 130,
+      "world_pos_170cm": [
+        0.141923,
+        0.896364,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 170,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 25,
+      "part_a_obj_v_1based": 26,
+      "part_b": "head",
+      "part_b_v_0based": 130,
+      "part_b_obj_v_1based": 131,
+      "world_pos_170cm": [
+        0.220769,
+        1.081818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 170,
+      "primary_owner_part": "head",
+      "part_a": "torso",
+      "part_a_v_0based": 25,
+      "part_a_obj_v_1based": 26,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 3,
+      "part_b_obj_v_1based": 4,
+      "world_pos_170cm": [
+        0.220769,
+        1.081818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 170,
+      "primary_owner_part": "head",
+      "part_a": "head",
+      "part_a_v_0based": 130,
+      "part_a_obj_v_1based": 131,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 3,
+      "part_b_obj_v_1based": 4,
+      "world_pos_170cm": [
+        0.220769,
+        1.081818,
+        0.0
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 171,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 5,
+      "part_a_obj_v_1based": 6,
+      "part_b": "stomach",
+      "part_b_v_0based": 15,
+      "part_b_obj_v_1based": 16,
+      "world_pos_170cm": [
+        0.047308,
+        0.68,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 174,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 8,
+      "part_a_obj_v_1based": 9,
+      "part_b": "thigh_l",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.0,
+        0.525455,
+        0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 174,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 8,
+      "part_a_obj_v_1based": 9,
+      "part_b": "thigh_r",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.0,
+        0.525455,
+        0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 174,
+      "primary_owner_part": "pelvis",
+      "part_a": "thigh_l",
+      "part_a_v_0based": 0,
+      "part_a_obj_v_1based": 1,
+      "part_b": "thigh_r",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.0,
+        0.525455,
+        0.076994
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 175,
+      "primary_owner_part": "thigh_l",
+      "part_a": "pelvis",
+      "part_a_v_0based": 9,
+      "part_a_obj_v_1based": 10,
+      "part_b": "thigh_l",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        0.126154,
+        0.432727,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 175,
+      "primary_owner_part": "thigh_l",
+      "part_a": "pelvis",
+      "part_a_v_0based": 9,
+      "part_a_obj_v_1based": 10,
+      "part_b": "shin_l",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.126154,
+        0.432727,
+        -0.038497
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 175,
+      "primary_owner_part": "thigh_l",
+      "part_a": "thigh_l",
+      "part_a_v_0based": 1,
+      "part_a_obj_v_1based": 2,
+      "part_b": "shin_l",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.126154,
+        0.432727,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 177,
+      "primary_owner_part": "shin_l",
+      "part_a": "thigh_l",
+      "part_a_v_0based": 3,
+      "part_a_obj_v_1based": 4,
+      "part_b": "shin_l",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        0.110384,
+        0.278182,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 178,
+      "primary_owner_part": "shin_l",
+      "part_a": "thigh_l",
+      "part_a_v_0based": 4,
+      "part_a_obj_v_1based": 5,
+      "part_b": "shin_l",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        0.205,
+        0.278182,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 179,
+      "primary_owner_part": "thigh_l",
+      "part_a": "thigh_l",
+      "part_a_v_0based": 5,
+      "part_a_obj_v_1based": 6,
+      "part_b": "shin_l",
+      "part_b_v_0based": 3,
+      "part_b_obj_v_1based": 4,
+      "world_pos_170cm": [
+        0.205,
+        0.432727,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 180,
+      "primary_owner_part": "shin_l",
+      "part_a": "thigh_l",
+      "part_a_v_0based": 6,
+      "part_a_obj_v_1based": 7,
+      "part_b": "shin_l",
+      "part_b_v_0based": 4,
+      "part_b_obj_v_1based": 5,
+      "world_pos_170cm": [
+        0.283846,
+        0.278182,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 181,
+      "primary_owner_part": "thigh_l",
+      "part_a": "pelvis",
+      "part_a_v_0based": 10,
+      "part_a_obj_v_1based": 11,
+      "part_b": "thigh_l",
+      "part_b_v_0based": 7,
+      "part_b_obj_v_1based": 8,
+      "world_pos_170cm": [
+        0.236538,
+        0.432727,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 182,
+      "primary_owner_part": "thigh_l",
+      "part_a": "thigh_l",
+      "part_a_v_0based": 8,
+      "part_a_obj_v_1based": 9,
+      "part_b": "shin_l",
+      "part_b_v_0based": 5,
+      "part_b_obj_v_1based": 6,
+      "world_pos_170cm": [
+        0.205,
+        0.401818,
+        0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 183,
+      "primary_owner_part": "shin_l",
+      "part_a": "thigh_l",
+      "part_a_v_0based": 9,
+      "part_a_obj_v_1based": 10,
+      "part_b": "shin_l",
+      "part_b_v_0based": 6,
+      "part_b_obj_v_1based": 7,
+      "world_pos_170cm": [
+        0.252307,
+        0.278182,
+        0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 184,
+      "primary_owner_part": "thigh_l",
+      "part_a": "thigh_l",
+      "part_a_v_0based": 10,
+      "part_a_obj_v_1based": 11,
+      "part_b": "shin_l",
+      "part_b_v_0based": 7,
+      "part_b_obj_v_1based": 8,
+      "world_pos_170cm": [
+        0.141923,
+        0.401818,
+        0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 186,
+      "primary_owner_part": "thigh_l",
+      "part_a": "pelvis",
+      "part_a_v_0based": 11,
+      "part_a_obj_v_1based": 12,
+      "part_b": "thigh_l",
+      "part_b_v_0based": 11,
+      "part_b_obj_v_1based": 12,
+      "world_pos_170cm": [
+        0.126154,
+        0.432727,
+        0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 187,
+      "primary_owner_part": "thigh_l",
+      "part_a": "pelvis",
+      "part_a_v_0based": 12,
+      "part_a_obj_v_1based": 13,
+      "part_b": "thigh_l",
+      "part_b_v_0based": 12,
+      "part_b_obj_v_1based": 13,
+      "world_pos_170cm": [
+        0.189231,
+        0.463636,
+        0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 188,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 13,
+      "part_a_obj_v_1based": 14,
+      "part_b": "thigh_l",
+      "part_b_v_0based": 13,
+      "part_b_obj_v_1based": 14,
+      "world_pos_170cm": [
+        0.141923,
+        0.556364,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 189,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 14,
+      "part_a_obj_v_1based": 15,
+      "part_b": "thigh_l",
+      "part_b_v_0based": 14,
+      "part_b_obj_v_1based": 15,
+      "world_pos_170cm": [
+        0.078846,
+        0.556364,
+        0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 190,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 15,
+      "part_a_obj_v_1based": 16,
+      "part_b": "stomach",
+      "part_b_v_0based": 16,
+      "part_b_obj_v_1based": 17,
+      "world_pos_170cm": [
+        -0.031538,
+        0.649091,
+        0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 192,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 17,
+      "part_a_obj_v_1based": 18,
+      "part_b": "stomach",
+      "part_b_v_0based": 17,
+      "part_b_obj_v_1based": 18,
+      "world_pos_170cm": [
+        0.094615,
+        0.68,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 193,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 18,
+      "part_a_obj_v_1based": 19,
+      "part_b": "thigh_l",
+      "part_b_v_0based": 15,
+      "part_b_obj_v_1based": 16,
+      "world_pos_170cm": [
+        0.157692,
+        0.556364,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 194,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 19,
+      "part_a_obj_v_1based": 20,
+      "part_b": "thigh_r",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        -0.078846,
+        0.556364,
+        0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 195,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 20,
+      "part_a_obj_v_1based": 21,
+      "part_b": "stomach",
+      "part_b_v_0based": 18,
+      "part_b_obj_v_1based": 19,
+      "world_pos_170cm": [
+        -0.094615,
+        0.68,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 196,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 21,
+      "part_a_obj_v_1based": 22,
+      "part_b": "thigh_r",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        -0.141923,
+        0.556364,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 197,
+      "primary_owner_part": "thigh_r",
+      "part_a": "pelvis",
+      "part_a_v_0based": 22,
+      "part_a_obj_v_1based": 23,
+      "part_b": "thigh_r",
+      "part_b_v_0based": 3,
+      "part_b_obj_v_1based": 4,
+      "world_pos_170cm": [
+        -0.189231,
+        0.463636,
+        0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 198,
+      "primary_owner_part": "thigh_r",
+      "part_a": "pelvis",
+      "part_a_v_0based": 23,
+      "part_a_obj_v_1based": 24,
+      "part_b": "thigh_r",
+      "part_b_v_0based": 4,
+      "part_b_obj_v_1based": 5,
+      "world_pos_170cm": [
+        -0.126154,
+        0.432727,
+        0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 200,
+      "primary_owner_part": "thigh_r",
+      "part_a": "thigh_r",
+      "part_a_v_0based": 6,
+      "part_a_obj_v_1based": 7,
+      "part_b": "shin_r",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        -0.141923,
+        0.401818,
+        0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 201,
+      "primary_owner_part": "thigh_r",
+      "part_a": "thigh_r",
+      "part_a_v_0based": 7,
+      "part_a_obj_v_1based": 8,
+      "part_b": "shin_r",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        -0.220769,
+        0.401818,
+        0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 202,
+      "primary_owner_part": "thigh_r",
+      "part_a": "pelvis",
+      "part_a_v_0based": 24,
+      "part_a_obj_v_1based": 25,
+      "part_b": "thigh_r",
+      "part_b_v_0based": 8,
+      "part_b_obj_v_1based": 9,
+      "world_pos_170cm": [
+        -0.236538,
+        0.432727,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 203,
+      "primary_owner_part": "pelvis",
+      "part_a": "pelvis",
+      "part_a_v_0based": 25,
+      "part_a_obj_v_1based": 26,
+      "part_b": "thigh_r",
+      "part_b_v_0based": 9,
+      "part_b_obj_v_1based": 10,
+      "world_pos_170cm": [
+        -0.157692,
+        0.556364,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 204,
+      "primary_owner_part": "thigh_r",
+      "part_a": "pelvis",
+      "part_a_v_0based": 26,
+      "part_a_obj_v_1based": 27,
+      "part_b": "thigh_r",
+      "part_b_v_0based": 10,
+      "part_b_obj_v_1based": 11,
+      "world_pos_170cm": [
+        -0.126154,
+        0.432727,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 204,
+      "primary_owner_part": "thigh_r",
+      "part_a": "pelvis",
+      "part_a_v_0based": 26,
+      "part_a_obj_v_1based": 27,
+      "part_b": "shin_r",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        -0.126154,
+        0.432727,
+        -0.038497
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 204,
+      "primary_owner_part": "thigh_r",
+      "part_a": "thigh_r",
+      "part_a_v_0based": 10,
+      "part_a_obj_v_1based": 11,
+      "part_b": "shin_r",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        -0.126154,
+        0.432727,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 205,
+      "primary_owner_part": "shin_r",
+      "part_a": "thigh_r",
+      "part_a_v_0based": 11,
+      "part_a_obj_v_1based": 12,
+      "part_b": "shin_r",
+      "part_b_v_0based": 3,
+      "part_b_obj_v_1based": 4,
+      "world_pos_170cm": [
+        -0.110384,
+        0.278182,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 206,
+      "primary_owner_part": "shin_r",
+      "part_a": "thigh_r",
+      "part_a_v_0based": 12,
+      "part_a_obj_v_1based": 13,
+      "part_b": "shin_r",
+      "part_b_v_0based": 4,
+      "part_b_obj_v_1based": 5,
+      "world_pos_170cm": [
+        -0.205,
+        0.278182,
+        -0.076994
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 207,
+      "primary_owner_part": "thigh_r",
+      "part_a": "thigh_r",
+      "part_a_v_0based": 13,
+      "part_a_obj_v_1based": 14,
+      "part_b": "shin_r",
+      "part_b_v_0based": 5,
+      "part_b_obj_v_1based": 6,
+      "world_pos_170cm": [
+        -0.205,
+        0.432727,
+        -0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 208,
+      "primary_owner_part": "shin_r",
+      "part_a": "thigh_r",
+      "part_a_v_0based": 14,
+      "part_a_obj_v_1based": 15,
+      "part_b": "shin_r",
+      "part_b_v_0based": 6,
+      "part_b_obj_v_1based": 7,
+      "world_pos_170cm": [
+        -0.283846,
+        0.278182,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 209,
+      "primary_owner_part": "shin_r",
+      "part_a": "thigh_r",
+      "part_a_v_0based": 15,
+      "part_a_obj_v_1based": 16,
+      "part_b": "shin_r",
+      "part_b_v_0based": 7,
+      "part_b_obj_v_1based": 8,
+      "world_pos_170cm": [
+        -0.252307,
+        0.278182,
+        0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 211,
+      "primary_owner_part": "stomach",
+      "part_a": "pelvis",
+      "part_a_v_0based": 27,
+      "part_a_obj_v_1based": 28,
+      "part_b": "stomach",
+      "part_b_v_0based": 19,
+      "part_b_obj_v_1based": 20,
+      "world_pos_170cm": [
+        -0.063077,
+        0.741818,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 212,
+      "primary_owner_part": "bicep_l",
+      "part_a": "head",
+      "part_a_v_0based": 131,
+      "part_a_obj_v_1based": 132,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 4,
+      "part_b_obj_v_1based": 5,
+      "world_pos_170cm": [
+        0.378461,
+        0.958182,
+        -0.153988
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 214,
+      "primary_owner_part": "bicep_l",
+      "part_a": "head",
+      "part_a_v_0based": 132,
+      "part_a_obj_v_1based": 133,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 6,
+      "part_b_obj_v_1based": 7,
+      "world_pos_170cm": [
+        0.457307,
+        0.958182,
+        -0.115491
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 214,
+      "primary_owner_part": "bicep_l",
+      "part_a": "head",
+      "part_a_v_0based": 132,
+      "part_a_obj_v_1based": 133,
+      "part_b": "forearm_l",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.457307,
+        0.958182,
+        -0.115491
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 214,
+      "primary_owner_part": "bicep_l",
+      "part_a": "bicep_l",
+      "part_a_v_0based": 6,
+      "part_a_obj_v_1based": 7,
+      "part_b": "forearm_l",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.457307,
+        0.958182,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 217,
+      "primary_owner_part": "head",
+      "part_a": "head",
+      "part_a_v_0based": 135,
+      "part_a_obj_v_1based": 136,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 7,
+      "part_b_obj_v_1based": 8,
+      "world_pos_170cm": [
+        0.299615,
+        1.205455,
+        0.0
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 218,
+      "primary_owner_part": "bicep_l",
+      "part_a": "head",
+      "part_a_v_0based": 136,
+      "part_a_obj_v_1based": 137,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 8,
+      "part_b_obj_v_1based": 9,
+      "world_pos_170cm": [
+        0.473076,
+        0.989091,
+        -0.153988
+      ],
+      "is_parent_child_pair": false
+    },
+    {
+      "orig_cr10g_vert": 219,
+      "primary_owner_part": "bicep_l",
+      "part_a": "torso",
+      "part_a_v_0based": 26,
+      "part_a_obj_v_1based": 27,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 9,
+      "part_b_obj_v_1based": 10,
+      "world_pos_170cm": [
+        0.425769,
+        0.989091,
+        -0.192485
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 220,
+      "primary_owner_part": "bicep_l",
+      "part_a": "torso",
+      "part_a_v_0based": 27,
+      "part_a_obj_v_1based": 28,
+      "part_b": "bicep_l",
+      "part_b_v_0based": 10,
+      "part_b_obj_v_1based": 11,
+      "world_pos_170cm": [
+        0.39423,
+        0.989091,
+        -0.192485
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 221,
+      "primary_owner_part": "bicep_l",
+      "part_a": "bicep_l",
+      "part_a_v_0based": 11,
+      "part_a_obj_v_1based": 12,
+      "part_b": "forearm_l",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        0.378461,
+        0.896364,
+        -0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 222,
+      "primary_owner_part": "forearm_l",
+      "part_a": "bicep_l",
+      "part_a_v_0based": 12,
+      "part_a_obj_v_1based": 13,
+      "part_b": "forearm_l",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        0.488846,
+        0.741818,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 223,
+      "primary_owner_part": "forearm_l",
+      "part_a": "bicep_l",
+      "part_a_v_0based": 13,
+      "part_a_obj_v_1based": 14,
+      "part_b": "forearm_l",
+      "part_b_v_0based": 3,
+      "part_b_obj_v_1based": 4,
+      "world_pos_170cm": [
+        0.520384,
+        0.741818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 224,
+      "primary_owner_part": "forearm_l",
+      "part_a": "forearm_l",
+      "part_a_v_0based": 4,
+      "part_a_obj_v_1based": 5,
+      "part_b": "hand_l",
+      "part_b_v_0based": 0,
+      "part_b_obj_v_1based": 1,
+      "world_pos_170cm": [
+        0.520384,
+        0.710909,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 225,
+      "primary_owner_part": "hand_l",
+      "part_a": "forearm_l",
+      "part_a_v_0based": 5,
+      "part_a_obj_v_1based": 6,
+      "part_b": "hand_l",
+      "part_b_v_0based": 1,
+      "part_b_obj_v_1based": 2,
+      "world_pos_170cm": [
+        0.520384,
+        0.649091,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 226,
+      "primary_owner_part": "forearm_l",
+      "part_a": "bicep_l",
+      "part_a_v_0based": 14,
+      "part_a_obj_v_1based": 15,
+      "part_b": "forearm_l",
+      "part_b_v_0based": 6,
+      "part_b_obj_v_1based": 7,
+      "world_pos_170cm": [
+        0.488846,
+        0.741818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 227,
+      "primary_owner_part": "bicep_l",
+      "part_a": "bicep_l",
+      "part_a_v_0based": 15,
+      "part_a_obj_v_1based": 16,
+      "part_b": "forearm_l",
+      "part_b_v_0based": 7,
+      "part_b_obj_v_1based": 8,
+      "world_pos_170cm": [
+        0.488846,
+        0.896364,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 231,
+      "primary_owner_part": "bicep_l",
+      "part_a": "bicep_l",
+      "part_a_v_0based": 19,
+      "part_a_obj_v_1based": 20,
+      "part_b": "forearm_l",
+      "part_b_v_0based": 8,
+      "part_b_obj_v_1based": 9,
+      "world_pos_170cm": [
+        0.425769,
+        0.865455,
+        -0.153988
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 232,
+      "primary_owner_part": "forearm_l",
+      "part_a": "bicep_l",
+      "part_a_v_0based": 20,
+      "part_a_obj_v_1based": 21,
+      "part_b": "forearm_l",
+      "part_b_v_0based": 9,
+      "part_b_obj_v_1based": 10,
+      "world_pos_170cm": [
+        0.473076,
+        0.741818,
+        0.0
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 235,
+      "primary_owner_part": "forearm_l",
+      "part_a": "forearm_l",
+      "part_a_v_0based": 12,
+      "part_a_obj_v_1based": 13,
+      "part_b": "hand_l",
+      "part_b_v_0based": 2,
+      "part_b_obj_v_1based": 3,
+      "world_pos_170cm": [
+        0.441538,
+        0.68,
+        0.115491
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 236,
+      "primary_owner_part": "hand_l",
+      "part_a": "forearm_l",
+      "part_a_v_0based": 13,
+      "part_a_obj_v_1based": 14,
+      "part_b": "hand_l",
+      "part_b_v_0based": 3,
+      "part_b_obj_v_1based": 4,
+      "world_pos_170cm": [
+        0.504615,
+        0.587273,
+        0.192485
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 239,
+      "primary_owner_part": "forearm_l",
+      "part_a": "forearm_l",
+      "part_a_v_0based": 14,
+      "part_a_obj_v_1based": 15,
+      "part_b": "hand_l",
+      "part_b_v_0based": 6,
+      "part_b_obj_v_1based": 7,
+      "world_pos_170cm": [
+        0.457307,
+        0.68,
+        0.038497
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 243,
+      "primary_owner_part": "hand_l",
+      "part_a": "forearm_l",
+      "part_a_v_0based": 18,
+      "part_a_obj_v_1based": 19,
+      "part_b": "hand_l",
+      "part_b_v_0based": 7,
+      "part_b_obj_v_1based": 8,
+      "world_pos_170cm": [
+        0.39423,
+        0.618182,
+        0.192485
+      ],
+      "is_parent_child_pair": true
+    },
+    {
+      "orig_cr10g_vert": 252,
+      "primary_owner_part": "bicep_r",
+      "part_a": "head",
+      "part_a_v_0based": 137,
+      "part_a_obj_v_1based": 138,
+      "part_b": "bicep_r",
+      "part_b_v_0based": 20,
+      "part_b_obj_v_1based": 21,
+      "world_pos_170cm": [
+        -0.378461,
+        0.958182,
+        -0.153988
+      ],
+      "is_parent_child_pair": false
+    }
+  ],
+  "welded_pair_count": 145
+}

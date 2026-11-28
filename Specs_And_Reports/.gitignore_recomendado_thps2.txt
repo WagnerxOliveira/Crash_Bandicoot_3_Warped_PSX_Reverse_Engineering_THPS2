@@ -1,0 +1,19 @@
+# ============================================================================
+# .gitignore recomendado para o projeto THPS2 com crash3_thps2_master/
+# Cole este bloco no .gitignore da raiz do seu projeto THPS2.
+# ============================================================================
+
+# OPCAO A (RECOMENDADA): Versiona o Crash skatista pronto, docs e scripts (~51,87 MB + docs),
+# e ignora o dump completo bruto do disco (~1.830,50 MB / 215,173 arquivos em 02_extracted_...)
+crash3_thps2_master/02_extracted_crash3_complete/
+crash3_thps2_master/03_tools_portaveis/__pycache__/
+
+# Mantem explicitamente rastreados:
+!crash3_thps2_master/LEIA_PRIMEIRO_GUIA_COPIA_THPS2.txt
+!crash3_thps2_master/verification_report.json
+!crash3_thps2_master/00_especificacoes_cirurgicas_txt/
+!crash3_thps2_master/01_crash_thps2_skater_ready/
+!crash3_thps2_master/03_tools_portaveis/
+
+# OPCAO B (Se preferir nao versionar nenhum asset binario no Git, descomente):
+# crash3_thps2_master/
