@@ -583,8 +583,9 @@
     let sdioSpeaker = "ALL";
     let instBank = "ALL";
     let instSemitones = 0;
+    let freqOverride = "auto";
     let currentFiltered = [];
-    let activeTrack = null; // { tab, idxInFiltered, label, dlName }
+    let activeTrack = null; // { tab, idxInFiltered, item, listRef }
     let scrubbing = false;
 
     const nowKind = document.getElementById("audioNowKind");
@@ -594,6 +595,7 @@
     const loopBtn = document.getElementById("audioLoopBtn");
     const dlBtn = document.getElementById("audioDownloadBtn");
     const seekEl = document.getElementById("audioSeek");
+    const freqSelect = document.getElementById("audioFreqSelect");
     const timeLabel = document.getElementById("audioTimeLabel");
     const memPill = document.getElementById("audioMemPill");
     const crashOnlyBtn = document.getElementById("adioCrashOnlyBtn");
@@ -678,37 +680,38 @@
           </tr>
         `).join("");
       } else if (curTab === "adio") {
-        thead.innerHTML = "<tr><th>Ação</th><th>SFX EID</th><th>Hex ID</th><th>NSF</th><th>Duração</th><th>THPS2 Crash</th></tr>";
+        thead.innerHTML = "<tr><th>Ação</th><th>SFX EID</th><th>Hex ID</th><th>NSF</th><th>Taxa PS1 / Origem</th><th>Duração</th><th>THPS2 Crash</th></tr>";
         tbody.innerHTML = currentFiltered.map((r, i) => `
           <tr>
             <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
             <td class="mono"><strong>${esc(r.ename)}</strong></td>
             <td class="mono">${esc(r.eid)}</td>
             <td class="mono">${esc(r.nsf)}</td>
+            <td class="mono"><strong>${fmtInt(r.sr)} Hz</strong> <span style="opacity:.72;font-size:.74rem;">(${esc(r.sr_src)})</span></td>
             <td class="mono">${fmtDec(r.dur * 1000, 0)} ms (${fmtInt(r.len)} B)</td>
             <td>${r.crash ? '<span class="pill pill-green">79 SFX THPS2</span>' : '<span class="pill">Geral</span>'}</td>
           </tr>
         `).join("");
       } else if (curTab === "sdio") {
-        thead.innerHTML = "<tr><th>Ação</th><th>Voz EID</th><th>Personagem / Contexto</th><th>NSF</th><th>Duração</th></tr>";
+        thead.innerHTML = "<tr><th>Ação</th><th>Voz EID</th><th>Personagem / Contexto</th><th>NSF</th><th>Taxa PS1 / Duração</th></tr>";
         tbody.innerHTML = currentFiltered.map((r, i) => `
           <tr>
             <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
             <td class="mono"><strong>${esc(r.ename)}</strong></td>
             <td><span class="pill pill-cyan">${esc(r.speaker)}</span></td>
             <td class="mono">${esc(r.nsf)}</td>
-            <td class="mono">${fmtDec(r.dur, 2)}s (${fmtInt(r.len)} B)</td>
+            <td class="mono"><strong>${fmtInt(r.sr)} Hz</strong> · ${fmtDec(r.dur, 2)}s (${fmtInt(r.len)} B)</td>
           </tr>
         `).join("");
       } else if (curTab === "inst") {
-        thead.innerHTML = "<tr><th>Ação</th><th>Amostra VAG</th><th>Banco / Tema</th><th>Prog / Key Range</th><th>Base Pitch</th><th>Duração</th></tr>";
+        thead.innerHTML = "<tr><th>Ação</th><th>Amostra VAG</th><th>Banco / Tema</th><th>Prog / Key Range</th><th>Taxa PS1 Natural</th><th>Duração</th></tr>";
         tbody.innerHTML = currentFiltered.map((r, i) => `
           <tr>
             <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
             <td class="mono"><strong>${esc(r.name)}</strong></td>
             <td>${esc(r.theme)}</td>
             <td class="mono">P${r.prog} [${r.kmin}..${r.kmax}]</td>
-            <td class="mono">center=${r.center}</td>
+            <td class="mono"><strong>${fmtInt(r.sr)} Hz</strong> <span style="opacity:.74;font-size:.74rem;">(nota ${r.ref_note} · ctr ${r.center})</span></td>
             <td class="mono">${fmtDec(r.dur * 1000, 0)} ms (${fmtInt(r.len)} B)</td>
           </tr>
         `).join("");
@@ -726,6 +729,41 @@
       }
     }
 
+    function updateDeckMetaForPcm(tab, item, targetHz, rateMul) {
+      const effHz = Math.round(targetHz * rateMul);
+      const modeTag = freqOverride === "auto" ? item.sr_src : "Override manual";
+      if (tab === "adio") {
+        const pitchHex = `0x${Number(item.spu_pitch || 928).toString(16).padStart(4, "0")}`;
+        nowKind.textContent = `EFEITO SONORO SPU ADPCM · ${item.crash ? "INCLUSO NO PACK THPS2 CRASH" : "ADIO GERAL"}`;
+        nowTitle.textContent = `${item.ename} (${item.eid})`;
+        nowMeta.textContent = `NSF: ${item.nsf} · ${fmtInt(item.len)} B ADPCM -> ${fmtInt(item.samples)} amostras @ ${fmtInt(effHz)} Hz (${modeTag}, pitch ${pitchHex})`;
+      } else if (tab === "sdio") {
+        const pitchHex = `0x${Number(item.spu_pitch || 2048).toString(16).padStart(4, "0")}`;
+        nowKind.textContent = `VOZ / DIÁLOGO SPU ADPCM · ${item.speaker}`;
+        nowTitle.textContent = `${item.ename} (${item.eid})`;
+        nowMeta.textContent = `NSF: ${item.nsf} · ${fmtInt(item.len)} B ADPCM -> ${fmtInt(item.samples)} amostras @ ${fmtInt(effHz)} Hz (${modeTag}, pitch ${pitchHex})`;
+      } else if (tab === "inst") {
+        nowKind.textContent = `AMOSTRA VAB INSTRUMENTO · BANCO ${item.bank_ename}`;
+        nowTitle.textContent = `${item.name} (${instSemitones >= 0 ? "+" : ""}${instSemitones} st)`;
+        nowMeta.textContent = `${item.theme} · Prog ${item.prog} · Nota ref ${item.ref_note} / Center ${item.center} · ${fmtInt(item.len)} B @ ${fmtInt(effHz)} Hz (base ${fmtInt(item.sr)} Hz · ${modeTag})`;
+      } else if (tab === "cdemo") {
+        nowKind.textContent = `STREAM CD-XA ESTÉREO · DRAGON/CDEMO.STR CANAL ${item.channel}`;
+        nowTitle.textContent = item.title;
+        nowMeta.textContent = `${fmtInt(item.sectors)} setores XA (${fmtBytes(item.bytes)}) -> ${fmtInt(effHz)} Hz Estéreo PCM`;
+      }
+    }
+
+    function applyLiveRateChange() {
+      const st = E.getState();
+      if (!activeTrack || activeTrack.tab === "midi" || !st.pcmBuffer) return;
+      const { tab, item } = activeTrack;
+      const baseDefault = tab === "cdemo" ? (item.sr || 37800) : item.sr;
+      const targetHz = freqOverride === "auto" ? baseDefault : Number(freqOverride);
+      const rateMul = tab === "inst" ? Math.pow(2.0, instSemitones / 12.0) : 1.0;
+      E.setPcmPlaybackParams(targetHz, rateMul);
+      updateDeckMetaForPcm(tab, item, targetHz, rateMul);
+    }
+
     async function playItemAt(idxInList) {
       const item = currentFiltered[idxInList];
       if (!item) return;
@@ -738,33 +776,29 @@
         if (curTab === "midi") {
           nowKind.textContent = `SINTETIZADOR VAB+SEQ PS1 · ${item.ename} (${item.variant})`;
           nowTitle.textContent = item.title;
-          nowMeta.textContent = `NSFs: ${item.nsfs.join(", ")} · ${item.progs} Programas · ${item.vags} VAGs · ${fmtInt(item.notes)} notas MIDI`;
+          nowMeta.textContent = `NSFs: ${item.nsfs.join(", ")} · ${item.progs} Programas · ${item.vags} VAGs · ${fmtInt(item.notes)} notas MIDI · Clock SPU 44.100 Hz`;
           await E.playMidiSong(item, A.banks, () => { playPauseBtn.textContent = "Tocar"; });
           dlBtn.textContent = "Baixar .MID";
         } else if (curTab === "adio") {
-          nowKind.textContent = `EFEITO SONORO SPU ADPCM · ${item.crash ? "INCLUSO NO PACK THPS2 CRASH" : "ADIO GERAL"}`;
-          nowTitle.textContent = `${item.ename} (${item.eid})`;
-          nowMeta.textContent = `NSF: ${item.nsf} · ${fmtInt(item.len)} B ADPCM -> ${fmtInt(item.samples)} amostras PCM @ 22.050 Hz`;
-          await E.playSpuVag(A.banks.adio, item.off, item.len, 22050, 1.0, () => { playPauseBtn.textContent = "Tocar"; });
+          const targetHz = freqOverride === "auto" ? item.sr : Number(freqOverride);
+          updateDeckMetaForPcm("adio", item, targetHz, 1.0);
+          await E.playSpuVag(A.banks.adio, item.off, item.len, targetHz, 1.0, () => { playPauseBtn.textContent = "Tocar"; });
           dlBtn.textContent = "Baixar .WAV";
         } else if (curTab === "sdio") {
-          nowKind.textContent = `VOZ / DIÁLOGO SPU ADPCM · ${item.speaker}`;
-          nowTitle.textContent = `${item.ename} (${item.eid})`;
-          nowMeta.textContent = `NSF: ${item.nsf} · ${fmtInt(item.len)} B ADPCM -> ${fmtInt(item.samples)} amostras PCM @ 22.050 Hz`;
-          await E.playSpuVag(A.banks.sdio, item.off, item.len, 22050, 1.0, () => { playPauseBtn.textContent = "Tocar"; });
+          const targetHz = freqOverride === "auto" ? item.sr : Number(freqOverride);
+          updateDeckMetaForPcm("sdio", item, targetHz, 1.0);
+          await E.playSpuVag(A.banks.sdio, item.off, item.len, targetHz, 1.0, () => { playPauseBtn.textContent = "Tocar"; });
           dlBtn.textContent = "Baixar .WAV";
         } else if (curTab === "inst") {
+          const targetHz = freqOverride === "auto" ? item.sr : Number(freqOverride);
           const rateMul = Math.pow(2.0, instSemitones / 12.0);
-          nowKind.textContent = `AMOSTRA VAB INSTRUMENTO · BANCO ${item.bank_ename}`;
-          nowTitle.textContent = `${item.name} (${instSemitones >= 0 ? "+" : ""}${instSemitones} st)`;
-          nowMeta.textContent = `${item.theme} · Prog ${item.prog} · Center MIDI ${item.center} · ${fmtInt(item.len)} B @ 44.100 Hz`;
-          await E.playSpuVag(A.banks.vab, item.off, item.len, 44100, rateMul, () => { playPauseBtn.textContent = "Tocar"; });
+          updateDeckMetaForPcm("inst", item, targetHz, rateMul);
+          await E.playSpuVag(A.banks.vab, item.off, item.len, targetHz, rateMul, () => { playPauseBtn.textContent = "Tocar"; });
           dlBtn.textContent = "Baixar .WAV";
         } else {
-          nowKind.textContent = `STREAM CD-XA ESTÉREO · DRAGON/CDEMO.STR CANAL ${item.channel}`;
-          nowTitle.textContent = item.title;
-          nowMeta.textContent = `${fmtInt(item.sectors)} setores XA (${fmtBytes(item.bytes)}) -> 37.800 Hz Estéreo PCM`;
-          await E.playXaTrack(`web/assets/media/audio/${item.file}`, () => { playPauseBtn.textContent = "Tocar"; });
+          const targetHz = freqOverride === "auto" ? (item.sr || 37800) : Number(freqOverride);
+          updateDeckMetaForPcm("cdemo", item, targetHz, 1.0);
+          await E.playXaTrack(`web/assets/media/audio/${item.file}`, targetHz, 1.0, () => { playPauseBtn.textContent = "Tocar"; });
           dlBtn.textContent = "Baixar .WAV";
         }
         playPauseBtn.textContent = "Pausar";
@@ -803,9 +837,16 @@
     });
     sdioSel.addEventListener("change", (e) => { sdioSpeaker = e.target.value; renderTable(); });
     instBankSel.addEventListener("change", (e) => { instBank = e.target.value; renderTable(); });
+    if (freqSelect) {
+      freqSelect.addEventListener("change", (e) => {
+        freqOverride = e.target.value;
+        applyLiveRateChange();
+      });
+    }
     pitchSlider.addEventListener("input", (e) => {
       instSemitones = Number(e.target.value);
       pitchLabel.textContent = `${instSemitones > 0 ? "+" : ""}${instSemitones} st`;
+      applyLiveRateChange();
     });
 
     playPauseBtn.addEventListener("click", () => {
@@ -862,8 +903,9 @@
         blob = E.encodeMidiBlob(st.rawSeqBytes);
         fname = `${activeTrack.item.ename}.mid`;
       } else if (st.pcmBuffer) {
-        blob = E.encodeWavBlob(st.pcmBuffer);
-        fname = `${activeTrack.item.ename || activeTrack.item.name || activeTrack.item.file || "crash3"}.wav`;
+        const effRate = Math.round((st.pcmTargetRateHz || st.pcmBuffer.sampleRate) * (st.pcmRateMul || 1.0));
+        blob = E.encodeWavBlob(st.pcmBuffer, effRate);
+        fname = `${activeTrack.item.ename || activeTrack.item.name || activeTrack.item.file || "crash3"}_${effRate}Hz.wav`;
       }
       if (!blob) return;
       const url = URL.createObjectURL(blob);

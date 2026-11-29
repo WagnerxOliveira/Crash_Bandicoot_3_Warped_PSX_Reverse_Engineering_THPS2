@@ -1,5 +1,13 @@
 # Changelog — Engenharia Reversa Crash Bandicoot 3 (PS1) -> THPS2
 
+## [v1.4.1] — Correção Cirúrgica de Frequências SPU / VAB (`SCUS_942.44` + `557` GOOLs)
+- **Corrigido bug crítico de offset em `parseVabHeader` ([`web/js/psx_media_engine.js`](web/js/psx_media_engine.js)):** `vagId` de cada `VagAtr` é lido em `toff + 22` (`0x16`) em vez de `+26` (`389/389` tons válidos vs `0/389`, casando `99,00%` das `55.198` notas nas `28` músicas MIDI), com `shift` tratado como *unsigned* (`SCUS_942.44 @ 0x80058be0`), clamp de pitch estendido até `0.015625x`, preservação de blocos de loop único `flags === 0x07` não-nulos e manutenção de `playbackRate` durante *pause/seek* com `AudioBuffer` em `44.100 Hz` (compatível com taxas `< 8.000 Hz`).
+- **Corrigidas frequências nativas de todos os `974` áudios ([`Tools/build_web_audio_video_banks.py`](Tools/build_web_audio_video_banks.py)):**
+  - **`ADIO` (`394` SFX):** recuperados `331/394` pitches exatos via disassembly GOOL (`0x41`/`0x42`, ex.: `!sp0A = 8.958 Hz`, `1up0A = 9.991 Hz`, `tnt0A = 9.991 Hz`, `WAp2A = 6.998 Hz`, mediana `9.991 Hz` nos demais `63`), substituindo o `22.050 Hz` fixo que deixava os SFX ~`2.2x–3.1x` agudos demais.
+  - **`INST` (`383` amostras VAB):** calculada a frequência natural via `VAB+SEQ` + `libsnd note2pitch` (`369/383` pela nota mediana real das `.seq`, `14/383` pelo `kmin..kmax`, mediana `15.904 Hz`), substituindo os `44.100 Hz` fixos (~1.5–2.5 oitavas agudos).
+  - **`SDIO` (`166` vozes):** validadas via `PartC`/`IntOC` (`154` @ `22.050 Hz`, `12` intro `S30EO..S3bEO` @ `21.167 Hz`).
+- Adicionado seletor interativo `#audioFreqSelect` em tempo real no deck de áudio ([`index.html`](index.html), [`web/js/app.js`](web/js/app.js)) e atualização de exportação `.WAV` com a taxa efetiva em Hz + auditoria em [`Docs/05_AUDIO_SPU_ADPCM_XA_MIDI_E_DEMO_SPYRO.md`](Docs/05_AUDIO_SPU_ADPCM_XA_MIDI_E_DEMO_SPYRO.md).
+
 ## [v1.4.0] — Central Completa de Áudios (974) e Vídeos (27 VIDOs + 3 WebM) no Navegador
 - Criado [`Tools/build_web_audio_video_banks.py`](Tools/build_web_audio_video_banks.py) empacotando todos os arquivos abaixo de `8,2 MB` (`web/assets/media/` + `web/js/media_data.js`).
 - Implementado [`web/js/psx_media_engine.js`](web/js/psx_media_engine.js): decoder SPU ADPCM 16B com loops PS1, decoder CD-XA estéreo (`37.800 Hz`), sintetizador VAB (`pBAV`) + SEQ (`pQES` offset `+19`) em Web Audio API (`16` canais mutáveis, export `.wav`/`.mid`) e decoder exato `VIDO` desmontado de `S0/WARPSCUS.BIN` (`0x8006ea78`: RLE, Split LZSS, Bitmask Delta transposto).

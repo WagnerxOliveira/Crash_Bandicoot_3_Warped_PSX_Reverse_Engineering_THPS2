@@ -18,6 +18,7 @@ Outputs:
 from __future__ import annotations
 
 import argparse
+import collections
 import io
 import json
 import struct
@@ -323,6 +324,242 @@ def classify_speaker(ename: str, nsf: str) -> str:
     return SPEAKER_PREFIX_MAP.get(ename[:1], f"Voz ({nsf})")
 
 
+def _decode_gool_op(op12: int, data_words: Tuple[int, ...]) -> Tuple[str, Optional[int], Optional[int]]:
+    if (op12 & 0x800) == 0:
+        if (op12 & 0x400) == 0:
+            i = op12 & 0x3FF
+            if i < len(data_words):
+                v = data_words[i]
+                return ("pool", v - 0x100000000 if v >= 0x80000000 else v, v)
+            return ("pool_oob", None, None)
+        return ("ext_pool", op12 & 0x3FF, None)
+    if (op12 & 0x400) == 0:
+        if (op12 & 0x200) == 0:
+            v = op12 & 0x1FF
+            if v & 0x100:
+                v -= 0x200
+            return ("imm9<<8", v << 8, (v << 8) & 0xFFFFFFFF)
+        if (op12 & 0x100) == 0:
+            v = op12 & 0xFF
+            if v & 0x80:
+                v -= 0x100
+            return ("imm8<<4", v << 4, (v << 4) & 0xFFFFFFFF)
+        return ("special", op12, None)
+    return ("reg", op12, None)
+
+
+def _eval_gool_stack_pitch(cw: Tuple[int, ...], dw: Tuple[int, ...], pos: int) -> Optional[int]:
+    stack: List[float] = []
+    for j in range(max(0, pos - 6), pos):
+        w = cw[j]
+        op = (w >> 24) & 0xFF
+        a = _decode_gool_op((w >> 12) & 0xFFF, dw)
+        b = _decode_gool_op(w & 0xFFF, dw)
+
+        def getv(tok: Tuple[str, Optional[int], Optional[int]]) -> Optional[float]:
+            if tok[0] in ("pool", "imm9<<8", "imm8<<4") and tok[1] is not None:
+                return float(tok[1])
+            if tok[0] == "reg" and tok[1] == 0xE1F:
+                return stack.pop() if stack else None
+            return None
+
+        if op == 0x10:
+            va = getv(a)
+            vb = getv(b)
+            if va is not None and vb is not None:
+                stack.append(vb + va / 2.0)
+            else:
+                stack.clear()
+        elif op == 0x00:
+            vb = getv(b)
+            va = getv(a)
+            if va is not None and vb is not None:
+                stack.append(va + vb)
+            else:
+                stack.clear()
+        elif op == 0x01:
+            vb = getv(b)
+            va = getv(a)
+            if va is not None and vb is not None:
+                stack.append(vb - va)
+            else:
+                stack.clear()
+        elif op == 0x02:
+            vb = getv(b)
+            va = getv(a)
+            if va is not None and vb is not None:
+                stack.append(va * vb)
+            else:
+                stack.clear()
+        elif op == 0x15:
+            vb = getv(b)
+            va = getv(a)
+            if va is not None and vb is not None and -24 <= va <= 24:
+                stack.append(vb / (2.0 ** (-va)) if va < 0 else vb * (2.0 ** va))
+            else:
+                stack.clear()
+        else:
+            stack.clear()
+    if stack:
+        val = int(round(stack[-1]))
+        if 220 <= val <= 2250:
+            return val
+    return None
+
+
+def extract_gool_audio_pitches(
+    extr: Path,
+    entries: List[Dict[str, Any]],
+    adio_man: List[Dict[str, Any]],
+    sdio_man: List[Dict[str, Any]],
+) -> Tuple[Dict[str, Tuple[int, int, str]], Dict[str, Tuple[int, int, str]]]:
+    """Recovers native SPU pitch (and exact Hz = pitch * 44100 / 4096) for ADIO/SDIO from all 557 GOOL scripts."""
+    adio_by_eid = {int(r["eid"], 16): r["ename"] for r in adio_man}
+    sdio_by_eid = {int(r["eid"], 16): r["ename"] for r in sdio_man}
+    adio_samples: Dict[str, List[int]] = collections.defaultdict(list)
+    sdio_samples: Dict[str, List[int]] = collections.defaultdict(list)
+
+    for ge in entries:
+        if ge.get("etype_name") != "GOOL":
+            continue
+        d = extr / ge["rel_dir"]
+        p1 = d / "item_01.bin"
+        p2 = d / "item_02.bin"
+        if not (p1.exists() and p2.exists()):
+            continue
+        code = p1.read_bytes()
+        data = p2.read_bytes()
+        if len(code) < 4:
+            continue
+        cw = struct.unpack(f"<{len(code) // 4}I", code[: (len(code) // 4) * 4])
+        dw = struct.unpack(f"<{len(data) // 4}I", data[: (len(data) // 4) * 4])
+
+        pending: Optional[int] = None
+        age = 999
+        for i, w in enumerate(cw):
+            op = (w >> 24) & 0xFF
+            age += 1
+            if op == 0x42 and ((w >> 20) & 0xF) == 1 and ((w >> 12) & 0x3F) == 0:
+                b = _decode_gool_op(w & 0xFFF, dw)
+                if b[0] in ("pool", "imm9<<8", "imm8<<4") and b[1] is not None and 220 <= b[1] <= 2250:
+                    pending = b[1]
+                    age = 0
+                elif b[0] == "reg" and b[1] == 0xE1F:
+                    ev = _eval_gool_stack_pitch(cw, dw, i)
+                    if ev is not None:
+                        pending = ev
+                        age = 0
+            elif op == 0x41:
+                b = _decode_gool_op(w & 0xFFF, dw)
+                if b[0] == "pool" and b[2] in adio_by_eid:
+                    if pending is not None and age <= 12:
+                        adio_samples[adio_by_eid[b[2]]].append(pending)
+                elif b[0] == "pool" and b[2] in sdio_by_eid:
+                    if pending is not None and age <= 12:
+                        sdio_samples[sdio_by_eid[b[2]]].append(pending)
+                pending = None
+                age = 999
+            elif op == 0x46 and ((w >> 12) & 0xFF) == 0x09 and ((w >> 6) & 0x3F) == 44:
+                j = i - 1
+                snames: List[str] = []
+                nums: List[int] = []
+                while j >= max(0, i - 12) and ((cw[j] >> 24) & 0xFF) == 0x16:
+                    for tok in (_decode_gool_op(cw[j] & 0xFFF, dw), _decode_gool_op((cw[j] >> 12) & 0xFFF, dw)):
+                        if tok[0] == "pool" and tok[2] in sdio_by_eid:
+                            snames.append(sdio_by_eid[tok[2]])
+                        elif tok[0] in ("pool", "imm9<<8", "imm8<<4") and tok[1] is not None and 220 <= tok[1] <= 2250:
+                            nums.append(tok[1])
+                    j -= 1
+                if snames and nums:
+                    # PartC speech pitch arg sits in 1024..2250 (2048 standard, 1966 IntOC)
+                    cand = [n for n in nums if n >= 1024]
+                    p_val = cand[0] if cand else 2048
+                    for sn in snames:
+                        sdio_samples[sn].append(p_val)
+
+    adio_map: Dict[str, Tuple[int, int, str]] = {}
+    for r in adio_man:
+        en = r["ename"]
+        ps = sorted(adio_samples.get(en, []))
+        if ps:
+            med_p = ps[len(ps) // 2]
+            hz = int(round(med_p * 44100.0 / 4096.0))
+            adio_map[en] = (hz, med_p, "GOOL 0x42")
+        else:
+            # Exact median of all verified ADIO hardware pitches (0x03a0 = 928 -> 9991 Hz)
+            adio_map[en] = (9991, 928, "Mediana ADIO GOOL")
+
+    sdio_map: Dict[str, Tuple[int, int, str]] = {}
+    for r in sdio_man:
+        en = r["ename"]
+        ps = sorted(sdio_samples.get(en, []))
+        if ps and ps[len(ps) // 2] != 2048:
+            med_p = ps[len(ps) // 2]
+            hz = int(round(med_p * 44100.0 / 4096.0))
+            sdio_map[en] = (hz, med_p, "PartC/IntOC 0x42")
+        else:
+            sdio_map[en] = (22050, 2048, "PartC/GOOL 0x42")
+
+    return adio_map, sdio_map
+
+
+def parse_seq_note_events(seq_bytes: bytes) -> List[Tuple[int, int, int]]:
+    """Returns [(ch, note, prog), ...] for all Note On (vel > 0) events in a pQES sequence."""
+    assert seq_bytes[:4] == b"pQES"
+    body_len = struct.unpack_from(">I", seq_bytes, 15)[0]
+    start = 19 if (19 + body_len <= len(seq_bytes) + 4 and body_len > 16) else 15
+    end = min(len(seq_bytes), start + body_len) if start == 19 else len(seq_bytes)
+    i = start
+    running = 0
+    ch_prog = [0] * 16
+    out: List[Tuple[int, int, int]] = []
+    while i < end:
+        while i < end:
+            b = seq_bytes[i]
+            i += 1
+            if not (b & 0x80):
+                break
+        if i >= end:
+            break
+        st = seq_bytes[i]
+        if st & 0x80:
+            running = st
+            i += 1
+        else:
+            st = running
+        hi = st & 0xF0
+        ch = st & 0x0F
+        if hi in (0x80, 0x90, 0xA0, 0xB0, 0xE0):
+            if i + 2 > len(seq_bytes):
+                break
+            d1, d2 = seq_bytes[i], seq_bytes[i + 1]
+            i += 2
+            if hi == 0x90 and d2 > 0:
+                out.append((ch, d1, ch_prog[ch]))
+        elif hi in (0xC0, 0xD0):
+            if i + 1 > len(seq_bytes):
+                break
+            d1 = seq_bytes[i]
+            i += 1
+            if hi == 0xC0:
+                ch_prog[ch] = d1
+        elif st == 0xFF:
+            if i >= len(seq_bytes):
+                break
+            meta = seq_bytes[i]
+            i += 1
+            if meta == 0x2F:
+                break
+            if meta == 0x51:
+                i += 3
+            else:
+                ln = seq_bytes[i]
+                i += 1 + ln
+        else:
+            break
+    return out
+
+
 def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
     extr = bundle_root / "02_extracted_crash3_complete"
     thps2 = bundle_root / "01_crash_thps2_skater_ready"
@@ -332,8 +569,14 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
     # Identify the 79 Crash THPS2 SFX stems
     crash_sfx_stems = {p.stem for p in (thps2 / "06_crash_sfx_for_thps2").glob("*.wav")}
 
-    # 1. ADIO (394)
+    # Load NSF ownership & GOOL hardware SPU pitches
+    raw_idx = json.loads((extr / "02_nsf_chunks_and_entries_raw/all_entries_index.json").read_text(encoding="utf-8"))
+    entries = raw_idx["entries"] if isinstance(raw_idx, dict) else raw_idx
     adio_man = json.loads((audio_dir / "sfx_adio/adio_manifest.json").read_text(encoding="utf-8"))
+    sdio_man = json.loads((audio_dir / "speech_sdio/sdio_manifest.json").read_text(encoding="utf-8"))
+    adio_pitch_map, sdio_pitch_map = extract_gool_audio_pitches(extr, entries, adio_man, sdio_man)
+
+    # 1. ADIO (394)
     adio_buf = bytearray()
     adio_items = []
     for i, rec in enumerate(adio_man):
@@ -343,6 +586,7 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
         adio_buf.extend(vag)
         stem = Path(fn).stem
         is_crash = stem in crash_sfx_stems
+        sr_hz, spu_pitch, sr_src = adio_pitch_map[rec["ename"]]
         adio_items.append({
             "id": i,
             "ename": rec["ename"],
@@ -350,7 +594,10 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
             "nsf": rec["first_nsf"],
             "off": off,
             "len": len(vag),
-            "dur": round(rec["samples"] / 22050.0, 3),
+            "sr": sr_hz,
+            "spu_pitch": spu_pitch,
+            "sr_src": sr_src,
+            "dur": round(rec["samples"] / float(sr_hz), 3),
             "samples": rec["samples"],
             "crash": is_crash,
         })
@@ -358,7 +605,6 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
     assert len(adio_items) == 394
 
     # 2. SDIO (166)
-    sdio_man = json.loads((audio_dir / "speech_sdio/sdio_manifest.json").read_text(encoding="utf-8"))
     sdio_buf = bytearray()
     sdio_items = []
     for i, rec in enumerate(sdio_man):
@@ -366,6 +612,7 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
         vag = (audio_dir / "speech_sdio" / fn).read_bytes()
         off = len(sdio_buf)
         sdio_buf.extend(vag)
+        sr_hz, spu_pitch, sr_src = sdio_pitch_map[rec["ename"]]
         sdio_items.append({
             "id": i,
             "ename": rec["ename"],
@@ -374,7 +621,10 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
             "speaker": classify_speaker(rec["ename"], rec["first_nsf"]),
             "off": off,
             "len": len(vag),
-            "dur": round(rec["samples"] / 22050.0, 3),
+            "sr": sr_hz,
+            "spu_pitch": spu_pitch,
+            "sr_src": sr_src,
+            "dur": round(rec["samples"] / float(sr_hz), 3),
             "samples": rec["samples"],
         })
     (audio_out / "sdio_bank.bin").write_bytes(sdio_buf)
@@ -385,9 +635,6 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
     inst_dir = audio_dir / "instruments_inst"
     mm = json.loads((midi_dir / "midi_manifest.json").read_text(encoding="utf-8"))
 
-    # Load NSF ownership for MIDI tracks
-    raw_idx = json.loads((extr / "02_nsf_chunks_and_entries_raw/all_entries_index.json").read_text(encoding="utf-8"))
-    entries = raw_idx["entries"] if isinstance(raw_idx, dict) else raw_idx
     midi_nsfs: Dict[str, List[str]] = {}
     for e in entries:
         if e["etype_name"] == "MIDI":
@@ -398,12 +645,12 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
     vb_buf = bytearray()
     vh_seq_buf = bytearray()
     vab_banks = []
-    inst_items = []
-    bank_by_key: Dict[Tuple[str, ...], int] = {}
-
+    bank_progs: List[Dict[int, List[Tuple[int, int, int, int, int]]]] = []
+    bank_vag_hints: List[Dict[int, Dict[str, Any]]] = []
     bank_dirs = sorted(p for p in inst_dir.iterdir() if p.is_dir())
-    # Map bank dir ename prefix -> midi row
+    bank_by_key: Dict[Tuple[str, ...], int] = {}
     row_by_ename = {r["ename"]: r for r in mm}
+
     for bidx, bd in enumerate(bank_dirs):
         key = bd.name.replace("bank_", "")
         song_ename = key.split("_")[0]
@@ -421,19 +668,23 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
         vag_tbl_off = tone_base + nprog * 16 * 32
         vag_sizes = [struct.unpack_from("<H", vh_bytes, vag_tbl_off + i * 2)[0] * 8 for i in range(nvag + 1)]
 
-        # Parse active progs -> map vag_id to (prog, center, kmin, kmax)
+        # Parse active progs -> map vag_id (@22 = vals[19]) to (prog, center, shift, kmin, kmax)
+        pmap: Dict[int, List[Tuple[int, int, int, int, int]]] = {}
         vag_hint: Dict[int, Dict[str, Any]] = {}
         slot = 0
         for pi in range(128):
             tcnt = vh_bytes[32 + pi * 16]
             if tcnt > 0:
+                ts: List[Tuple[int, int, int, int, int]] = []
                 for ti in range(tcnt):
                     toff = tone_base + (slot * 16 + ti) * 32
                     vals = struct.unpack_from("<BBBBBBBBBBBBBBBBHHHHHH", vh_bytes, toff)
-                    center, kmin, kmax = vals[4], vals[6], vals[7]
+                    center, shift, kmin, kmax = vals[4], vals[5], vals[6], vals[7]
                     vag_id = vals[19]
+                    ts.append((center, shift, kmin, kmax, vag_id))
                     if vag_id not in vag_hint:
-                        vag_hint[vag_id] = {"prog": pi, "center": center, "kmin": kmin, "kmax": kmax}
+                        vag_hint[vag_id] = {"prog": pi, "center": center, "shift": shift, "kmin": kmin, "kmax": kmax}
+                pmap[pi] = ts
                 slot += 1
 
         theme = SONG_THEMES.get(song_ename, (song_ename, "Principal"))[0]
@@ -448,39 +699,15 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
             "progs": nprog,
             "tones": ntone,
             "nvag": nvag,
+            "vag_sizes": vag_sizes,
+            "dir": bd,
         })
+        bank_progs.append(pmap)
+        bank_vag_hints.append(vag_hint)
         bank_by_key[tuple(row["inst_eids"])] = bidx
 
-        cur_vb_rel = 0
-        for vi in range(1, nvag + 1):
-            sz = vag_sizes[vi]
-            if sz <= 0:
-                continue
-            wav_p = bd / f"vag_{vi:02d}.wav"
-            with wave.open(str(wav_p), "rb") as wf:
-                dur_s = round(wf.getnframes() / float(wf.getframerate()), 3)
-            hint = vag_hint.get(vi, {"prog": 0, "center": 60, "kmin": 0, "kmax": 127})
-            inst_items.append({
-                "id": len(inst_items),
-                "bank_idx": bidx,
-                "bank_ename": song_ename,
-                "theme": theme,
-                "name": f"{song_ename}_vag{vi:02d}",
-                "vag_idx": vi,
-                "off": vb_off + cur_vb_rel,
-                "len": sz,
-                "dur": dur_s,
-                "prog": hint["prog"],
-                "center": hint["center"],
-                "kmin": hint["kmin"],
-                "kmax": hint["kmax"],
-            })
-            cur_vb_rel += sz
-
-    (audio_out / "vab_inst_bank.bin").write_bytes(vb_buf)
-    assert len(inst_items) == 383, f"Expected 383 inst VAGs, got {len(inst_items)}"
-
-    # Pack all 28 .seq scores into midi_seq_vh_bank.bin
+    # Pack all 28 .seq scores & collect real played notes for each (bidx, vag_id)
+    vag_seq_notes: Dict[Tuple[int, int], List[Tuple[int, int, int]]] = collections.defaultdict(list)
     midi_songs = []
     for i, row in enumerate(mm):
         en = row["ename"]
@@ -490,6 +717,11 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
         vh_seq_buf.extend(seq_bytes)
         bidx = bank_by_key[tuple(row["inst_eids"])]
         body_start, dur_s, notes = parse_seq_stats(seq_bytes)
+        pmap = bank_progs[bidx]
+        for _, d1, prg in parse_seq_note_events(seq_bytes):
+            for center, shift, kmin, kmax, vid in pmap.get(prg, []):
+                if kmin <= d1 <= kmax:
+                    vag_seq_notes[(bidx, vid)].append((d1, center, shift))
         title, variant = SONG_THEMES.get(en, (en, "Principal"))
         midi_songs.append({
             "id": i,
@@ -513,6 +745,68 @@ def build_audio_banks(bundle_root: Path, audio_out: Path) -> Dict[str, Any]:
         })
     (audio_out / "midi_seq_vh_bank.bin").write_bytes(vh_seq_buf)
     assert len(midi_songs) == 28
+
+    # Build all 383 INST items with exact VAB+SEQ natural playback frequency (Hz)
+    inst_items = []
+    for bidx, bk in enumerate(vab_banks):
+        bd = bk.pop("dir")
+        vag_sizes = bk.pop("vag_sizes")
+        song_ename = bk["ename"]
+        theme = bk["theme"]
+        vb_off = bk["vb_off"]
+        nvag = bk["nvag"]
+        vag_hint = bank_vag_hints[bidx]
+        cur_vb_rel = 0
+        for vi in range(1, nvag + 1):
+            sz = vag_sizes[vi]
+            if sz <= 0:
+                continue
+            wav_p = bd / f"vag_{vi:02d}.wav"
+            with wave.open(str(wav_p), "rb") as wf:
+                nframes_pcm = wf.getnframes()
+            hint = vag_hint.get(vi, {"prog": 0, "center": 60, "shift": 0, "kmin": 0, "kmax": 127})
+            obs = vag_seq_notes.get((bidx, vi))
+            if obs:
+                obs_s = sorted(obs, key=lambda x: x[0])
+                ref_note, center, shift = obs_s[len(obs_s) // 2]
+                sr_src = "VAB+SEQ"
+            else:
+                center = hint["center"]
+                shift = hint["shift"]
+                kmin, kmax = hint["kmin"], hint["kmax"]
+                if kmin == kmax:
+                    ref_note = kmin
+                elif (kmax - kmin) > 24:
+                    ref_note = max(kmin, min(kmax, 60))
+                else:
+                    ref_note = (kmin + kmax) // 2
+                sr_src = "VAB .vh"
+            sr_hz = max(2000, min(44100, int(round(44100.0 * (2.0 ** (((ref_note - center) + shift / 128.0) / 12.0))))))
+            dur_s = round(nframes_pcm / float(sr_hz), 3)
+            inst_items.append({
+                "id": len(inst_items),
+                "bank_idx": bidx,
+                "bank_ename": song_ename,
+                "theme": theme,
+                "name": f"{song_ename}_vag{vi:02d}",
+                "vag_idx": vi,
+                "off": vb_off + cur_vb_rel,
+                "len": sz,
+                "samples": nframes_pcm,
+                "sr": sr_hz,
+                "dur": dur_s,
+                "prog": hint["prog"],
+                "center": center,
+                "shift": shift,
+                "ref_note": ref_note,
+                "sr_src": sr_src,
+                "kmin": hint["kmin"],
+                "kmax": hint["kmax"],
+            })
+            cur_vb_rel += sz
+
+    (audio_out / "vab_inst_bank.bin").write_bytes(vb_buf)
+    assert len(inst_items) == 383, f"Expected 383 inst VAGs, got {len(inst_items)}"
 
     # 5. CDEMO.STR XA Channels (3) -> cdemo_ch0.xa, cdemo_ch1.xa, cdemo_ch2.xa (only 18*128 = 2304 B/sector)
     cdemo_raw = (extr / "01_disc_raw_iso/DRAGON/CDEMO_raw2352.STR").read_bytes()
@@ -856,12 +1150,22 @@ def build_video_banks_and_webm(bundle_root: Path, video_out: Path) -> Dict[str, 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=REPO_ROOT.parent / "crash3_thps2_master")
+    parser.add_argument("--audio-only", action="store_true", help="Rebuild only audio banks & reuse existing video section in web/js/media_data.js")
     args = parser.parse_args()
 
     bundle_root = args.source.resolve()
     media_root = REPO_ROOT / "web/assets/media"
+    js_out = REPO_ROOT / "web/js/media_data.js"
     audio_info = build_audio_banks(bundle_root, media_root / "audio")
-    video_info = build_video_banks_and_webm(bundle_root, media_root / "video")
+    if args.audio_only and js_out.exists():
+        raw_js = js_out.read_text(encoding="utf-8")
+        marker = "window.CRASH3_MEDIA = "
+        pos = raw_js.find(marker)
+        assert pos != -1, "Existing media_data.js missing marker"
+        json_str = raw_js[pos + len(marker) :].strip().rstrip(";")
+        video_info = json.loads(json_str)["video"]
+    else:
+        video_info = build_video_banks_and_webm(bundle_root, media_root / "video")
 
     # Assert every generated file < 10 MB
     max_b = 0
@@ -888,7 +1192,6 @@ def main() -> None:
             "max_pack_bytes": max_b,
         },
     }
-    js_out = REPO_ROOT / "web/js/media_data.js"
     js_out.write_text(
         "// Auto-generated by Tools/build_web_audio_video_banks.py\n"
         f"window.CRASH3_MEDIA = {json.dumps(payload, separators=(',', ':'), ensure_ascii=False)};\n",

@@ -70,8 +70,17 @@
       let flt = (predictNr >> 4) & 0x07;
       if (flt > 4) flt = 4;
       const flags = data[off + 1];
-      if (flags === 0x07 && b > 0) break;
-      if (flags & 0x04 && loopStart < 0) loopStart = count;
+      if (flags === 0x07 && b > 0) {
+        let allZero = true;
+        for (let bi = 2; bi < 16; bi++) {
+          if (data[off + bi] !== 0) {
+            allZero = false;
+            break;
+          }
+        }
+        if (allZero) break;
+      }
+      if ((flags & 0x04) && loopStart < 0) loopStart = count;
 
       const f0 = XA_K0[flt] / 64.0;
       const f1 = XA_K1[flt] / 64.0;
@@ -83,8 +92,8 @@
           const s = (nib << 28) >> 16;
           const sample = (s >> shift) + s1 * f0 + s2 * f1;
           s2 = s1;
-          s1 = sample;
           const clamped = sample > 32767 ? 32767 : (sample < -32768 ? -32768 : Math.round(sample));
+          s1 = clamped;
           out[count++] = clamped / 32768.0;
         }
       }
@@ -95,11 +104,12 @@
     }
 
     const pcm = count === maxSamples ? out : out.subarray(0, count);
+    const effLoopStart = loopStart >= 0 ? loopStart : 0;
     return {
       pcm,
-      loopStart: loopStart >= 0 ? loopStart : 0,
+      loopStart: effLoopStart,
       loopEnd: loopEnd > 0 ? loopEnd : count,
-      hasLoop: loopStart >= 0 && loopEnd > loopStart,
+      hasLoop: loopEnd > 0 && loopEnd > effLoopStart,
     };
   }
 
@@ -188,17 +198,22 @@
       const pvol = vhBytes[pOff + 1];
       if (tcnt > 0) {
         const tones = [];
-        for (let ti = 0; ti < tcnt; ti++) {
+        for (let ti = 0; ti < 16; ti++) {
           const toff = toneBase + (slot * 16 + ti) * 32;
-          tones.push({
-            vol: vhBytes[toff + 2],
-            pan: vhBytes[toff + 3],
-            center: vhBytes[toff + 4],
-            shift: vhBytes[toff + 5],
-            kmin: vhBytes[toff + 6],
-            kmax: vhBytes[toff + 7],
-            vagId: dv.getUint16(toff + 26, true),
-          });
+          const vagId = dv.getUint16(toff + 22, true);
+          if (vagId >= 1 && vagId <= nvag) {
+            tones.push({
+              vol: vhBytes[toff + 2],
+              pan: vhBytes[toff + 3],
+              center: vhBytes[toff + 4],
+              shift: vhBytes[toff + 5],
+              kmin: vhBytes[toff + 6],
+              kmax: vhBytes[toff + 7],
+              pbmin: vhBytes[toff + 12],
+              pbmax: vhBytes[toff + 13],
+              vagId,
+            });
+          }
         }
         programs.set(pi, { pvol, tones });
         slot++;
@@ -325,6 +340,10 @@
     midiTimer: null,
     pcmSource: null,
     pcmBuffer: null,
+    pcmBaseRateHz: 44100,
+    pcmTargetRateHz: 44100,
+    pcmRateMul: 1.0,
+    pcmEffectiveRate: 1.0,
     seqData: null,
     seqCursor: 0,
     vabData: null,
@@ -393,7 +412,23 @@
     if (!prog) return;
 
     const matched = prog.tones.filter((t) => note >= t.kmin && note <= t.kmax);
-    const tones = matched.length ? matched.slice(0, 2) : prog.tones.slice(0, 1);
+    let tones;
+    if (matched.length) {
+      tones = matched.slice(0, 2);
+    } else if (prog.tones.length) {
+      let best = prog.tones[0];
+      let bestDist = Infinity;
+      for (const candidate of prog.tones) {
+        const d = note < candidate.kmin ? (candidate.kmin - note) : (note > candidate.kmax ? (note - candidate.kmax) : 0);
+        if (d < bestDist) {
+          bestDist = d;
+          best = candidate;
+        }
+      }
+      tones = [best];
+    } else {
+      tones = [];
+    }
     const spawned = [];
 
     for (const t of tones) {
@@ -408,10 +443,12 @@
         src.loopEnd = smp.loopEndSec;
       }
 
-      const signedShift = t.shift > 127 ? t.shift - 256 : t.shift;
-      const fine = (signedShift / 128.0) * 100.0;
-      const semitones = (note - t.center) * 100.0 + fine + playbackState.chBend[ch] * 200.0;
-      const rate = Math.min(8.0, Math.max(0.0625, Math.pow(2.0, semitones / 1200.0)));
+      // PsyQ libsnd note2pitch (SCUS_942.44 @ 0x80058be0): VagAtr.shift is unsigned 0..127 (0..+127/128 semitone)
+      const fine = (t.shift / 128.0) * 100.0;
+      const bendVal = playbackState.chBend[ch];
+      const pbRange = bendVal >= 0 ? (t.pbmax || 2) : (t.pbmin || 2);
+      const semitones = (note - t.center) * 100.0 + fine + bendVal * pbRange * 100.0;
+      const rate = Math.min(4.0, Math.max(0.015625, Math.pow(2.0, semitones / 1200.0)));
       src.playbackRate.setValueAtTime(rate, when);
 
       const gNode = audioCtx.createGain();
@@ -519,11 +556,16 @@
     }, 25);
   }
 
-  function startPcmBuffer(audioBuf, startAtOffset = 0) {
+  function startPcmBuffer(audioBuf, startAtOffset = 0, targetRateHz = audioBuf.sampleRate, rateMul = 1.0) {
     const ctx = ensureAudioCtx();
+    const effRate = Math.max(0.03, Math.min(4.0, (targetRateHz / audioBuf.sampleRate) * rateMul));
     playbackState.kind = "pcm";
     playbackState.pcmBuffer = audioBuf;
-    playbackState.duration = audioBuf.duration;
+    playbackState.pcmBaseRateHz = audioBuf.sampleRate;
+    playbackState.pcmTargetRateHz = targetRateHz;
+    playbackState.pcmRateMul = rateMul;
+    playbackState.pcmEffectiveRate = effRate;
+    playbackState.duration = audioBuf.duration / effRate;
     playbackState.playing = true;
     playbackState.paused = false;
     playbackState.startAudioTime = ctx.currentTime - startAtOffset;
@@ -532,6 +574,7 @@
 
     const src = ctx.createBufferSource();
     src.buffer = audioBuf;
+    src.playbackRate.value = effRate;
     src.loop = playbackState.loop;
     src.connect(masterGain);
     src.onended = () => {
@@ -541,8 +584,33 @@
         if (cb) cb();
       }
     };
-    src.start(0, Math.min(audioBuf.duration, Math.max(0, startAtOffset)));
+    const bufOffset = Math.min(audioBuf.duration, Math.max(0, startAtOffset * effRate));
+    src.start(0, bufOffset);
     playbackState.pcmSource = src;
+  }
+
+  function setPcmPlaybackParams(targetRateHz, rateMul = 1.0) {
+    if (playbackState.kind !== "pcm" || !playbackState.pcmBuffer) return null;
+    const oldEff = playbackState.pcmEffectiveRate || 1.0;
+    const baseHz = playbackState.pcmBaseRateHz || playbackState.pcmBuffer.sampleRate || 44100;
+    const newEff = Math.max(0.03, Math.min(4.0, (targetRateHz / baseHz) * rateMul));
+
+    if (playbackState.playing && playbackState.pcmSource && audioCtx) {
+      const now = audioCtx.currentTime;
+      const curWall = Math.min(playbackState.duration, Math.max(0, now - playbackState.startAudioTime));
+      const curBufSec = curWall * oldEff;
+      playbackState.pcmSource.playbackRate.setValueAtTime(newEff, now);
+      playbackState.duration = playbackState.pcmBuffer.duration / newEff;
+      playbackState.startAudioTime = now - (curBufSec / newEff);
+    } else {
+      const curBufSec = playbackState.pauseOffset * oldEff;
+      playbackState.duration = playbackState.pcmBuffer.duration / newEff;
+      playbackState.pauseOffset = Math.min(playbackState.duration, curBufSec / newEff);
+    }
+    playbackState.pcmTargetRateHz = targetRateHz;
+    playbackState.pcmRateMul = rateMul;
+    playbackState.pcmEffectiveRate = newEff;
+    return { duration: playbackState.duration, effectiveRate: newEff, effectiveHz: targetRateHz * rateMul };
   }
 
   async function playSpuVag(bankUrl, offset, length, rateHz = 22050, playbackRate = 1.0, onEnded = null) {
@@ -551,36 +619,26 @@
     const bank = await fetchBankBytes(bankUrl);
     const dec = decodeSpuAdpcm(bank.subarray(offset, offset + length), false);
     const ctx = ensureAudioCtx();
-    const buf = ctx.createBuffer(1, Math.max(1, dec.pcm.length), rateHz);
+    // Always construct the AudioBuffer at native PS1 SPU 44100 Hz so rates < 8000 Hz never throw NotSupportedError
+    const buf = ctx.createBuffer(1, Math.max(1, dec.pcm.length), 44100);
     if (dec.pcm.length > 0) buf.copyToChannel(dec.pcm, 0);
 
-    // Apply requested pitch ratio cleanly via resampling/playbackRate
-    playbackState.kind = "pcm";
-    playbackState.pcmBuffer = buf;
-    playbackState.duration = buf.duration / playbackRate;
-    playbackState.playing = true;
-    playbackState.paused = false;
-    playbackState.startAudioTime = ctx.currentTime;
-    activeDecodedPcmBytes = buf.length * 4;
-
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    src.playbackRate.value = playbackRate;
-    src.loop = playbackState.loop;
-    src.connect(masterGain);
-    src.onended = () => {
-      if (playbackState.pcmSource === src && playbackState.playing && !playbackState.loop) {
-        const cb = playbackState.onEnded;
-        stopPlayback(true);
-        if (cb) cb();
-      }
+    startPcmBuffer(buf, 0, rateHz, playbackRate);
+    return {
+      samples: dec.pcm.length,
+      pcmBytes: activeDecodedPcmBytes,
+      duration: playbackState.duration,
+      rateHz,
+      effectiveRate: playbackState.pcmEffectiveRate,
     };
-    src.start(0);
-    playbackState.pcmSource = src;
-    return { samples: dec.pcm.length, pcmBytes: activeDecodedPcmBytes, duration: playbackState.duration };
   }
 
-  async function playXaTrack(url, onEnded = null) {
+  async function playXaTrack(url, rateHz = 37800, playbackRate = 1.0, onEnded = null) {
+    if (typeof rateHz === "function") {
+      onEnded = rateHz;
+      rateHz = 37800;
+      playbackRate = 1.0;
+    }
     stopPlayback();
     playbackState.onEnded = onEnded;
     const xaBytes = await fetchBankBytes(url);
@@ -589,8 +647,14 @@
     const buf = ctx.createBuffer(2, left.length, 37800);
     buf.copyToChannel(left, 0);
     buf.copyToChannel(right, 1);
-    startPcmBuffer(buf, 0);
-    return { frames: left.length, pcmBytes: left.length * 8, duration: buf.duration };
+    startPcmBuffer(buf, 0, rateHz, playbackRate);
+    return {
+      frames: left.length,
+      pcmBytes: left.length * 8,
+      duration: playbackState.duration,
+      rateHz,
+      effectiveRate: playbackState.pcmEffectiveRate,
+    };
   }
 
   async function playMidiSong(songMeta, banksMeta, onEnded = null) {
@@ -636,7 +700,7 @@
       if (playbackState.kind === "midi" && playbackState.seqData) {
         startMidiScheduler(playbackState.pauseOffset);
       } else if (playbackState.pcmBuffer) {
-        startPcmBuffer(playbackState.pcmBuffer, playbackState.pauseOffset);
+        startPcmBuffer(playbackState.pcmBuffer, playbackState.pauseOffset, playbackState.pcmTargetRateHz, playbackState.pcmRateMul);
       }
     }
     return playbackState.playing;
@@ -654,7 +718,7 @@
           playbackState.pcmSource.stop();
         } catch (_) {}
       }
-      startPcmBuffer(playbackState.pcmBuffer, Math.max(0, Math.min(playbackState.duration, sec)));
+      startPcmBuffer(playbackState.pcmBuffer, Math.max(0, Math.min(playbackState.duration, sec)), playbackState.pcmTargetRateHz, playbackState.pcmRateMul);
     }
   }
 
@@ -663,9 +727,9 @@
     if (masterGain) masterGain.gain.value = Math.max(0, Math.min(1.5, v));
   }
 
-  function encodeWavBlob(audioBuf) {
+  function encodeWavBlob(audioBuf, overrideSampleRate = null) {
     const ch = audioBuf.numberOfChannels;
-    const sr = audioBuf.sampleRate;
+    const sr = Math.max(2000, Math.round(overrideSampleRate || audioBuf.sampleRate));
     const len = audioBuf.length;
     const dataBytes = len * ch * 2;
     const ab = new ArrayBuffer(44 + dataBytes);
@@ -926,6 +990,7 @@
     togglePause,
     stopPlayback,
     seekTo,
+    setPcmPlaybackParams,
     setVolume,
     getCurrentTime,
     encodeWavBlob,

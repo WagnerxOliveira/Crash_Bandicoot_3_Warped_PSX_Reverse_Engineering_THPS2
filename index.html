@@ -273,9 +273,10 @@
           <span class="section-kicker">07 · Central SPU ADPCM + Sintetizador VAB/SEQ + CD-XA Estéreo (974 Itens Reproduzíveis)</span>
           <h2>Todos os Áudios do Jogo com Reprodução Direta no Navegador</h2>
           <p class="section-desc">
-            Decodificador binário PS1 em tempo real via Web Audio API: <strong>28 músicas interativas</strong> (<code>pBAV</code> .vh + <code>pQES</code> .seq + bancos .vb),
-            <strong>394 efeitos sonoros ADIO</strong> (com filtro para os 79 SFX do Crash no THPS2), <strong>166 vozes SDIO</strong>,
-            <strong>383 amostras de instrumentos INST</strong> com seletor de semitons e <strong>3 faixas CD-XA 37.800 Hz</strong> da demo de Spyro.
+            Decodificador binário PS1 em tempo real via Web Audio API com taxas de amostragem exatas desmontadas de <code>SCUS_942.44</code> e <code>557</code> scripts GOOL:
+            <strong>28 músicas interativas</strong> (<code>pBAV</code> .vh + <code>pQES</code> .seq + bancos .vb),
+            <strong>394 efeitos sonoros ADIO</strong> (frequência real SPU por som, filtro dos 79 SFX Crash), <strong>166 vozes SDIO</strong> (<code>22.050 / 21.167 Hz</code>),
+            <strong>383 amostras INST</strong> na frequência natural <code>VAB+SEQ</code> com seletor de semitons e <strong>3 faixas CD-XA 37.800 Hz</strong> da demo de Spyro.
           </p>
         </div>
         <span class="pill pill-cyan" id="audioMemPill">RAM Browser Mídia: 0 B</span>
@@ -301,6 +302,19 @@
         <div class="audio-scrub-row">
           <span class="mono" id="audioTimeLabel">0:00 / 0:00</span>
           <input type="range" id="audioSeek" min="0" max="100" step="0.05" value="0" aria-label="Progresso do áudio" />
+          <label class="mono" style="font-size:0.78rem; display:flex; align-items:center; gap:0.4rem;">
+            Freq
+            <select id="audioFreqSelect" class="input-box" style="min-width:195px; padding:0.25rem 0.45rem;" aria-label="Frequência de reprodução SPU">
+              <option value="auto" selected>Auto PS1 (Original Exato)</option>
+              <option value="8990">8.990 Hz (ADIO Moda Crash 3)</option>
+              <option value="9991">9.991 Hz (ADIO Mediana)</option>
+              <option value="11025">11.025 Hz (SPU 0x0400)</option>
+              <option value="15904">15.904 Hz (VAB Mediana)</option>
+              <option value="22050">22.050 Hz (SDIO Vozes · 0x0800)</option>
+              <option value="37800">37.800 Hz (CD-XA Estéreo)</option>
+              <option value="44100">44.100 Hz (SPU 0x1000)</option>
+            </select>
+          </label>
           <label class="mono" style="font-size:0.78rem; display:flex; align-items:center; gap:0.4rem;">
             Vol <input type="range" id="audioVol" min="0" max="1.2" step="0.02" value="0.85" style="width:90px;" />
           </label>
