@@ -21,6 +21,8 @@
         <a href="#skatista-thps2">Skatista 18 Ossos</a>
         <a href="#memoria-pc">Memória PC vs PS1</a>
         <a href="#galeria">Galeria Real (12)</a>
+        <a href="#audios-jogo">Áudios (974)</a>
+        <a href="#videos-jogo">Vídeos (27 + 3D)</a>
         <a href="#auditoria-repo">15/15 Testes &amp; GitHub</a>
       </nav>
       <div class="nav-actions">
@@ -47,8 +49,9 @@
           e radiografia em tempo real de <strong>tudo o que acontece na memória do PC vs hardware PS1</strong>.
         </p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#memoria-pc">Abrir Laboratório de Memória do PC</a>
-          <a class="btn btn-cyan" href="#galeria">Ver 12 Imagens Reais do Jogo</a>
+          <a class="btn btn-primary" href="#audios-jogo">Tocar Todos os 974 Áudios</a>
+          <a class="btn btn-cyan" href="#videos-jogo">Assistir Vídeos do Jogo (27 + 3D)</a>
+          <a class="btn" href="#memoria-pc">Laboratório de Memória do PC</a>
           <a class="btn" id="heroRepoBtn" href="https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2" target="_blank" rel="noopener noreferrer">Código + Docs .MD no GitHub</a>
         </div>
       </div>
@@ -263,11 +266,157 @@
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
-    <!-- SECTION 7: 15/15 VERIFICATION AUDIT & COMPLETE GITHUB DIRECTORY -->
+    <!-- SECTION 7: ALL 974 PLAYABLE GAME AUDIOS -->
+    <section id="audios-jogo">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">07 · Central SPU ADPCM + Sintetizador VAB/SEQ + CD-XA Estéreo (974 Itens Reproduzíveis)</span>
+          <h2>Todos os Áudios do Jogo com Reprodução Direta no Navegador</h2>
+          <p class="section-desc">
+            Decodificador binário PS1 em tempo real via Web Audio API: <strong>28 músicas interativas</strong> (<code>pBAV</code> .vh + <code>pQES</code> .seq + bancos .vb),
+            <strong>394 efeitos sonoros ADIO</strong> (com filtro para os 79 SFX do Crash no THPS2), <strong>166 vozes SDIO</strong>,
+            <strong>383 amostras de instrumentos INST</strong> com seletor de semitons e <strong>3 faixas CD-XA 37.800 Hz</strong> da demo de Spyro.
+          </p>
+        </div>
+        <span class="pill pill-cyan" id="audioMemPill">RAM Browser Mídia: 0 B</span>
+      </div>
+
+      <div class="panel audio-deck">
+        <div class="audio-deck-top">
+          <div>
+            <div class="mono" style="font-size:0.75rem; color:var(--accent);" id="audioNowKind">PRONTO PARA TOCAR · SELECIONE QUALQUER FAIXA ABAIXO</div>
+            <h3 style="margin:0.15rem 0;" id="audioNowTitle">Nenhuma faixa carregada</h3>
+            <div style="font-size:0.84rem; color:var(--text-muted);" id="audioNowMeta">Clique em Tocar em qualquer música MIDI/VAB, efeito ADIO, fala SDIO, instrumento ou faixa XA da demo.</div>
+          </div>
+          <div class="audio-controls">
+            <button class="btn" id="audioPrevBtn" title="Faixa anterior">&laquo; Ant</button>
+            <button class="btn btn-primary" id="audioPlayPauseBtn">Tocar</button>
+            <button class="btn" id="audioStopBtn">Parar</button>
+            <button class="btn" id="audioNextBtn" title="Próxima faixa">Próx &raquo;</button>
+            <button class="btn" id="audioLoopBtn" aria-pressed="false">Loop: Off</button>
+            <button class="btn btn-cyan" id="audioDownloadBtn" disabled>Baixar WAV / MID</button>
+          </div>
+        </div>
+
+        <div class="audio-scrub-row">
+          <span class="mono" id="audioTimeLabel">0:00 / 0:00</span>
+          <input type="range" id="audioSeek" min="0" max="100" step="0.05" value="0" aria-label="Progresso do áudio" />
+          <label class="mono" style="font-size:0.78rem; display:flex; align-items:center; gap:0.4rem;">
+            Vol <input type="range" id="audioVol" min="0" max="1.2" step="0.02" value="0.85" style="width:90px;" />
+          </label>
+        </div>
+
+        <div class="audio-vis-grid">
+          <div class="scope-box">
+            <canvas id="audioScopeCanvas" width="680" height="110"></canvas>
+          </div>
+          <div class="channels-box">
+            <div class="mono" style="font-size:0.72rem; color:var(--text-muted); margin-bottom:0.35rem;">16 CANAIS SPU / MIDI (CLIQUE PARA MUTAR CANAL)</div>
+            <div class="midi-ch-grid" id="midiChannelsStrip"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 1.15rem;">
+        <div class="search-row">
+          <div class="tab-bar" id="audioTabs" style="margin-bottom:0;">
+            <button class="tab-btn active" data-atab="midi">Músicas VAB/SEQ (28)</button>
+            <button class="tab-btn" data-atab="adio">SFX ADIO (394)</button>
+            <button class="tab-btn" data-atab="sdio">Vozes SDIO (166)</button>
+            <button class="tab-btn" data-atab="inst">Instrumentos INST (383)</button>
+            <button class="tab-btn" data-atab="cdemo">Spyro Demo XA (3)</button>
+          </div>
+          <span class="pill pill-orange" id="audioCountPill">28 faixas</span>
+        </div>
+
+        <div class="search-row" id="audioSubFilters">
+          <input type="search" id="audioSearch" class="input-box" placeholder="Filtrar áudio por nome, EID, nível, personagem ou banco..." />
+          <button class="btn" id="adioCrashOnlyBtn" style="display:none;">Somente 79 SFX Crash THPS2</button>
+          <select id="sdioSpeakerSelect" class="input-box" style="flex:0 0 auto; min-width:210px; display:none;"></select>
+          <select id="instBankSelect" class="input-box" style="flex:0 0 auto; min-width:240px; display:none;"></select>
+          <label id="instPitchWrap" class="mono" style="display:none; align-items:center; gap:0.45rem; font-size:0.8rem;">
+            Tom: <strong id="instPitchLabel">0 st</strong>
+            <input type="range" id="instPitchSlider" min="-12" max="12" step="1" value="0" style="width:110px;" />
+          </label>
+        </div>
+
+        <div class="table-scroll" style="max-height:420px;">
+          <table>
+            <thead id="audioThead"></thead>
+            <tbody id="audioTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: ALL GAME VIDEOS (27 NATIVE VIDO + 6 WARP ROOMS + 3 WEBM REELS) -->
+    <section id="videos-jogo">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">08 · Engenharia Reversa MIPS R3000A (<code>S0/WARPSCUS.BIN @ 0x8006ea78</code>) &amp; HTML5 WebM VP8</span>
+          <h2>Todos os Vídeos Extraídos do Jogo (<code>27 VIDO Nativos</code> + <code>3 Reproduções WebM 3D</code>)</h2>
+          <p class="section-desc">
+            Auditoria forense do CD-ROM provou <strong>0 vídeos MDEC <code>.STR</code></strong> no disco (<code>CDEMO.STR</code> tem 7.440 setores áudio XA + 15.448 setores de preenchimento).
+            Os vídeos nativos do jogo são os <strong>27 streams <code>VIDO</code></strong> (<code>213</code> quadros comprimidos em LZSS/RLE/Delta Transposto nos portais do Time Twister e ícones), decodificados quadro a quadro no canvas abaixo e exportados também em <strong>3 vídeos <code>.webm</code> HTML5</strong>.
+          </p>
+        </div>
+        <span class="pill pill-green">27/27 VIDO · 213 Quadros Decodificados</span>
+      </div>
+
+      <div class="panel" id="vidoPlayerPanel" style="margin-bottom: 1.25rem;">
+        <div class="search-row">
+          <div class="tab-bar" id="vidoTabs" style="margin-bottom:0;">
+            <button class="tab-btn active" data-vtab="rooms">6 Salas Warp Costuradas (128x128)</button>
+            <button class="tab-btn" data-vtab="special">Especiais (ic12D / ic22D / bseiD)</button>
+            <button class="tab-btn" data-vtab="quads">24 Quadrantes Brutos (w102D..w632D)</button>
+          </div>
+          <span class="pill pill-cyan" id="vidoActiveMeta">Warp Room 1 (128x128 · 6 frames)</span>
+        </div>
+
+        <div class="vido-stream-strip" id="vidoStreamList"></div>
+
+        <div class="vido-stage-grid">
+          <div class="vido-viewport-card">
+            <canvas id="vidoMainCanvas" width="384" height="384" aria-label="Viewport do decodificador VIDO PS1"></canvas>
+            <div class="audio-controls" style="margin-top:0.75rem; justify-content:center;">
+              <button class="btn btn-primary" id="vidoPlayPauseBtn">Pausar</button>
+              <button class="btn" id="vidoPrevFrameBtn">&laquo; Quadro</button>
+              <button class="btn" id="vidoNextFrameBtn">Quadro &raquo;</button>
+              <button class="btn" id="vidoPixelToggle">Pixel: Nearest</button>
+            </div>
+            <div class="audio-scrub-row" style="margin-top:0.65rem;">
+              <span class="mono" id="vidoFrameCounter">Frame 1 / 6</span>
+              <input type="range" id="vidoScrubber" min="0" max="5" step="1" value="0" aria-label="Quadro VIDO" />
+              <label class="mono" style="font-size:0.78rem; display:flex; align-items:center; gap:0.35rem;">
+                FPS
+                <select id="vidoFpsSelect" class="input-box" style="min-width:75px; padding:0.25rem 0.45rem;">
+                  <option value="2">2</option>
+                  <option value="6" selected>6</option>
+                  <option value="10">10</option>
+                  <option value="15">15</option>
+                  <option value="24">24</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="vido-inspector-card">
+            <h3 style="margin-top:0;"><span>Paleta CLUT ABGR1555 ao Vivo (256 cores)</span></h3>
+            <canvas id="vidoClutCanvas" width="224" height="224" aria-label="Paleta CLUT do quadro atual"></canvas>
+            <div class="code-block" id="vidoFrameStats" style="margin-top:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin: 1.5rem 0 0.75rem;">Reels HTML5 Nativos (.webm VP8 — Vídeo Contínuo com Controles do Navegador)</h3>
+      <div class="video-reels-grid" id="webmReelsGrid"></div>
+    </section>
+
+    <!-- SECTION 9: 15/15 VERIFICATION AUDIT & COMPLETE GITHUB DIRECTORY -->
     <section id="auditoria-repo">
       <div class="section-header">
         <div>
-          <span class="section-kicker">07 · Garantia de Qualidade &amp; Documentação GitHub</span>
+          <span class="section-kicker">09 · Garantia de Qualidade &amp; Documentação GitHub</span>
           <h2>Suíte de 15 Testes (<code>15/15 PASS</code>) &amp; Guia de Finalidade dos Arquivos</h2>
           <p class="section-desc">Todos os testes abaixo rodaram fora do diretório raiz (<code>executed_from_external_cwd: true</code>) validando 215.902 arquivos sem erros. Cada documento <code>.md</code>, relatório e ferramenta <code>.py</code> está acessível diretamente no GitHub.</p>
         </div>
@@ -323,6 +472,8 @@
   </div>
 
   <script src="web/js/data.js"></script>
+  <script src="web/js/media_data.js"></script>
+  <script src="web/js/psx_media_engine.js"></script>
   <script src="web/js/app.js"></script>
 </body>
 </html>

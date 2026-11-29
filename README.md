@@ -75,9 +75,9 @@ Leia a análise completa com tabelas de todos os 9 estágios medidos em [**`Docs
 | Diretório / Arquivo | Finalidade |
 | :--- | :--- |
 | [**`Docs/`**](Docs/00_INDICE_E_FINALIDADE_DOS_ARQUIVOS.md) | Série técnica completa (`00_` a `09_`) documentando disco ISO, formato NSD/NSF, VRAM/TIM, TGEO/WGEO, áudio SPU/XA/Spyro, rig THPS2, memória do PC, auditoria de bugs/testes e reprodutibilidade. |
-| [**`Tools/`**](Tools/) | Todos os `9` scripts Python portáveis e reproduzíveis responsáveis pela extração, rigging THPS2, Blender Z-up, telemetria Win32 e auditoria `15/15 PASS`. |
+| [**`Tools/`**](Tools/) | Todos os `10` scripts Python portáveis e reproduzíveis responsáveis pela extração, rigging THPS2, Blender Z-up, telemetria Win32, auditoria `15/15 PASS` e geração dos bancos multimídia web. |
 | [**`Specs_And_Reports/`**](Specs_And_Reports/) | Todos os `17` relatórios técnicos (`.txt`, `.md`, `.json`) contendo hierarquia dos 18 ossos, retargeting THPS2/THUG/Mixamo/Unity/Unreal, `145` costuras, `.gitignore` recomendado e telemetria real Win32. |
-| [**`web/`**](web/) + [**`index.html`**](index.html) | Aplicação Web showcase (HTML/CSS/JS puro, sem build step) servida no GitHub Pages com visualizador interativo dos dados extraídos e pranchas PNG reais em `web/assets/images/`. |
+| [**`web/`**](web/) + [**`index.html`**](index.html) | Aplicação Web showcase (HTML/CSS/JS puro) no GitHub Pages com visualizador 3D/memória, **`974` áudios reproduzíveis** (`VAB/SEQ`, `ADIO`, `SDIO`, `INST`, `CD-XA`), **`27` streams `VIDO` decodificados via `WARPSCUS.BIN`** + `3` vídeos `.webm` e `12` pranchas PNG. |
 
 > Consulte [`Docs/00_INDICE_E_FINALIDADE_DOS_ARQUIVOS.md`](Docs/00_INDICE_E_FINALIDADE_DOS_ARQUIVOS.md) para ver a lista individual de cada arquivo `.py`, `.md`, `.txt`, `.json` e `.png` e sua respectiva finalidade.
 

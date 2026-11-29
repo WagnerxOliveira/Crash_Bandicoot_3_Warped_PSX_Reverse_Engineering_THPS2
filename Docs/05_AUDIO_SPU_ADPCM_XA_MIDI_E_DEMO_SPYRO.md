@@ -41,10 +41,11 @@ Implementado em [`decode_spu_adpcm`](../Tools/common_crash3.py) usando exatament
 
 $$s_n = \text{clamp}_{[-32768,\, 32767]}\!\left(\Delta_n + \frac{K_0[\text{filter}] \cdot s_{n-1} + K_1[\text{filter}] \cdot s_{n-2} + 32}{64}\right)$$
 
-### 2.1 Parsing de Bancos `pBAV` (`.vh`) e `pQES` (`.seq` -> `.mid`)
+### 2.1 Parsing de Bancos `pBAV` (`.vh`), `pQES` (`.seq` -> `.mid`) e Player Web Audio PS1
 
-- **VAB Header (`parse_vab_header`):** Assinatura `<4sIIIHHHH` iniciando em `"pBAV"`. A tabela de tamanhos de cada amostra VAG fica em `vag_tbl_off = 32 + 128 * 16 + nprog * 16 * 32`, com cada tamanho multiplicado por `8` bytes (`blk_size * 8`). Quando um `.vb` não tem `.vh` pareado na entrada `INST`, [`Tools/extract_textures_audio_misc.py`](../Tools/extract_textures_audio_misc.py) fatiou o fluxo pelo marcador SPU `flags & 0x01` (bloco de término).
-- **SEQ -> Standard MIDI File (`psx_seq_to_midi`):** Assinatura `"pQES"` com resolução *big-endian* em `+0x08`, tempo de `3` bytes em `+0x0A..+0x0C`, fórmula de compasso em `+0x0D..+0x0E` e stream MIDI a partir do offset `+0x0F`, encapsulado em cabeçalho padrão `MThd` Formato `0` + chunk `MTrk`.
+- **VAB Header (`parse_vab_header`):** Assinatura `<4sIIIHHHH` iniciando em `"pBAV"`. A tabela de tamanhos de cada amostra VAG fica em `vag_tbl_off = 32 + 128 * 16 + nprog * 16 * 32`, com cada tamanho multiplicado por `8` bytes (`blk_size * 8`). Verificação cruzada integral provou **`28/28` músicas (`MIDI+VH+VB`) pareadas exatamente byte a byte** entre os `19` bancos `_combined.vb` (`383` VAGs não nulos = `383` arquivos `.wav` em `instruments_inst/`) — músicas `Sn1*`/`Sn2*` reutilizam o banco `.vh`/`.vb` irmão da sua fase.
+- **SEQ -> Standard MIDI File (`psx_seq_to_midi` + Offset `+19`):** Assinatura `"pQES"` com resolução *big-endian* em `+0x08` (`480`), tempo de `3` bytes em `+0x0A..+0x0C`, fórmula de compasso em `+0x0D..+0x0E` e prefixo `uint32 BE` em `+0x0F..+0x12` com o tamanho do corpo quando `19 + body_len <= len(seq) + 4` (caso de todas as `28` faixas `Sn01M..Sn2rM`, cuja stream MIDI real começa em **`+0x13` = byte `19`**).
+- **Motor Sintetizador no Navegador ([`web/js/psx_media_engine.js`](../web/js/psx_media_engine.js)):** Decodifica em tempo real os bancos compactos (`adio_bank.bin`, `sdio_bank.bin`, `vab_inst_bank.bin`, `midi_seq_vh_bank.bin` e `cdemo_ch*.xa`), agenda os `16` canais via *lookahead* no Web Audio API respeitando marcadores de loop SPU (`flags & 0x04` / `flags & 0x03 == 0x03`), `VagAtr` (`kmin..kmax`, `center`, `shift`), pitch PS1 `2^(((note-center)*100 + fine)/1200)` e exporta `.wav` ou `.mid` com 1 clique (`974` faixas jogáveis/reproduzíveis diretamente na página).
 
 ---
 
@@ -72,3 +73,29 @@ O disco norte-americano de *Crash Bandicoot 3: Warped* (`SCUS-94244`) inclui a d
 
 - **`SPYRO.EXE` (`spyro_exe_info.json`):** Cabeçalho `"PS-X EXE"` validado com tamanho de arquivo **`393.216` bytes**, endereço inicial **`pc0 = 0x80057aa0`**, **`gp0 = 0x00000000`**, carregamento em RAM em **`t_addr = 0x80010000`** e segmento `.text`/`.data` de **`t_size = 0x0005f800`** (`391.168` bytes).
 - **`WAD.WAD` (`wad_slots/`):** Contêiner da Insomniac Games indexado por tabela inicial de **`2.048` bytes** contendo **12 slots ativos** populados (índices `00..07`, `12`, `13`, `16` e `17`: `slot_00.bin` .. `slot_17.bin`), com desempacotamento adicional de sub-WADs detectado em [`Tools/extract_all_disc_and_nsf.py`](../Tools/extract_all_disc_and_nsf.py).
+
+---
+
+## 5. Auditoria Forense de Vídeos & Engenharia Reversa Completa do Codec `VIDO` (`S0/WARPSCUS.BIN`)
+
+### 5.1 Prova Forense sobre `CDEMO.STR` e Vídeos MDEC
+Uma varredura em todos os `22.888` setores de `DRAGON/CDEMO_raw2352.STR` (`53.832.576` bytes) provou que o disco de *Crash Bandicoot 3: Warped (USA)* possui **`0` setores MDEC** (assinatura `0x80010160` inexistente; `mdec_hits = 0`):
+- **`7.440` setores** (`submode & 0x04`): exclusivamente áudio estéreo CD-XA em `3` canais (`2.135 + 2.444 + 2.861`).
+- **`15.448` setores** (`! (submode & 0x04)`): setores de preenchimento repetitivo/controle (todos os `15.448` contêm apenas 2 assinaturas estáticas). Todas as cutscenes do jogo são renderizadas em tempo real pela GPU + modelos 3D (`TGEO`/`SVTX`).
+
+### 5.2 Desmontagem MIPS R3000A do Decoder `VIDO` em `S0/WARPSCUS.BIN`
+Os únicos vídeos pré-compactados nativos do jogo são os **`27` streams `VIDO`** (em `S0000002` e `S000003C`). Pela tabela `ENTRY_TYPE_NAMES` em `SCUS_942.44+0x4c498` (`type 21 VIDO`), os ponteiros `0x8006f64c` e `0x8006f780` caem no módulo dinâmico **`S0/WARPSCUS.BIN`** (`14.336` bytes), cujo endereço exato de carga em RAM foi identificado como **`0x8006ea78`** (pares de prólogos com delta exato `0x0d08 - 0x0bd4 = 0x134`):
+
+| Função MIPS (`VRAM`) | Offset em `WARPSCUS.BIN` | Responsabilidade no Codec `VIDO` |
+| :--- | :---: | :--- |
+| **`0x8006f64c` / `0x8006f780`** | `+0x0bd4` / `+0x0d08` | Inicialização e liberação do ring buffer de vídeo na RAM do Warp Room |
+| **`0x8006eed0`** | `+0x0458` | Dispatcher de itens: bits `[7..6]` (`1`=paleta `ABGR1555`, `2`=quadro), `[5..3]` (`dmode` `0`=cru, `1`=delta por bitmask), `[2..0]` (`cmode`) |
+| **`0x8006f7e0`** | `+0x0d68` | **Descompressor RLE (`cmode == 2`, opcode `0x82`)** |
+| **`0x8006f8a8`** | `+0x0e30` | **Descompressor Split LZSS 4096-byte ring (`cmode == 3`, opcode `0x83`)**: cabeçalho BE com tamanho dos flags seguido pelo stream de flags + tokens/literais |
+| **`0x8006f118`** | `+0x06a0` | **Aplicador de Delta Bitmask (`dmode == 1`, opcode `0x8a`)**: atualiza apenas pixels marcados em máscara normal ou transposta por colunas de 8 pixels (`it[1] & 8`) |
+
+Resultado validado bit a bit sobre **`27/27` entradas (`213` quadros totais, `0` erros)** em [`Tools/build_web_audio_video_banks.py`](../Tools/build_web_audio_video_banks.py) e no decodificador JavaScript em [`web/js/psx_media_engine.js`](../web/js/psx_media_engine.js):
+- **`bseiD` (`S000003C`):** faixa de efeitos `512×8`, `32` quadros.
+- **`ic12D` / `ic22D` (`S0000002`):** ícones `64×64` animados em `19` e `18` quadros.
+- **`w102D` .. `w632D` (`S0000002`):** `24` quadrantes `64×64` × `6` quadros que formam, costurados `2×2`, os **`6` portais completos `128×128`** das salas do Time Twister (com idênticas paletas nos 4 quadrantes por sala e continuidade de borda comprovada).
+- **Saídas WebM VP8 (`web/assets/media/video/`):** `vido_warp_rooms_master.webm` (`2.708.750` B), `vido_icons_and_banner.webm` (`1.744.069` B) e `crash3_3d_realtime_cutscene_showcase.webm` (`1.281.523` B — renderizando animações 3D `SVTX` reais).

@@ -549,6 +549,9 @@
       { path: "Tools/generate_surgical_docs_and_data.py", desc: "Estágio 5: Gera dinamicamente todos os guias .txt em português e JSON mestre Cr10G." },
       { path: "Tools/verify_bundle_integrity.py", desc: "Auditor independente de 15 testes fora da raiz (0 caminhos fixos, IBM exact, uint8 <= 255)." },
       { path: "Tools/generate_web_gallery_and_telemetry.py", desc: "Rasteriza pranchas PNG reais, coleta telemetria Win32 psapi + tracemalloc e gera data.js." },
+      { path: "Tools/build_web_audio_video_banks.py", desc: "Empacota todos os 974 áudios, 27 VIDOs e gera 3 vídeos WebM VP8 + media_data.js." },
+      { path: "web/js/psx_media_engine.js", desc: "Motor PS1 no navegador: decoders SPU ADPCM, CD-XA, sintetizador VAB/SEQ e codec VIDO MIPS." },
+      { path: "web/js/media_data.js", desc: "Catálogo completo dos 974 áudios, 27 streams VIDO, 6 salas Warp e 3 vídeos WebM." },
       { path: "Specs_And_Reports/README_INTEGRACAO_THPS2.md", desc: "Guia prático de integração direta da pasta crash3_thps2_master no projeto THPS2." },
       { path: "Specs_And_Reports/pc_memory_telemetry.json", desc: "Log JSON exato dos 9 estágios medidos no Windows com Win32 psapi + tracemalloc." }
     ];
@@ -561,6 +564,550 @@
     `).join("");
   }
 
+  // 8. Interactive All-Audio Hub (974 Playable Tracks)
+  function renderAudioHub() {
+    const M = window.CRASH3_MEDIA;
+    const E = window.PSXMediaEngine;
+    if (!M || !E || !M.audio) return;
+    const A = M.audio;
+
+    const fmtTime = (sec) => {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      return `${m}:${String(s % 60).padStart(2, "0")}`;
+    };
+
+    let curTab = "midi";
+    let search = "";
+    let adioCrashOnly = false;
+    let sdioSpeaker = "ALL";
+    let instBank = "ALL";
+    let instSemitones = 0;
+    let currentFiltered = [];
+    let activeTrack = null; // { tab, idxInFiltered, label, dlName }
+    let scrubbing = false;
+
+    const nowKind = document.getElementById("audioNowKind");
+    const nowTitle = document.getElementById("audioNowTitle");
+    const nowMeta = document.getElementById("audioNowMeta");
+    const playPauseBtn = document.getElementById("audioPlayPauseBtn");
+    const loopBtn = document.getElementById("audioLoopBtn");
+    const dlBtn = document.getElementById("audioDownloadBtn");
+    const seekEl = document.getElementById("audioSeek");
+    const timeLabel = document.getElementById("audioTimeLabel");
+    const memPill = document.getElementById("audioMemPill");
+    const crashOnlyBtn = document.getElementById("adioCrashOnlyBtn");
+    const sdioSel = document.getElementById("sdioSpeakerSelect");
+    const instBankSel = document.getElementById("instBankSelect");
+    const pitchWrap = document.getElementById("instPitchWrap");
+    const pitchSlider = document.getElementById("instPitchSlider");
+    const pitchLabel = document.getElementById("instPitchLabel");
+    const tbody = document.getElementById("audioTbody");
+    const thead = document.getElementById("audioThead");
+    const countPill = document.getElementById("audioCountPill");
+    const scopeCanvas = document.getElementById("audioScopeCanvas");
+    const scopeCtx = scopeCanvas.getContext("2d");
+
+    // Populate subfilter selects
+    const speakers = Array.from(new Set(A.sdio.map((x) => x.speaker))).sort();
+    sdioSel.innerHTML = `<option value="ALL">Todos Personagens (${A.sdio.length})</option>`
+      + speakers.map((sp) => `<option value="${esc(sp)}">${esc(sp)}</option>`).join("");
+
+    instBankSel.innerHTML = `<option value="ALL">Todos 19 Bancos (${A.inst.length} amostras)</option>`
+      + A.vab_banks.map((b) => `<option value="${b.bank_idx}">${esc(b.ename)} — ${esc(b.theme)} (${b.nvag})</option>`).join("");
+
+    // Render 16 channel strips
+    const chStrip = document.getElementById("midiChannelsStrip");
+    chStrip.innerHTML = Array.from({ length: 16 }, (_, c) => `
+      <button class="ch-meter" data-ch="${c}" title="Mutar/Desmutar Canal ${c + 1}">
+        <span>C${String(c + 1).padStart(2, "0")}</span>
+        <div class="ch-bar-bg"><div class="ch-bar-fill" id="chBar${c}"></div></div>
+      </button>
+    `).join("");
+
+    chStrip.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ch]");
+      if (!btn) return;
+      const ch = Number(btn.dataset.ch);
+      const st = E.getState();
+      st.channelMute[ch] = !st.channelMute[ch];
+      btn.classList.toggle("muted", st.channelMute[ch]);
+    });
+
+    function refreshMemBadge() {
+      const mt = E.getMemoryTelemetry();
+      memPill.textContent = `RAM Browser Mídia: ${fmtBytes(mt.totalBrowserMediaRam)} (Bancos ${fmtBytes(mt.cachedBankBytes)})`;
+    }
+
+    function getFilteredList() {
+      const q = search.trim().toLowerCase();
+      if (curTab === "midi") {
+        return A.midi_songs.filter((r) => !q || `${r.ename} ${r.title} ${r.variant} ${r.nsfs.join(" ")}`.toLowerCase().includes(q));
+      }
+      if (curTab === "adio") {
+        return A.adio.filter((r) => (!adioCrashOnly || r.crash) && (!q || `${r.ename} ${r.eid} ${r.nsf}`.toLowerCase().includes(q)));
+      }
+      if (curTab === "sdio") {
+        return A.sdio.filter((r) => (sdioSpeaker === "ALL" || r.speaker === sdioSpeaker) && (!q || `${r.ename} ${r.eid} ${r.speaker} ${r.nsf}`.toLowerCase().includes(q)));
+      }
+      if (curTab === "inst") {
+        return A.inst.filter((r) => (instBank === "ALL" || String(r.bank_idx) === instBank) && (!q || `${r.name} ${r.theme} ${r.bank_ename}`.toLowerCase().includes(q)));
+      }
+      return A.cdemo.filter((r) => !q || `${r.title} ${r.file}`.toLowerCase().includes(q));
+    }
+
+    function renderTable() {
+      crashOnlyBtn.style.display = curTab === "adio" ? "inline-flex" : "none";
+      sdioSel.style.display = curTab === "sdio" ? "block" : "none";
+      instBankSel.style.display = curTab === "inst" ? "block" : "none";
+      pitchWrap.style.display = curTab === "inst" ? "flex" : "none";
+
+      currentFiltered = getFilteredList();
+      countPill.textContent = `${fmtInt(currentFiltered.length)} faixas`;
+
+      if (curTab === "midi") {
+        thead.innerHTML = "<tr><th>Ação</th><th>EID</th><th>Tema / Fase</th><th>Variante</th><th>NSFs</th><th>Duração / Notas</th></tr>";
+        tbody.innerHTML = currentFiltered.map((r, i) => `
+          <tr>
+            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td class="mono">${esc(r.ename)}</td>
+            <td><strong>${esc(r.title)}</strong></td>
+            <td><span class="pill pill-orange">${esc(r.variant)}</span></td>
+            <td class="mono" style="font-size:0.76rem;">${esc(r.nsfs.join(", "))}</td>
+            <td class="mono">${fmtTime(r.dur)} (${fmtInt(r.notes)} notas)</td>
+          </tr>
+        `).join("");
+      } else if (curTab === "adio") {
+        thead.innerHTML = "<tr><th>Ação</th><th>SFX EID</th><th>Hex ID</th><th>NSF</th><th>Duração</th><th>THPS2 Crash</th></tr>";
+        tbody.innerHTML = currentFiltered.map((r, i) => `
+          <tr>
+            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td class="mono"><strong>${esc(r.ename)}</strong></td>
+            <td class="mono">${esc(r.eid)}</td>
+            <td class="mono">${esc(r.nsf)}</td>
+            <td class="mono">${fmtDec(r.dur * 1000, 0)} ms (${fmtInt(r.len)} B)</td>
+            <td>${r.crash ? '<span class="pill pill-green">79 SFX THPS2</span>' : '<span class="pill">Geral</span>'}</td>
+          </tr>
+        `).join("");
+      } else if (curTab === "sdio") {
+        thead.innerHTML = "<tr><th>Ação</th><th>Voz EID</th><th>Personagem / Contexto</th><th>NSF</th><th>Duração</th></tr>";
+        tbody.innerHTML = currentFiltered.map((r, i) => `
+          <tr>
+            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td class="mono"><strong>${esc(r.ename)}</strong></td>
+            <td><span class="pill pill-cyan">${esc(r.speaker)}</span></td>
+            <td class="mono">${esc(r.nsf)}</td>
+            <td class="mono">${fmtDec(r.dur, 2)}s (${fmtInt(r.len)} B)</td>
+          </tr>
+        `).join("");
+      } else if (curTab === "inst") {
+        thead.innerHTML = "<tr><th>Ação</th><th>Amostra VAG</th><th>Banco / Tema</th><th>Prog / Key Range</th><th>Base Pitch</th><th>Duração</th></tr>";
+        tbody.innerHTML = currentFiltered.map((r, i) => `
+          <tr>
+            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td class="mono"><strong>${esc(r.name)}</strong></td>
+            <td>${esc(r.theme)}</td>
+            <td class="mono">P${r.prog} [${r.kmin}..${r.kmax}]</td>
+            <td class="mono">center=${r.center}</td>
+            <td class="mono">${fmtDec(r.dur * 1000, 0)} ms (${fmtInt(r.len)} B)</td>
+          </tr>
+        `).join("");
+      } else {
+        thead.innerHTML = "<tr><th>Ação</th><th>Faixa XA Spyro Demo</th><th>Arquivo</th><th>Setores</th><th>Duração</th></tr>";
+        tbody.innerHTML = currentFiltered.map((r, i) => `
+          <tr>
+            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td><strong>${esc(r.title)}</strong></td>
+            <td class="mono">${esc(r.file)}</td>
+            <td class="mono">${fmtInt(r.sectors)} XA (${fmtBytes(r.bytes)})</td>
+            <td class="mono">${fmtTime(r.dur)} @ 37.800 Hz</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    async function playItemAt(idxInList) {
+      const item = currentFiltered[idxInList];
+      if (!item) return;
+      activeTrack = { tab: curTab, idx: idxInList, item, listRef: currentFiltered };
+      nowTitle.textContent = "Carregando banco PS1...";
+      playPauseBtn.textContent = "...";
+      dlBtn.disabled = true;
+
+      try {
+        if (curTab === "midi") {
+          nowKind.textContent = `SINTETIZADOR VAB+SEQ PS1 · ${item.ename} (${item.variant})`;
+          nowTitle.textContent = item.title;
+          nowMeta.textContent = `NSFs: ${item.nsfs.join(", ")} · ${item.progs} Programas · ${item.vags} VAGs · ${fmtInt(item.notes)} notas MIDI`;
+          await E.playMidiSong(item, A.banks, () => { playPauseBtn.textContent = "Tocar"; });
+          dlBtn.textContent = "Baixar .MID";
+        } else if (curTab === "adio") {
+          nowKind.textContent = `EFEITO SONORO SPU ADPCM · ${item.crash ? "INCLUSO NO PACK THPS2 CRASH" : "ADIO GERAL"}`;
+          nowTitle.textContent = `${item.ename} (${item.eid})`;
+          nowMeta.textContent = `NSF: ${item.nsf} · ${fmtInt(item.len)} B ADPCM -> ${fmtInt(item.samples)} amostras PCM @ 22.050 Hz`;
+          await E.playSpuVag(A.banks.adio, item.off, item.len, 22050, 1.0, () => { playPauseBtn.textContent = "Tocar"; });
+          dlBtn.textContent = "Baixar .WAV";
+        } else if (curTab === "sdio") {
+          nowKind.textContent = `VOZ / DIÁLOGO SPU ADPCM · ${item.speaker}`;
+          nowTitle.textContent = `${item.ename} (${item.eid})`;
+          nowMeta.textContent = `NSF: ${item.nsf} · ${fmtInt(item.len)} B ADPCM -> ${fmtInt(item.samples)} amostras PCM @ 22.050 Hz`;
+          await E.playSpuVag(A.banks.sdio, item.off, item.len, 22050, 1.0, () => { playPauseBtn.textContent = "Tocar"; });
+          dlBtn.textContent = "Baixar .WAV";
+        } else if (curTab === "inst") {
+          const rateMul = Math.pow(2.0, instSemitones / 12.0);
+          nowKind.textContent = `AMOSTRA VAB INSTRUMENTO · BANCO ${item.bank_ename}`;
+          nowTitle.textContent = `${item.name} (${instSemitones >= 0 ? "+" : ""}${instSemitones} st)`;
+          nowMeta.textContent = `${item.theme} · Prog ${item.prog} · Center MIDI ${item.center} · ${fmtInt(item.len)} B @ 44.100 Hz`;
+          await E.playSpuVag(A.banks.vab, item.off, item.len, 44100, rateMul, () => { playPauseBtn.textContent = "Tocar"; });
+          dlBtn.textContent = "Baixar .WAV";
+        } else {
+          nowKind.textContent = `STREAM CD-XA ESTÉREO · DRAGON/CDEMO.STR CANAL ${item.channel}`;
+          nowTitle.textContent = item.title;
+          nowMeta.textContent = `${fmtInt(item.sectors)} setores XA (${fmtBytes(item.bytes)}) -> 37.800 Hz Estéreo PCM`;
+          await E.playXaTrack(`web/assets/media/audio/${item.file}`, () => { playPauseBtn.textContent = "Tocar"; });
+          dlBtn.textContent = "Baixar .WAV";
+        }
+        playPauseBtn.textContent = "Pausar";
+        dlBtn.disabled = false;
+        refreshMemBadge();
+      } catch (err) {
+        console.error(err);
+        nowTitle.textContent = `Erro ao reproduzir: ${err.message || err}`;
+        playPauseBtn.textContent = "Tocar";
+      }
+    }
+
+    tbody.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-play-idx]");
+      if (b) playItemAt(Number(b.dataset.playIdx));
+    });
+
+    document.getElementById("audioTabs").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-atab]");
+      if (!b) return;
+      document.querySelectorAll("#audioTabs .tab-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      curTab = b.dataset.atab;
+      renderTable();
+    });
+
+    document.getElementById("audioSearch").addEventListener("input", (e) => {
+      search = e.target.value;
+      renderTable();
+    });
+    crashOnlyBtn.addEventListener("click", () => {
+      adioCrashOnly = !adioCrashOnly;
+      crashOnlyBtn.classList.toggle("btn-primary", adioCrashOnly);
+      crashOnlyBtn.textContent = adioCrashOnly ? "Mostrando só 79 SFX THPS2" : "Somente 79 SFX Crash THPS2";
+      renderTable();
+    });
+    sdioSel.addEventListener("change", (e) => { sdioSpeaker = e.target.value; renderTable(); });
+    instBankSel.addEventListener("change", (e) => { instBank = e.target.value; renderTable(); });
+    pitchSlider.addEventListener("input", (e) => {
+      instSemitones = Number(e.target.value);
+      pitchLabel.textContent = `${instSemitones > 0 ? "+" : ""}${instSemitones} st`;
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      const st = E.getState();
+      if (!st.playing && !st.paused) {
+        if (activeTrack) {
+          currentFiltered = activeTrack.listRef;
+          playItemAt(activeTrack.idx);
+        } else if (currentFiltered.length) {
+          playItemAt(0);
+        }
+        return;
+      }
+      const isPlaying = E.togglePause();
+      playPauseBtn.textContent = isPlaying ? "Pausar" : "Continuar";
+    });
+    document.getElementById("audioStopBtn").addEventListener("click", () => {
+      E.stopPlayback(true);
+      playPauseBtn.textContent = "Tocar";
+      seekEl.value = 0;
+    });
+    document.getElementById("audioPrevBtn").addEventListener("click", () => {
+      if (!currentFiltered.length) return;
+      const nxt = activeTrack ? (activeTrack.idx - 1 + currentFiltered.length) % currentFiltered.length : 0;
+      playItemAt(nxt);
+    });
+    document.getElementById("audioNextBtn").addEventListener("click", () => {
+      if (!currentFiltered.length) return;
+      const nxt = activeTrack ? (activeTrack.idx + 1) % currentFiltered.length : 0;
+      playItemAt(nxt);
+    });
+    loopBtn.addEventListener("click", () => {
+      const st = E.getState();
+      st.loop = !st.loop;
+      if (st.pcmSource) st.pcmSource.loop = st.loop;
+      loopBtn.textContent = `Loop: ${st.loop ? "On" : "Off"}`;
+      loopBtn.classList.toggle("btn-primary", st.loop);
+      loopBtn.setAttribute("aria-pressed", String(st.loop));
+    });
+    document.getElementById("audioVol").addEventListener("input", (e) => {
+      E.setVolume(Number(e.target.value));
+    });
+    seekEl.addEventListener("pointerdown", () => { scrubbing = true; });
+    seekEl.addEventListener("change", (e) => {
+      scrubbing = false;
+      E.seekTo(Number(e.target.value));
+    });
+    dlBtn.addEventListener("click", () => {
+      const st = E.getState();
+      if (!activeTrack) return;
+      let blob = null;
+      let fname = "crash3_audio";
+      if (st.kind === "midi" && st.rawSeqBytes) {
+        blob = E.encodeMidiBlob(st.rawSeqBytes);
+        fname = `${activeTrack.item.ename}.mid`;
+      } else if (st.pcmBuffer) {
+        blob = E.encodeWavBlob(st.pcmBuffer);
+        fname = `${activeTrack.item.ename || activeTrack.item.name || activeTrack.item.file || "crash3"}.wav`;
+      }
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fname;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // Live UI/Scope Loop
+    let scopeBuf = new Uint8Array(512);
+    function tickAudioVisuals() {
+      const st = E.getState();
+      const dur = st.duration || 0;
+      const cur = E.getCurrentTime();
+      if (!scrubbing && dur > 0) {
+        seekEl.max = dur;
+        seekEl.value = cur;
+      }
+      timeLabel.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+
+      for (let c = 0; c < 16; c++) {
+        const el = document.getElementById(`chBar${c}`);
+        if (el) el.style.width = `${Math.round((st.channelLevel[c] || 0) * 100)}%`;
+      }
+
+      const w = scopeCanvas.width;
+      const h = scopeCanvas.height;
+      scopeCtx.fillStyle = "#080c14";
+      scopeCtx.fillRect(0, 0, w, h);
+      scopeCtx.strokeStyle = "rgba(148,163,184,0.16)";
+      scopeCtx.beginPath();
+      scopeCtx.moveTo(0, h / 2);
+      scopeCtx.lineTo(w, h / 2);
+      scopeCtx.stroke();
+
+      const an = E.getAnalyser();
+      if (an && st.playing) {
+        if (scopeBuf.length !== an.frequencyBinCount) scopeBuf = new Uint8Array(an.frequencyBinCount);
+        an.getByteTimeDomainData(scopeBuf);
+        scopeCtx.strokeStyle = "#38bdf8";
+        scopeCtx.lineWidth = 2;
+        scopeCtx.beginPath();
+        for (let i = 0; i < scopeBuf.length; i++) {
+          const x = (i / (scopeBuf.length - 1)) * w;
+          const y = (scopeBuf[i] / 255.0) * h;
+          if (i === 0) scopeCtx.moveTo(x, y);
+          else scopeCtx.lineTo(x, y);
+        }
+        scopeCtx.stroke();
+      }
+      requestAnimationFrame(tickAudioVisuals);
+    }
+
+    renderTable();
+    requestAnimationFrame(tickAudioVisuals);
+  }
+
+  // 9. Interactive Video Hub (27 PS1 VIDOs + 6 Stitched Rooms + 3 Native WebM Reels)
+  function renderVideoHub() {
+    const M = window.CRASH3_MEDIA;
+    const E = window.PSXMediaEngine;
+    if (!M || !E || !M.video) return;
+    const V = M.video;
+
+    let vTab = "rooms";
+    let curStreamIdx = 0;
+    let decoded = null; // { w, h, frames }
+    let frameIdx = 0;
+    let playing = true;
+    let fps = 6;
+    let smoothScale = false;
+    let timerId = null;
+
+    const mainCanvas = document.getElementById("vidoMainCanvas");
+    const mainCtx = mainCanvas.getContext("2d");
+    const clutCanvas = document.getElementById("vidoClutCanvas");
+    const clutCtx = clutCanvas.getContext("2d");
+    const offCanvas = document.createElement("canvas");
+    const offCtx = offCanvas.getContext("2d");
+
+    const streamListEl = document.getElementById("vidoStreamList");
+    const metaBadge = document.getElementById("vidoActiveMeta");
+    const frameCounter = document.getElementById("vidoFrameCounter");
+    const scrubber = document.getElementById("vidoScrubber");
+    const statsEl = document.getElementById("vidoFrameStats");
+    const playBtn = document.getElementById("vidoPlayPauseBtn");
+    const pixBtn = document.getElementById("vidoPixelToggle");
+
+    function getStreamsForTab() {
+      if (vTab === "rooms") return V.stitched_rooms;
+      if (vTab === "special") return V.vido_entries.filter((e) => e.role === "special");
+      return V.vido_entries.filter((e) => e.role === "quadrant");
+    }
+
+    function paintCurrentFrame() {
+      if (!decoded || !decoded.frames.length) return;
+      const f = decoded.frames[frameIdx];
+      offCanvas.width = decoded.w;
+      offCanvas.height = decoded.h;
+      const imgData = offCtx.createImageData(decoded.w, decoded.h);
+      imgData.data.set(f.rgba);
+      offCtx.putImageData(imgData, 0, 0);
+
+      mainCtx.fillStyle = "#04060b";
+      mainCtx.fillRect(0, 0, mainCanvas.width, mainCanvas.height);
+      mainCtx.imageSmoothingEnabled = smoothScale;
+
+      let dw = mainCanvas.width;
+      let dh = mainCanvas.height;
+      let dx = 0;
+      let dy = 0;
+      if (decoded.w > decoded.h * 2) {
+        // Horizontal banner strip (bseiD 512x8): display legible tall strip centered
+        dh = 96;
+        dy = ((mainCanvas.height - dh) / 2) | 0;
+      }
+      mainCtx.drawImage(offCanvas, dx, dy, dw, dh);
+
+      // Draw 16x16 CLUT palette on clutCanvas
+      const cell = clutCanvas.width / 16;
+      for (let i = 0; i < 256; i++) {
+        const ci = i * 4;
+        clutCtx.fillStyle = `rgb(${f.paletteRgba[ci]},${f.paletteRgba[ci + 1]},${f.paletteRgba[ci + 2]})`;
+        clutCtx.fillRect((i % 16) * cell, ((i / 16) | 0) * cell, cell, cell);
+      }
+
+      frameCounter.textContent = `Frame ${frameIdx + 1} / ${decoded.frames.length}`;
+      scrubber.max = Math.max(0, decoded.frames.length - 1);
+      scrubber.value = frameIdx;
+
+      const ratio = f.compBytes ? (f.rawBytes / f.compBytes).toFixed(2) : "1.00";
+      statsEl.textContent = [
+        `Resolução PS1 nativa: ${decoded.w}x${decoded.h} (8bpp indexado)`,
+        `Quadro atual        : ${frameIdx + 1} de ${decoded.frames.length}`,
+        `Opcode MIPS S0/WARP : ${f.opcode} (RLE 0x82 / LZSS 0x83 / Delta 0x8a)`,
+        `Compactado -> Cru   : ${fmtInt(f.compBytes)} B -> ${fmtInt(f.rawBytes)} B (${ratio}x)`,
+        `Decodificador RAM PC: ${fmtBytes(decoded.w * decoded.h * 4 * decoded.frames.length)} (RGBA no navegador)`,
+      ].join("\n");
+    }
+
+    function restartVidoTimer() {
+      if (timerId) clearInterval(timerId);
+      if (!playing || !decoded) return;
+      timerId = setInterval(() => {
+        frameIdx = (frameIdx + 1) % decoded.frames.length;
+        paintCurrentFrame();
+      }, Math.max(25, Math.round(1000 / fps)));
+    }
+
+    async function selectStream(idx) {
+      const list = getStreamsForTab();
+      if (!list.length) return;
+      curStreamIdx = Math.max(0, Math.min(list.length - 1, idx));
+      const item = list[curStreamIdx];
+
+      streamListEl.innerHTML = list.map((s, i) => `
+        <button class="mem-stage-btn ${i === curStreamIdx ? "active" : ""}" data-vidx="${i}">
+          ${esc(vTab === "rooms" ? `Sala ${s.room} (${s.quadrants[0]}..3)` : `${s.ename} (${s.w}x${s.h})`)}
+        </button>
+      `).join("");
+
+      metaBadge.textContent = vTab === "rooms"
+        ? `${item.title} (${item.w}x${item.h} · ${item.frames}f)`
+        : `${item.ename} · ${item.w}x${item.h} · ${item.frames}f · ${item.nsf}`;
+
+      const bankBytes = await E.fetchBankBytes(V.vido_bank);
+      decoded = vTab === "rooms"
+        ? E.decodeStitchedRoom(item, V.vido_entries, bankBytes)
+        : E.decodeVidoEntry(item, bankBytes);
+      frameIdx = 0;
+      paintCurrentFrame();
+      restartVidoTimer();
+      const mt = E.getMemoryTelemetry();
+      document.getElementById("audioMemPill").textContent = `RAM Browser Mídia: ${fmtBytes(mt.totalBrowserMediaRam)} (Bancos ${fmtBytes(mt.cachedBankBytes)})`;
+    }
+
+    document.getElementById("vidoTabs").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-vtab]");
+      if (!b) return;
+      document.querySelectorAll("#vidoTabs .tab-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      vTab = b.dataset.vtab;
+      selectStream(0);
+    });
+    streamListEl.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-vidx]");
+      if (b) selectStream(Number(b.dataset.vidx));
+    });
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "Pausar" : "Reproduzir";
+      restartVidoTimer();
+    });
+    document.getElementById("vidoPrevFrameBtn").addEventListener("click", () => {
+      if (!decoded) return;
+      playing = false;
+      playBtn.textContent = "Reproduzir";
+      restartVidoTimer();
+      frameIdx = (frameIdx - 1 + decoded.frames.length) % decoded.frames.length;
+      paintCurrentFrame();
+    });
+    document.getElementById("vidoNextFrameBtn").addEventListener("click", () => {
+      if (!decoded) return;
+      playing = false;
+      playBtn.textContent = "Reproduzir";
+      restartVidoTimer();
+      frameIdx = (frameIdx + 1) % decoded.frames.length;
+      paintCurrentFrame();
+    });
+    scrubber.addEventListener("input", (e) => {
+      frameIdx = Number(e.target.value);
+      paintCurrentFrame();
+    });
+    document.getElementById("vidoFpsSelect").addEventListener("change", (e) => {
+      fps = Number(e.target.value);
+      restartVidoTimer();
+    });
+    pixBtn.addEventListener("click", () => {
+      smoothScale = !smoothScale;
+      mainCanvas.style.imageRendering = smoothScale ? "auto" : "pixelated";
+      pixBtn.textContent = `Pixel: ${smoothScale ? "Smooth" : "Nearest"}`;
+      paintCurrentFrame();
+    });
+
+    // Populate HTML5 <video controls> WebM reels
+    document.getElementById("webmReelsGrid").innerHTML = V.webm_reels.map((r) => `
+      <article class="reel-card">
+        <video controls loop playsinline preload="metadata" aria-label="${esc(r.title)}">
+          <source src="${esc(r.file)}" type="video/webm" />
+        </video>
+        <div>
+          <span class="pill pill-cyan">${r.w}x${r.h} · ${r.fps} FPS · ${r.frames} quadros · ${fmtBytes(r.bytes)}</span>
+          <h3 style="margin:0.4rem 0 0.25rem; font-size:1rem;">${esc(r.title)}</h3>
+          <p class="gallery-desc">${esc(r.desc)}</p>
+          <a class="btn" style="margin-top:0.5rem;" href="${esc(r.file)}" download>Baixar .WEBM</a>
+        </div>
+      </article>
+    `).join("");
+
+    selectStream(0);
+  }
+
   renderKPIs();
   renderExtractionSection();
   renderPipelineSection();
@@ -568,4 +1115,6 @@
   renderMemoryLab();
   renderGalleryAndLightbox();
   renderAuditAndDocs();
+  renderAudioHub();
+  renderVideoHub();
 })();

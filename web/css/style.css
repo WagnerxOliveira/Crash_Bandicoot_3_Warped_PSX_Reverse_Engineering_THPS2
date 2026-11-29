@@ -812,3 +812,174 @@ footer {
   color: var(--text-muted);
   font-size: 0.86rem;
 }
+
+/* Audio Hub & Deck */
+.audio-deck {
+  border-color: rgba(255, 122, 0, 0.35);
+}
+
+.audio-deck-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.audio-scrub-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.audio-scrub-row input[type="range"] {
+  flex: 1;
+  min-width: 180px;
+  accent-color: var(--accent);
+}
+
+.audio-vis-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .audio-vis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.scope-box, .channels-box {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem;
+}
+
+#audioScopeCanvas {
+  width: 100%;
+  height: 110px;
+  display: block;
+}
+
+.midi-ch-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.ch-meter {
+  padding: 0.25rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ch-meter.muted {
+  opacity: 0.4;
+  border-color: var(--danger);
+}
+
+.ch-bar-bg {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  margin-top: 3px;
+  overflow: hidden;
+}
+
+.ch-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-3), var(--accent));
+}
+
+/* Video Hub & VIDO Decoder */
+.vido-stream-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.85rem 0 1rem;
+}
+
+.vido-stage-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .vido-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vido-viewport-card, .vido-inspector-card {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+#vidoMainCanvas {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  background: #04060b;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  image-rendering: pixelated;
+}
+
+#vidoClutCanvas {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+
+.video-reels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.1rem;
+}
+
+.reel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.reel-card video {
+  width: 100%;
+  border-radius: 10px;
+  background: #04060b;
+  border: 1px solid var(--border);
+}
+
+.reel-card .pill {
+  display: inline-block;
+  border-radius: 8px;
+  line-height: 1.35;
+}

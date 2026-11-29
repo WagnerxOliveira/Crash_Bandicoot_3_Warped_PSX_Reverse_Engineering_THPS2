@@ -32,7 +32,14 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Permite especificamente os JSONs tecnicos, scripts e a galeria de imagens reais do showcase
+# Permite especificamente os JSONs tecnicos, scripts, galeria PNG e bancos compactos Web do showcase
 !Specs_And_Reports/*.json
 !Tools/*.py
 !web/assets/images/*.png
+!web/assets/media/
+!web/assets/media/audio/
+!web/assets/media/video/
+!web/assets/media/audio/*.bin
+!web/assets/media/audio/*.xa
+!web/assets/media/video/*.bin
+!web/assets/media/video/*.webm

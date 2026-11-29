@@ -1,5 +1,11 @@
 # Changelog — Engenharia Reversa Crash Bandicoot 3 (PS1) -> THPS2
 
+## [v1.4.0] — Central Completa de Áudios (974) e Vídeos (27 VIDOs + 3 WebM) no Navegador
+- Criado [`Tools/build_web_audio_video_banks.py`](Tools/build_web_audio_video_banks.py) empacotando todos os arquivos abaixo de `8,2 MB` (`web/assets/media/` + `web/js/media_data.js`).
+- Implementado [`web/js/psx_media_engine.js`](web/js/psx_media_engine.js): decoder SPU ADPCM 16B com loops PS1, decoder CD-XA estéreo (`37.800 Hz`), sintetizador VAB (`pBAV`) + SEQ (`pQES` offset `+19`) em Web Audio API (`16` canais mutáveis, export `.wav`/`.mid`) e decoder exato `VIDO` desmontado de `S0/WARPSCUS.BIN` (`0x8006ea78`: RLE, Split LZSS, Bitmask Delta transposto).
+- Adicionadas as seções `#audios-jogo` (`28` músicas, `394` ADIO, `166` SDIO, `383` INST com pitch slider, `3` Spyro XA = `974` faixas) e `#videos-jogo` (`27` streams `VIDO` / `213` quadros, `6` salas Warp `128×128` costuradas, paleta CLUT ao vivo + `3` vídeos `.webm` VP8 incluindo animações 3D `SVTX` reais).
+- Documentação em `Docs/05_` expandida com prova forense da ausência de MDEC em `CDEMO.STR` e tabela de endereços MIPS de `S0/WARPSCUS.BIN`.
+
 ## [v1.3.0] — Publicação GitHub, Documentação Completa & Web Showcase Interativo
 - Estruturado repositório público portável [`Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2`](https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2) livre de binários comerciais protegidos (`.bin`, `.cue`, `.nsf`, `.glb`).
 - Adicionada série documental completa `Docs/00_..09_.md`, `HISTORIA_E_ENGENHARIA_DO_PROJETO.md`, `CHANGELOG.md` e `README.md` detalhando **para que serve cada arquivo** do repositório.

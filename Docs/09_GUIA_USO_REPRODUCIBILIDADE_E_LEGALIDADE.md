@@ -37,6 +37,9 @@ python Tools/verify_bundle_integrity.py
 
 # 7. Geração das pranchas visuais reais, telemetria Win32 PC e payload web/js/data.js
 python Tools/generate_web_gallery_and_telemetry.py
+
+# 8. Geração dos bancos web de áudio (974 faixas), VIDO (27) e vídeos WebM (3) + web/js/media_data.js
+python Tools/build_web_audio_video_banks.py
 ```
 
 ### 2.1 Importação Automática no Blender (3.x / 4.x)
@@ -76,5 +79,5 @@ python -m http.server 8765 --bind 127.0.0.1
 ## 5. Aviso Legal e Política de Código Aberto
 
 - **Código e Documentação (Licença MIT):** Todos os scripts Python de análise/extração em [`Tools/`](../Tools/), a interface web em [`web/`](../web/) e toda a documentação em [`Docs/`](./) estão sob licença **MIT** ([`LICENSE`](../LICENSE)).
-- **Ativos Comerciais Protegidos por Direitos Autorais:** Este repositório público **NÃO distribui** a ISO/ROM original (`Crash Bandicoot - Warped (USA).bin`/`.cue`), arquivos `.NSF`/`.NSD`, executáveis `.EXE` originais, nem os `215.902` ativos binários comerciais extraídos. Apenas capturas visuais documentais (`01_`..`12_*.png`), metadados estruturais e ferramentas de engenharia reversa de sala limpa estão presentes.
+- **Ativos Comerciais Protegidos por Direitos Autorais:** Este repositório público **NÃO distribui** a ISO/ROM original (`Crash Bandicoot - Warped (USA).bin`/`.cue`), arquivos `.NSF`/`.NSD`, executáveis `.EXE` originais, malhas `GLB/OBJ` nem o dump completo dos `215.902` arquivos brutos. Para demonstração interativa na Web (GitHub Pages), estão incluídas apenas capturas documentais (`web/assets/images/`), documentação técnica e bancos compactos reempacotados em `web/assets/media/` (`< 8,2 MB`/arquivo).
 - *Crash Bandicoot* é marca registrada de seus respectivos detentores; *Tony Hawk's Pro Skater 2* é propriedade de seus respectivos detentores. Este projeto tem finalidade estritamente educacional, de pesquisa técnica em formatos históricos do PS1 e preservação/modding pessoal.

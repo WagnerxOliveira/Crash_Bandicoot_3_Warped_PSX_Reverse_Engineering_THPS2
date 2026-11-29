@@ -48,6 +48,7 @@
 | [`generate_surgical_docs_and_data.py`](../Tools/generate_surgical_docs_and_data.py) | **Estágio 5:** Inspeciona dinamicamente o pacote em disco para gerar os guias `.txt` em português e o JSON mestre `crash_cr10g_surgical_master_data.json`. |
 | [`verify_bundle_integrity.py`](../Tools/verify_bundle_integrity.py) | Suíte auditora independente (`15` testes `T01..T15`) executada de diretório externo para provar portabilidade, ausência de caminhos fixos, exatidão matemática (<`1e-4`), limites `<= 255` e saúde de mídia. |
 | [`generate_web_gallery_and_telemetry.py`](../Tools/generate_web_gallery_and_telemetry.py) | Rasteriza em software (Z-Buffer próprio) e via Pillow as pranchas `05_..12_` diretamente dos ativos extraídos, mede a memória do PC em tempo real (`tracemalloc` + Win32 `psapi`) e gera `pc_memory_telemetry.json` e `web/js/data.js`. |
+| [`build_web_audio_video_banks.py`](../Tools/build_web_audio_video_banks.py) | Empacota sob `< 10 MB`/arquivo todos os `974` áudios reproduzíveis (`ADIO`, `SDIO`, `INST` + `MIDI VAB/SEQ`, `CDEMO XA`), todos os `27` `VIDO`s (`213` quadros), gera `3` vídeos `.webm` VP8 e exporta `web/js/media_data.js`. |
 
 ---
 
@@ -81,5 +82,8 @@
 | :--- | :--- |
 | [`web/css/style.css`](../web/css/style.css) | Folha de estilos escura técnica (tema engenharia reversa PS1/Wumpa) responsiva com laboratório visual e modal lightbox. |
 | [`web/js/data.js`](../web/js/data.js) | Payload estático auto-contido (`window.CRASH3_DATA`, ~`60 KB`) gerado diretamente dos arquivos do disco para funcionar até offline/via `file://`. |
-| [`web/js/app.js`](../web/js/app.js) | Controlador interativo completo: gráficos, explorador pesquisável de 5 abas, inspetor dos 18 ossos/16 partes, **Laboratório Interativo de Memória do PC (7/9 estágios)**, filtros da galeria e Lightbox. |
+| [`web/js/media_data.js`](../web/js/media_data.js) | Catálogo estático (`window.CRASH3_MEDIA`, `186.113 B`) com índices e offsets de todos os `974` áudios, `27` `VIDO`s, `6` salas Warp e `3` `.webm`. |
+| [`web/js/psx_media_engine.js`](../web/js/psx_media_engine.js) | Motor PS1 em JavaScript puro: decoders SPU ADPCM 16B e CD-XA estéreo, sintetizador VAB+SEQ (`16` canais), exportador WAV/MID e decoder `VIDO` MIPS (`WARPSCUS.BIN`). |
+| [`web/js/app.js`](../web/js/app.js) | Controlador interativo completo: gráficos, explorador pesquisável de 5 abas, inspetor dos 18 ossos/16 partes, Laboratório de Memória PC, **Central de 974 Áudios**, **Central de 27 VIDOs + 3 WebM**, galeria e Lightbox. |
+| `web/assets/media/{audio,video}/` | Bancos compactos (`< 8,2 MB`/arquivo): `adio_bank.bin` (394), `sdio_bank.bin` (166), `vab_inst_bank.bin` (383), `midi_seq_vh_bank.bin` (28), `cdemo_ch{0,1,2}.xa` (3), `vido_bank.bin` (27) e `3` `.webm` VP8. |
 | `web/assets/images/01_..12_*.png` | **12 pranchas visuais reais** renderizadas a partir dos próprios ativos extraídos do jogo (turntable, segmentação 16 partes, T-Pose, 6 manobras THPS2, variantes Crash, personagens icônicos, galerias WGEO A/B, VRAM/TPAG, comparação bug `COLOR_0`/TIM, explodido 16 partes e formas de onda SPU/XA-ADPCM). |
