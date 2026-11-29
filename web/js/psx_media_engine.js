@@ -4,8 +4,9 @@
   const XA_K0 = [0, 60, 115, 98, 122];
   const XA_K1 = [0, 0, -52, -55, -60];
 
-  // Cache for fetched ArrayBuffers & decoded bank PCMs
+  // Cache for fetched ArrayBuffers & decoded bank PCMs (raw + AudioContext-bound)
   const fetchCache = new Map();
+  const vabRawCache = new Map();
   const bankPcmCache = new Map();
 
   // AudioContext + analyser + memory accounting
@@ -227,13 +228,12 @@
     return { mvol, nprog, nvag, programs, vagSizes };
   }
 
-  function decodeVabBankSamples(bankIdx, vhBytes, vbBytes) {
+  function decodeVabBankRaw(bankIdx, vhBytes, vbBytes) {
     const key = `vab_${bankIdx}`;
-    if (bankPcmCache.has(key)) return bankPcmCache.get(key);
+    if (vabRawCache.has(key)) return vabRawCache.get(key);
 
-    const ctx = ensureAudioCtx();
     const vab = parseVabHeader(vhBytes);
-    const samples = new Map();
+    const rawSamples = new Map();
     let curOff = 0;
     for (let vi = 1; vi <= vab.nvag; vi++) {
       const sz = vab.vagSizes[vi] || 0;
@@ -241,19 +241,43 @@
         const slice = vbBytes.subarray(curOff, curOff + sz);
         const dec = decodeSpuAdpcm(slice, false);
         if (dec.pcm.length > 0) {
-          const buf = ctx.createBuffer(1, dec.pcm.length, 44100);
-          buf.copyToChannel(dec.pcm, 0);
-          samples.set(vi, {
-            buffer: buf,
-            loopStartSec: dec.loopStart / 44100.0,
-            loopEndSec: dec.loopEnd / 44100.0,
+          rawSamples.set(vi, {
+            pcm: dec.pcm,
+            loopStart: dec.loopStart,
+            loopEnd: dec.loopEnd,
             hasLoop: dec.hasLoop,
           });
         }
         curOff += sz;
       }
     }
-    const obj = { vab, samples };
+    const obj = { vab, rawSamples };
+    vabRawCache.set(key, obj);
+    return obj;
+  }
+
+  function buildVabContextSamples(ctx, rawObj) {
+    const samples = new Map();
+    for (const [vi, raw] of rawObj.rawSamples.entries()) {
+      const buf = ctx.createBuffer(1, raw.pcm.length, 44100);
+      buf.copyToChannel(raw.pcm, 0);
+      samples.set(vi, {
+        buffer: buf,
+        loopStartSec: raw.loopStart / 44100.0,
+        loopEndSec: raw.loopEnd / 44100.0,
+        hasLoop: raw.hasLoop,
+      });
+    }
+    return { vab: rawObj.vab, samples };
+  }
+
+  function decodeVabBankSamples(bankIdx, vhBytes, vbBytes) {
+    const key = `vab_${bankIdx}`;
+    if (bankPcmCache.has(key)) return bankPcmCache.get(key);
+
+    const ctx = ensureAudioCtx();
+    const rawObj = decodeVabBankRaw(bankIdx, vhBytes, vbBytes);
+    const obj = buildVabContextSamples(ctx, rawObj);
     bankPcmCache.set(key, obj);
     return obj;
   }
@@ -392,10 +416,24 @@
     return Math.min(playbackState.duration, Math.max(0, elapsed));
   }
 
-  function triggerMidiNoteOn(ev, when) {
+  function scheduleMidiNoteOff(activeVoices, ev, when) {
+    const key = `${ev.ch}:${ev.d1}`;
+    const vList = activeVoices.get(key);
+    if (!vList) return;
+    for (const v of vList) {
+      try {
+        v.gain.gain.setTargetAtTime(0.0001, when, 0.04);
+        v.src.stop(when + 0.14);
+      } catch (_) {}
+    }
+    activeVoices.delete(key);
+  }
+
+  function scheduleMidiNoteOn(synth, ev, when) {
+    const { ctx, dest, vabData, chProg, chVol, chExpr, chPan, chBend, activeVoices, channelLevel, channelMute } = synth;
     const { ch, d1: note, d2: vel } = ev;
     const key = `${ch}:${note}`;
-    const prevList = playbackState.activeVoices.get(key);
+    const prevList = activeVoices.get(key);
     if (prevList) {
       for (const prev of prevList) {
         try {
@@ -403,12 +441,12 @@
           prev.src.stop(when + 0.06);
         } catch (_) {}
       }
-      playbackState.activeVoices.delete(key);
+      activeVoices.delete(key);
     }
-    if (vel === 0 || playbackState.channelMute[ch]) return;
+    if (vel === 0 || (channelMute && channelMute[ch])) return;
 
-    const progId = playbackState.chProg[ch];
-    const prog = playbackState.vabData.vab.programs.get(progId);
+    const progId = chProg[ch];
+    const prog = vabData.vab.programs.get(progId);
     if (!prog) return;
 
     const matched = prog.tones.filter((t) => note >= t.kmin && note <= t.kmax);
@@ -432,10 +470,10 @@
     const spawned = [];
 
     for (const t of tones) {
-      const smp = playbackState.vabData.samples.get(t.vagId);
+      const smp = vabData.samples.get(t.vagId);
       if (!smp) continue;
 
-      const src = audioCtx.createBufferSource();
+      const src = ctx.createBufferSource();
       src.buffer = smp.buffer;
       if (smp.hasLoop) {
         src.loop = true;
@@ -445,14 +483,14 @@
 
       // PsyQ libsnd note2pitch (SCUS_942.44 @ 0x80058be0): VagAtr.shift is unsigned 0..127 (0..+127/128 semitone)
       const fine = (t.shift / 128.0) * 100.0;
-      const bendVal = playbackState.chBend[ch];
+      const bendVal = chBend[ch];
       const pbRange = bendVal >= 0 ? (t.pbmax || 2) : (t.pbmin || 2);
       const semitones = (note - t.center) * 100.0 + fine + bendVal * pbRange * 100.0;
       const rate = Math.min(4.0, Math.max(0.015625, Math.pow(2.0, semitones / 1200.0)));
       src.playbackRate.setValueAtTime(rate, when);
 
-      const gNode = audioCtx.createGain();
-      const vNorm = (vel / 127.0) * (playbackState.chVol[ch] / 127.0) * (playbackState.chExpr[ch] / 127.0)
+      const gNode = ctx.createGain();
+      const vNorm = (vel / 127.0) * (chVol[ch] / 127.0) * (chExpr[ch] / 127.0)
         * (Math.min(127, t.vol) / 127.0) * (Math.min(127, prog.pvol) / 127.0) * 0.42;
       gNode.gain.setValueAtTime(0.0001, when);
       gNode.gain.linearRampToValueAtTime(Math.max(0.001, vNorm), when + 0.006);
@@ -460,34 +498,43 @@
         gNode.gain.setTargetAtTime(0.0001, when + Math.max(0.05, smp.buffer.duration / rate - 0.05), 0.04);
       }
 
-      const panVal = Math.max(-1, Math.min(1, ((t.pan - 64) + (playbackState.chPan[ch] - 64)) / 64.0));
-      const panner = audioCtx.createStereoPanner();
+      const panVal = Math.max(-1, Math.min(1, ((t.pan - 64) + (chPan[ch] - 64)) / 64.0));
+      const panner = ctx.createStereoPanner();
       panner.pan.setValueAtTime(panVal, when);
 
       src.connect(gNode);
       gNode.connect(panner);
-      panner.connect(masterGain);
+      panner.connect(dest);
       src.start(when);
 
       spawned.push({ src, gain: gNode });
-      playbackState.channelLevel[ch] = Math.min(1.0, Math.max(playbackState.channelLevel[ch], vel / 127.0));
+      if (channelLevel) {
+        channelLevel[ch] = Math.min(1.0, Math.max(channelLevel[ch], vel / 127.0));
+      }
     }
     if (spawned.length) {
-      playbackState.activeVoices.set(key, spawned);
+      activeVoices.set(key, spawned);
     }
   }
 
+  function triggerMidiNoteOn(ev, when) {
+    scheduleMidiNoteOn({
+      ctx: audioCtx,
+      dest: masterGain,
+      vabData: playbackState.vabData,
+      chProg: playbackState.chProg,
+      chVol: playbackState.chVol,
+      chExpr: playbackState.chExpr,
+      chPan: playbackState.chPan,
+      chBend: playbackState.chBend,
+      activeVoices: playbackState.activeVoices,
+      channelLevel: playbackState.channelLevel,
+      channelMute: playbackState.channelMute,
+    }, ev, when);
+  }
+
   function triggerMidiNoteOff(ev, when) {
-    const key = `${ev.ch}:${ev.d1}`;
-    const vList = playbackState.activeVoices.get(key);
-    if (!vList) return;
-    for (const v of vList) {
-      try {
-        v.gain.gain.setTargetAtTime(0.0001, when, 0.04);
-        v.src.stop(when + 0.14);
-      } catch (_) {}
-    }
-    playbackState.activeVoices.delete(key);
+    scheduleMidiNoteOff(playbackState.activeVoices, ev, when);
   }
 
   function startMidiScheduler(startAtOffset = 0) {
@@ -727,10 +774,10 @@
     if (masterGain) masterGain.gain.value = Math.max(0, Math.min(1.5, v));
   }
 
-  function encodeWavBlob(audioBuf, overrideSampleRate = null) {
-    const ch = audioBuf.numberOfChannels;
-    const sr = Math.max(2000, Math.round(overrideSampleRate || audioBuf.sampleRate));
-    const len = audioBuf.length;
+  function encodeWavFromChannels(channels, sampleRate = 44100) {
+    const ch = channels.length;
+    const sr = Math.max(2000, Math.round(sampleRate || 44100));
+    const len = channels[0].length;
     const dataBytes = len * ch * 2;
     const ab = new ArrayBuffer(44 + dataBytes);
     const dv = new DataView(ab);
@@ -749,12 +796,10 @@
     writeStr(36, "data");
     dv.setUint32(40, dataBytes, true);
 
-    const chans = [];
-    for (let c = 0; c < ch; c++) chans.push(audioBuf.getChannelData(c));
     let ptr = 44;
     for (let i = 0; i < len; i++) {
       for (let c = 0; c < ch; c++) {
-        const s = Math.max(-1, Math.min(1, chans[c][i]));
+        const s = Math.max(-1, Math.min(1, channels[c][i]));
         dv.setInt16(ptr, s < 0 ? (s * 32768) : (s * 32767), true);
         ptr += 2;
       }
@@ -762,17 +807,137 @@
     return new Blob([ab], { type: "audio/wav" });
   }
 
+  function encodeWavBlob(audioBuf, overrideSampleRate = null) {
+    const ch = audioBuf.numberOfChannels;
+    const sr = Math.max(2000, Math.round(overrideSampleRate || audioBuf.sampleRate));
+    const chans = [];
+    for (let c = 0; c < ch; c++) chans.push(audioBuf.getChannelData(c));
+    return encodeWavFromChannels(chans, sr);
+  }
+
   function encodeMidiBlob(seqBytes) {
     const dvIn = new DataView(seqBytes.buffer, seqBytes.byteOffset, seqBytes.byteLength);
     const res = dvIn.getUint16(8, false) || 480;
-    const use19 = (19 + dvIn.getUint32(15, false) <= seqBytes.length + 4 && dvIn.getUint32(15, false) > 16);
-    const body = seqBytes.subarray(use19 ? 19 : 15);
+    const t0 = seqBytes[10];
+    const t1 = seqBytes[11];
+    const t2 = seqBytes[12];
+    const tsNum = seqBytes[13] || 4;
+    const tsDen = seqBytes[14] || 2;
+    const bodyLen = dvIn.getUint32(15, false);
+    const use19 = (19 + bodyLen <= seqBytes.length + 4 && bodyLen > 16);
+    const bodyEnd = use19 ? Math.min(seqBytes.length, 19 + bodyLen) : seqBytes.length;
+    const body = seqBytes.subarray(use19 ? 19 : 15, bodyEnd);
+
+    const prefix = new Uint8Array([
+      0x00, 0xFF, 0x51, 0x03, t0, t1, t2, // Set Tempo
+      0x00, 0xFF, 0x58, 0x04, tsNum, tsDen, 0x18, 0x08, // Time Signature
+    ]);
+    const hasEot = body.length >= 3
+      && body[body.length - 3] === 0xFF
+      && body[body.length - 2] === 0x2F
+      && body[body.length - 1] === 0x00;
+    const eot = hasEot ? new Uint8Array(0) : new Uint8Array([0x00, 0xFF, 0x2F, 0x00]);
+    const trackLen = prefix.length + body.length + eot.length;
+
     const hdr = new Uint8Array([
       0x4D, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, (res >> 8) & 0xFF, res & 0xFF,
       0x4D, 0x54, 0x72, 0x6B,
-      (body.length >>> 24) & 0xFF, (body.length >>> 16) & 0xFF, (body.length >>> 8) & 0xFF, body.length & 0xFF,
+      (trackLen >>> 24) & 0xFF, (trackLen >>> 16) & 0xFF, (trackLen >>> 8) & 0xFF, trackLen & 0xFF,
     ]);
-    return new Blob([hdr, body], { type: "audio/midi" });
+    return new Blob([hdr, prefix, body, eot], { type: "audio/midi" });
+  }
+
+  // ---------------- Playback-Independent Row Exporters (974 Items) ----------------
+  async function exportSpuVagWavBlob(bankUrl, offset, length, rateHz = 22050) {
+    const bank = await fetchBankBytes(bankUrl);
+    const dec = decodeSpuAdpcm(bank.subarray(offset, offset + length), false);
+    const targetSr = Math.max(2000, Math.round(rateHz || 22050));
+    const blob = encodeWavFromChannels([dec.pcm], targetSr);
+    return { blob, samples: dec.pcm.length, rateHz: targetSr, bytes: blob.size };
+  }
+
+  async function exportXaTrackWavBlob(url, rateHz = 37800) {
+    const xaBytes = await fetchBankBytes(url);
+    const { left, right } = decodeXaAdpcm(xaBytes);
+    const targetSr = Math.max(2000, Math.round(rateHz || 37800));
+    const blob = encodeWavFromChannels([left, right], targetSr);
+    return { blob, frames: left.length, rateHz: targetSr, bytes: blob.size };
+  }
+
+  async function exportMidiSongMidBlob(songMeta, banksMeta) {
+    const seqBank = await fetchBankBytes(banksMeta.midi);
+    const seqBytes = seqBank.subarray(songMeta.seq_off, songMeta.seq_off + songMeta.seq_len);
+    const blob = encodeMidiBlob(seqBytes);
+    return { blob, bytes: blob.size };
+  }
+
+  async function exportMidiSongWavBlob(songMeta, banksMeta) {
+    const [seqBank, vbBank] = await Promise.all([
+      fetchBankBytes(banksMeta.midi),
+      fetchBankBytes(banksMeta.vab),
+    ]);
+    const vhBytes = seqBank.subarray(songMeta.vh_off, songMeta.vh_off + songMeta.vh_len);
+    const seqBytes = seqBank.subarray(songMeta.seq_off, songMeta.seq_off + songMeta.seq_len);
+    const vbBytes = vbBank.subarray(songMeta.vb_off, songMeta.vb_off + songMeta.vb_len);
+
+    const rawObj = decodeVabBankRaw(songMeta.bank_idx, vhBytes, vbBytes);
+    const seqData = parseSeqEvents(seqBytes);
+    const sr = 44100;
+    const totalSec = Math.min(180, seqData.duration + 0.8);
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OAC) {
+      throw new Error("OfflineAudioContext indisponível neste navegador.");
+    }
+    const offCtx = new OAC(2, Math.ceil(totalSec * sr), sr);
+    const offMaster = offCtx.createGain();
+    offMaster.gain.value = 0.85;
+    offMaster.connect(offCtx.destination);
+
+    const vabData = buildVabContextSamples(offCtx, rawObj);
+    const synth = {
+      ctx: offCtx,
+      dest: offMaster,
+      vabData,
+      chProg: new Array(16).fill(0),
+      chVol: new Array(16).fill(100),
+      chExpr: new Array(16).fill(127),
+      chPan: new Array(16).fill(64),
+      chBend: new Array(16).fill(0),
+      activeVoices: new Map(),
+      channelLevel: null,
+      channelMute: null,
+    };
+
+    for (const ev of seqData.events) {
+      const when = Math.max(0, ev.t);
+      if (ev.type === 0x90) {
+        scheduleMidiNoteOn(synth, ev, when);
+      } else if (ev.type === 0x80) {
+        scheduleMidiNoteOff(synth.activeVoices, ev, when);
+      } else if (ev.type === 0xC0) {
+        synth.chProg[ev.ch] = ev.d1;
+      } else if (ev.type === 0xB0) {
+        if (ev.d1 === 7) synth.chVol[ev.ch] = ev.d2;
+        else if (ev.d1 === 10) synth.chPan[ev.ch] = ev.d2;
+        else if (ev.d1 === 11) synth.chExpr[ev.ch] = ev.d2;
+      } else if (ev.type === 0xE0) {
+        synth.chBend[ev.ch] = (((ev.d2 << 7) | ev.d1) - 8192) / 8192.0;
+      }
+    }
+
+    for (const vList of synth.activeVoices.values()) {
+      for (const v of vList) {
+        try {
+          v.gain.gain.setTargetAtTime(0.0001, seqData.duration, 0.04);
+          v.src.stop(seqData.duration + 0.35);
+        } catch (_) {}
+      }
+    }
+    synth.activeVoices.clear();
+
+    const rendered = await offCtx.startRendering();
+    const blob = encodeWavBlob(rendered, sr);
+    return { blob, duration: seqData.duration, rateHz: sr, bytes: blob.size };
   }
 
   // ---------------- 4. Bit-Exact PS1 VIDO Hardware Video Decoder ----------------
@@ -993,8 +1158,13 @@
     setPcmPlaybackParams,
     setVolume,
     getCurrentTime,
+    encodeWavFromChannels,
     encodeWavBlob,
     encodeMidiBlob,
+    exportSpuVagWavBlob,
+    exportXaTrackWavBlob,
+    exportMidiSongMidBlob,
+    exportMidiSongWavBlob,
     decodeVidoEntry,
     decodeStitchedRoom,
     getState: () => playbackState,

@@ -910,6 +910,30 @@ footer {
   background: linear-gradient(90deg, var(--accent-3), var(--accent));
 }
 
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  padding: 0.28rem 0.56rem;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.btn-dl-done {
+  border-color: var(--accent-3);
+  color: var(--accent-3);
+}
+
+.audio-dl-status {
+  font-size: 0.78rem;
+  color: var(--accent-2);
+  min-height: 1.1em;
+}
+
 /* Video Hub & VIDO Decoder */
 .vido-stream-strip {
   display: flex;

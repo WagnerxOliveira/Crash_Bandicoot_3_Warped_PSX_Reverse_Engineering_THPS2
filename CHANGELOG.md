@@ -1,5 +1,11 @@
 # Changelog — Engenharia Reversa Crash Bandicoot 3 (PS1) -> THPS2
 
+## [v1.4.2] — Download Individual em Cada Um dos 974 Áudios (`.WAV` Real + `.MID` SMF)
+- **Download direto em todas as linhas das 5 abas (`974/974` itens) sem precisar dar play antes e sem interromper a música ativa no deck ([`web/js/psx_media_engine.js`](web/js/psx_media_engine.js), [`web/js/app.js`](web/js/app.js), [`index.html`](index.html), [`web/css/style.css`](web/css/style.css)):**
+  - **`Músicas VAB/SEQ (28)`:** cada linha possui **`⬇ WAV`** (renderização *offline* real em estéreo `44.100 Hz` PCM 16-bit via `OfflineAudioContext` usando os bancos VAB/SPU originais do PS1) e **`⬇ MID`** (Standard MIDI File Tipo 0 corrigido em `encodeMidiBlob`, incluindo meta-eventos `00 FF 51 03` Tempo + `00 FF 58 04` Compasso + fatia exata por `bodyLen` terminada em `FF 2F 00`).
+  - **`ADIO (394)`, `SDIO (166)`, `INST (383)` e `Spyro Demo XA (3)`:** cada linha possui **`⬇ WAV`** gerando RIFF PCM 16-bit na taxa exata PS1 (ou override manual / semitons ativos).
+  - Deck superior atualizado com **`Baixar .WAV`** sempre disponível (inclusive renderizando faixas MIDI para `.WAV` PS1), botão contextual **`Baixar .MID`** para músicas e barra de status `#audioDlStatus`.
+
 ## [v1.4.1] — Correção Cirúrgica de Frequências SPU / VAB (`SCUS_942.44` + `557` GOOLs)
 - **Corrigido bug crítico de offset em `parseVabHeader` ([`web/js/psx_media_engine.js`](web/js/psx_media_engine.js)):** `vagId` de cada `VagAtr` é lido em `toff + 22` (`0x16`) em vez de `+26` (`389/389` tons válidos vs `0/389`, casando `99,00%` das `55.198` notas nas `28` músicas MIDI), com `shift` tratado como *unsigned* (`SCUS_942.44 @ 0x80058be0`), clamp de pitch estendido até `0.015625x`, preservação de blocos de loop único `flags === 0x07` não-nulos e manutenção de `playbackRate` durante *pause/seek* com `AudioBuffer` em `44.100 Hz` (compatível com taxas `< 8.000 Hz`).
 - **Corrigidas frequências nativas de todos os `974` áudios ([`Tools/build_web_audio_video_banks.py`](Tools/build_web_audio_video_banks.py)):**

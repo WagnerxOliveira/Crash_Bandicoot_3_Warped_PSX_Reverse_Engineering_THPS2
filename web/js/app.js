@@ -594,6 +594,8 @@
     const playPauseBtn = document.getElementById("audioPlayPauseBtn");
     const loopBtn = document.getElementById("audioLoopBtn");
     const dlBtn = document.getElementById("audioDownloadBtn");
+    const dlMidBtn = document.getElementById("audioDownloadMidBtn");
+    const dlStatus = document.getElementById("audioDlStatus");
     const seekEl = document.getElementById("audioSeek");
     const freqSelect = document.getElementById("audioFreqSelect");
     const timeLabel = document.getElementById("audioTimeLabel");
@@ -668,10 +670,14 @@
       countPill.textContent = `${fmtInt(currentFiltered.length)} faixas`;
 
       if (curTab === "midi") {
-        thead.innerHTML = "<tr><th>Ação</th><th>EID</th><th>Tema / Fase</th><th>Variante</th><th>NSFs</th><th>Duração / Notas</th></tr>";
+        thead.innerHTML = "<tr><th>Ações</th><th>EID</th><th>Tema / Fase</th><th>Variante</th><th>NSFs</th><th>Duração / Notas</th></tr>";
         tbody.innerHTML = currentFiltered.map((r, i) => `
           <tr>
-            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td><div class="row-actions">
+              <button class="btn btn-primary btn-sm" data-play-idx="${i}">Tocar</button>
+              <button class="btn btn-cyan btn-sm" data-dl-idx="${i}" data-dl-fmt="wav" title="Renderizar e baixar ${esc(r.ename)} em WAV Estéreo 44.100 Hz (VAB+SEQ PS1)" aria-label="Baixar WAV de ${esc(r.ename)}">&darr; WAV</button>
+              <button class="btn btn-sm" data-dl-idx="${i}" data-dl-fmt="mid" title="Baixar partitura MIDI ${esc(r.ename)}.mid" aria-label="Baixar MIDI de ${esc(r.ename)}">&darr; MID</button>
+            </div></td>
             <td class="mono">${esc(r.ename)}</td>
             <td><strong>${esc(r.title)}</strong></td>
             <td><span class="pill pill-orange">${esc(r.variant)}</span></td>
@@ -680,10 +686,13 @@
           </tr>
         `).join("");
       } else if (curTab === "adio") {
-        thead.innerHTML = "<tr><th>Ação</th><th>SFX EID</th><th>Hex ID</th><th>NSF</th><th>Taxa PS1 / Origem</th><th>Duração</th><th>THPS2 Crash</th></tr>";
+        thead.innerHTML = "<tr><th>Ações</th><th>SFX EID</th><th>Hex ID</th><th>NSF</th><th>Taxa PS1 / Origem</th><th>Duração</th><th>THPS2 Crash</th></tr>";
         tbody.innerHTML = currentFiltered.map((r, i) => `
           <tr>
-            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td><div class="row-actions">
+              <button class="btn btn-primary btn-sm" data-play-idx="${i}">Tocar</button>
+              <button class="btn btn-cyan btn-sm" data-dl-idx="${i}" data-dl-fmt="wav" title="Baixar efeito ${esc(r.ename)} em WAV PCM 16-bit" aria-label="Baixar WAV de ${esc(r.ename)}">&darr; WAV</button>
+            </div></td>
             <td class="mono"><strong>${esc(r.ename)}</strong></td>
             <td class="mono">${esc(r.eid)}</td>
             <td class="mono">${esc(r.nsf)}</td>
@@ -693,10 +702,13 @@
           </tr>
         `).join("");
       } else if (curTab === "sdio") {
-        thead.innerHTML = "<tr><th>Ação</th><th>Voz EID</th><th>Personagem / Contexto</th><th>NSF</th><th>Taxa PS1 / Duração</th></tr>";
+        thead.innerHTML = "<tr><th>Ações</th><th>Voz EID</th><th>Personagem / Contexto</th><th>NSF</th><th>Taxa PS1 / Duração</th></tr>";
         tbody.innerHTML = currentFiltered.map((r, i) => `
           <tr>
-            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td><div class="row-actions">
+              <button class="btn btn-primary btn-sm" data-play-idx="${i}">Tocar</button>
+              <button class="btn btn-cyan btn-sm" data-dl-idx="${i}" data-dl-fmt="wav" title="Baixar voz ${esc(r.ename)} em WAV PCM 16-bit" aria-label="Baixar WAV de ${esc(r.ename)}">&darr; WAV</button>
+            </div></td>
             <td class="mono"><strong>${esc(r.ename)}</strong></td>
             <td><span class="pill pill-cyan">${esc(r.speaker)}</span></td>
             <td class="mono">${esc(r.nsf)}</td>
@@ -704,10 +716,13 @@
           </tr>
         `).join("");
       } else if (curTab === "inst") {
-        thead.innerHTML = "<tr><th>Ação</th><th>Amostra VAG</th><th>Banco / Tema</th><th>Prog / Key Range</th><th>Taxa PS1 Natural</th><th>Duração</th></tr>";
+        thead.innerHTML = "<tr><th>Ações</th><th>Amostra VAG</th><th>Banco / Tema</th><th>Prog / Key Range</th><th>Taxa PS1 Natural</th><th>Duração</th></tr>";
         tbody.innerHTML = currentFiltered.map((r, i) => `
           <tr>
-            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td><div class="row-actions">
+              <button class="btn btn-primary btn-sm" data-play-idx="${i}">Tocar</button>
+              <button class="btn btn-cyan btn-sm" data-dl-idx="${i}" data-dl-fmt="wav" title="Baixar instrumento ${esc(r.name)} em WAV PCM 16-bit" aria-label="Baixar WAV de ${esc(r.name)}">&darr; WAV</button>
+            </div></td>
             <td class="mono"><strong>${esc(r.name)}</strong></td>
             <td>${esc(r.theme)}</td>
             <td class="mono">P${r.prog} [${r.kmin}..${r.kmax}]</td>
@@ -716,16 +731,116 @@
           </tr>
         `).join("");
       } else {
-        thead.innerHTML = "<tr><th>Ação</th><th>Faixa XA Spyro Demo</th><th>Arquivo</th><th>Setores</th><th>Duração</th></tr>";
+        thead.innerHTML = "<tr><th>Ações</th><th>Faixa XA Spyro Demo</th><th>Arquivo</th><th>Setores</th><th>Duração</th></tr>";
         tbody.innerHTML = currentFiltered.map((r, i) => `
           <tr>
-            <td><button class="btn btn-primary" style="padding:0.28rem 0.65rem;" data-play-idx="${i}">Tocar</button></td>
+            <td><div class="row-actions">
+              <button class="btn btn-primary btn-sm" data-play-idx="${i}">Tocar</button>
+              <button class="btn btn-cyan btn-sm" data-dl-idx="${i}" data-dl-fmt="wav" title="Baixar faixa ${esc(r.file)} em WAV Estéreo PCM 16-bit" aria-label="Baixar WAV de ${esc(r.file)}">&darr; WAV</button>
+            </div></td>
             <td><strong>${esc(r.title)}</strong></td>
             <td class="mono">${esc(r.file)}</td>
             <td class="mono">${fmtInt(r.sectors)} XA (${fmtBytes(r.bytes)})</td>
             <td class="mono">${fmtTime(r.dur)} @ 37.800 Hz</td>
           </tr>
         `).join("");
+      }
+    }
+
+    function safeDownloadName(s) {
+      return String(s || "crash3_audio").replace(/[<>:"/\\|?*\x00-\x1f]+/g, "_");
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function downloadItem(tab, item, fmt, triggerBtn = null) {
+      if (!item) return;
+      const origText = triggerBtn ? triggerBtn.textContent : "";
+      let restoredLater = false;
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = "...";
+      }
+      try {
+        let blob = null;
+        let bytes = 0;
+        let fname = "crash3_audio.wav";
+
+        if (tab === "midi" && fmt === "mid") {
+          fname = `${safeDownloadName(item.ename)}.mid`;
+          if (dlStatus) dlStatus.textContent = `Gerando ${fname}...`;
+          const res = await E.exportMidiSongMidBlob(item, A.banks);
+          blob = res.blob;
+          bytes = res.bytes;
+        } else if (tab === "midi" && fmt === "wav") {
+          fname = `${safeDownloadName(item.ename)}_PS1_44100Hz.wav`;
+          if (dlStatus) dlStatus.textContent = `Renderizando ${item.ename}.wav (${fmtTime(item.dur)} @ 44.100 Hz)...`;
+          const res = await E.exportMidiSongWavBlob(item, A.banks);
+          blob = res.blob;
+          bytes = res.bytes;
+        } else if (tab === "adio") {
+          const hz = freqOverride === "auto" ? item.sr : Number(freqOverride);
+          fname = `${safeDownloadName(item.ename)}_${hz}Hz.wav`;
+          if (dlStatus) dlStatus.textContent = `Decodificando ${fname}...`;
+          const res = await E.exportSpuVagWavBlob(A.banks.adio, item.off, item.len, hz);
+          blob = res.blob;
+          bytes = res.bytes;
+        } else if (tab === "sdio") {
+          const hz = freqOverride === "auto" ? item.sr : Number(freqOverride);
+          fname = `${safeDownloadName(item.ename)}_${hz}Hz.wav`;
+          if (dlStatus) dlStatus.textContent = `Decodificando ${fname}...`;
+          const res = await E.exportSpuVagWavBlob(A.banks.sdio, item.off, item.len, hz);
+          blob = res.blob;
+          bytes = res.bytes;
+        } else if (tab === "inst") {
+          const hz = freqOverride === "auto" ? item.sr : Number(freqOverride);
+          const effHz = Math.round(hz * Math.pow(2.0, instSemitones / 12.0));
+          const stTag = instSemitones !== 0 ? `_${instSemitones > 0 ? "+" : ""}${instSemitones}st` : "";
+          fname = `${safeDownloadName(item.name)}${stTag}_${effHz}Hz.wav`;
+          if (dlStatus) dlStatus.textContent = `Decodificando ${fname}...`;
+          const res = await E.exportSpuVagWavBlob(A.banks.vab, item.off, item.len, effHz);
+          blob = res.blob;
+          bytes = res.bytes;
+        } else {
+          const hz = freqOverride === "auto" ? (item.sr || 37800) : Number(freqOverride);
+          const base = String(item.file || "cdemo").replace(/\.xa$/i, "");
+          fname = `${safeDownloadName(base)}_${hz}Hz.wav`;
+          if (dlStatus) dlStatus.textContent = `Decodificando ${fname}...`;
+          const res = await E.exportXaTrackWavBlob(`web/assets/media/audio/${item.file}`, hz);
+          blob = res.blob;
+          bytes = res.bytes;
+        }
+
+        triggerBlobDownload(blob, fname);
+        if (dlStatus) dlStatus.textContent = `Download pronto: ${fname} (${fmtBytes(bytes)})`;
+        refreshMemBadge();
+        if (triggerBtn) {
+          restoredLater = true;
+          triggerBtn.classList.add("btn-dl-done");
+          triggerBtn.textContent = "\u2713";
+          setTimeout(() => {
+            triggerBtn.classList.remove("btn-dl-done");
+            triggerBtn.textContent = origText;
+            triggerBtn.disabled = false;
+          }, 900);
+        }
+      } catch (err) {
+        console.error(err);
+        if (dlStatus) dlStatus.textContent = `Erro no download: ${err.message || err}`;
+      } finally {
+        if (triggerBtn && !restoredLater) {
+          triggerBtn.textContent = origText;
+          triggerBtn.disabled = false;
+        }
       }
     }
 
@@ -771,6 +886,10 @@
       nowTitle.textContent = "Carregando banco PS1...";
       playPauseBtn.textContent = "...";
       dlBtn.disabled = true;
+      if (dlMidBtn) {
+        dlMidBtn.disabled = true;
+        dlMidBtn.style.display = curTab === "midi" ? "inline-flex" : "none";
+      }
 
       try {
         if (curTab === "midi") {
@@ -778,7 +897,8 @@
           nowTitle.textContent = item.title;
           nowMeta.textContent = `NSFs: ${item.nsfs.join(", ")} · ${item.progs} Programas · ${item.vags} VAGs · ${fmtInt(item.notes)} notas MIDI · Clock SPU 44.100 Hz`;
           await E.playMidiSong(item, A.banks, () => { playPauseBtn.textContent = "Tocar"; });
-          dlBtn.textContent = "Baixar .MID";
+          dlBtn.textContent = "Baixar .WAV";
+          if (dlMidBtn) dlMidBtn.disabled = false;
         } else if (curTab === "adio") {
           const targetHz = freqOverride === "auto" ? item.sr : Number(freqOverride);
           updateDeckMetaForPcm("adio", item, targetHz, 1.0);
@@ -812,8 +932,18 @@
     }
 
     tbody.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-play-idx]");
-      if (b) playItemAt(Number(b.dataset.playIdx));
+      const playBtn = e.target.closest("[data-play-idx]");
+      if (playBtn) {
+        playItemAt(Number(playBtn.dataset.playIdx));
+        return;
+      }
+      const rowDlBtn = e.target.closest("[data-dl-idx]");
+      if (rowDlBtn) {
+        const item = currentFiltered[Number(rowDlBtn.dataset.dlIdx)];
+        if (item) {
+          downloadItem(curTab, item, rowDlBtn.dataset.dlFmt || "wav", rowDlBtn);
+        }
+      }
     });
 
     document.getElementById("audioTabs").addEventListener("click", (e) => {
@@ -897,24 +1027,23 @@
     dlBtn.addEventListener("click", () => {
       const st = E.getState();
       if (!activeTrack) return;
-      let blob = null;
-      let fname = "crash3_audio";
-      if (st.kind === "midi" && st.rawSeqBytes) {
-        blob = E.encodeMidiBlob(st.rawSeqBytes);
-        fname = `${activeTrack.item.ename}.mid`;
-      } else if (st.pcmBuffer) {
+      if (activeTrack.tab !== "midi" && st.pcmBuffer) {
         const effRate = Math.round((st.pcmTargetRateHz || st.pcmBuffer.sampleRate) * (st.pcmRateMul || 1.0));
-        blob = E.encodeWavBlob(st.pcmBuffer, effRate);
-        fname = `${activeTrack.item.ename || activeTrack.item.name || activeTrack.item.file || "crash3"}_${effRate}Hz.wav`;
+        const blob = E.encodeWavBlob(st.pcmBuffer, effRate);
+        const base = String(activeTrack.item.ename || activeTrack.item.name || activeTrack.item.file || "crash3").replace(/\.xa$/i, "");
+        const fname = `${safeDownloadName(base)}_${effRate}Hz.wav`;
+        triggerBlobDownload(blob, fname);
+        if (dlStatus) dlStatus.textContent = `Download pronto: ${fname} (${fmtBytes(blob.size)})`;
+      } else {
+        downloadItem(activeTrack.tab, activeTrack.item, "wav", dlBtn);
       }
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fname;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
+    if (dlMidBtn) {
+      dlMidBtn.addEventListener("click", () => {
+        if (!activeTrack || activeTrack.tab !== "midi") return;
+        downloadItem("midi", activeTrack.item, "mid", dlMidBtn);
+      });
+    }
 
     // Live UI/Scope Loop
     let scopeBuf = new Uint8Array(512);

@@ -273,7 +273,7 @@
           <span class="section-kicker">07 · Central SPU ADPCM + Sintetizador VAB/SEQ + CD-XA Estéreo (974 Itens Reproduzíveis)</span>
           <h2>Todos os Áudios do Jogo com Reprodução Direta no Navegador</h2>
           <p class="section-desc">
-            Decodificador binário PS1 em tempo real via Web Audio API com taxas de amostragem exatas desmontadas de <code>SCUS_942.44</code> e <code>557</code> scripts GOOL:
+            Decodificador binário PS1 em tempo real via Web Audio API com taxas de amostragem exatas desmontadas de <code>SCUS_942.44</code> e <code>557</code> scripts GOOL e download direto em <strong>todos os 974 áudios</strong> (<code>.WAV</code> PCM 16-bit em cada linha e também <code>.MID</code> nas 28 músicas):
             <strong>28 músicas interativas</strong> (<code>pBAV</code> .vh + <code>pQES</code> .seq + bancos .vb),
             <strong>394 efeitos sonoros ADIO</strong> (frequência real SPU por som, filtro dos 79 SFX Crash), <strong>166 vozes SDIO</strong> (<code>22.050 / 21.167 Hz</code>),
             <strong>383 amostras INST</strong> na frequência natural <code>VAB+SEQ</code> com seletor de semitons e <strong>3 faixas CD-XA 37.800 Hz</strong> da demo de Spyro.
@@ -287,7 +287,7 @@
           <div>
             <div class="mono" style="font-size:0.75rem; color:var(--accent);" id="audioNowKind">PRONTO PARA TOCAR · SELECIONE QUALQUER FAIXA ABAIXO</div>
             <h3 style="margin:0.15rem 0;" id="audioNowTitle">Nenhuma faixa carregada</h3>
-            <div style="font-size:0.84rem; color:var(--text-muted);" id="audioNowMeta">Clique em Tocar em qualquer música MIDI/VAB, efeito ADIO, fala SDIO, instrumento ou faixa XA da demo.</div>
+            <div style="font-size:0.84rem; color:var(--text-muted);" id="audioNowMeta">Clique em Tocar ou no botão de download (&darr; WAV / &darr; MID) diretamente em qualquer linha das 5 abas abaixo.</div>
           </div>
           <div class="audio-controls">
             <button class="btn" id="audioPrevBtn" title="Faixa anterior">&laquo; Ant</button>
@@ -295,7 +295,8 @@
             <button class="btn" id="audioStopBtn">Parar</button>
             <button class="btn" id="audioNextBtn" title="Próxima faixa">Próx &raquo;</button>
             <button class="btn" id="audioLoopBtn" aria-pressed="false">Loop: Off</button>
-            <button class="btn btn-cyan" id="audioDownloadBtn" disabled>Baixar WAV / MID</button>
+            <button class="btn btn-cyan" id="audioDownloadBtn" disabled>Baixar .WAV</button>
+            <button class="btn" id="audioDownloadMidBtn" style="display:none;" disabled>Baixar .MID</button>
           </div>
         </div>
 
@@ -340,7 +341,10 @@
             <button class="tab-btn" data-atab="inst">Instrumentos INST (383)</button>
             <button class="tab-btn" data-atab="cdemo">Spyro Demo XA (3)</button>
           </div>
-          <span class="pill pill-orange" id="audioCountPill">28 faixas</span>
+          <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+            <span class="mono audio-dl-status" id="audioDlStatus" aria-live="polite"></span>
+            <span class="pill pill-orange" id="audioCountPill">28 faixas</span>
+          </div>
         </div>
 
         <div class="search-row" id="audioSubFilters">
