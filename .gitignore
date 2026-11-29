@@ -43,3 +43,6 @@ Thumbs.db
 !web/assets/media/audio/*.xa
 !web/assets/media/video/*.bin
 !web/assets/media/video/*.webm
+!web/assets/models/
+!web/assets/models/crash3_playable.bin
+!web/assets/models/crash3_atlas.png

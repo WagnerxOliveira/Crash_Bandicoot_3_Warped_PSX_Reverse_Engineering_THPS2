@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crash Bandicoot 3: Warped (PS1) — Engenharia Reversa &amp; Skatista THPS2</title>
-  <meta name="description" content="Extração cirúrgica completa do Crash Bandicoot 3: Warped (SCUS-94244), preparação do skatista Crash para Tony Hawk's Pro Skater 2 e radiografia completa da memória do PC vs PlayStation 1." />
+  <title>Crash Bandicoot 3: Warped (PS1) — Jogue Online · Áudio SPU · Engenharia Reversa THPS2</title>
+  <meta name="description" content="Jogue Crash Bandicoot 3 diretamente no navegador (Fase 3D WebGL nativa + Emulador PS1 WebAssembly), ouça e baixe todos os 974 áudios, assista aos 27 vídeos VIDO e explore a engenharia reversa cirúrgica completa para o THPS2." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="web/css/style.css" />
 </head>
 <body>
@@ -12,25 +15,48 @@
     <div class="topbar-inner">
       <a href="#visao-geral" class="brand">
         <span class="brand-dot"></span>
-        <span>CRASH 3 PSX · RE &amp; THPS2</span>
+        <span>CRASH 3 PSX</span>
       </a>
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#visao-geral">Visão Geral</a>
-        <a href="#extracao">Extração 100%</a>
-        <a href="#pipeline">Pipeline 6 Estágios</a>
-        <a href="#skatista-thps2">Skatista 18 Ossos</a>
-        <a href="#memoria-pc">Memória PC vs PS1</a>
-        <a href="#galeria">Galeria Real (12)</a>
+      <nav class="nav-links" id="desktopNavLinks" aria-label="Navegação principal">
+        <a href="#jogar-crash3" class="nav-play-pill">&#9654; Jogar Crash 3</a>
         <a href="#audios-jogo">Áudios (974)</a>
-        <a href="#videos-jogo">Vídeos (27 + 3D)</a>
-        <a href="#auditoria-repo">15/15 Testes &amp; GitHub</a>
+        <a href="#videos-jogo">Vídeos (27+3D)</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#skatista-thps2">Skatista THPS2</a>
+        <a href="#memoria-pc">Memória PC</a>
+        <a href="#extracao">Extração</a>
+        <a href="#auditoria-repo">GitHub &amp; Docs</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary" id="topRepoBtn" href="https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
-        <a class="btn btn-cyan" href="https://github.com/WagnerxOliveira/Tony_Hawk-s_Pro_Skater_2_Mod_PSX" target="_blank" rel="noopener noreferrer">THPS2 Mod PSX</a>
+        <a class="btn btn-primary" href="#jogar-crash3">Jogar Agora</a>
+        <a class="btn btn-cyan" id="topRepoBtn" href="https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
+      <button class="hamburger-btn" id="mobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
     </div>
   </header>
+
+  <nav class="mobile-drawer" id="mobileNavDrawer" aria-label="Menu responsivo">
+    <div class="mobile-drawer-links">
+      <a href="#jogar-crash3">&#9654; Jogar Crash 3 Online</a>
+      <a href="#audios-jogo">Áudios &amp; Downloads (974)</a>
+      <a href="#videos-jogo">Vídeos (27 VIDO + 3D)</a>
+      <a href="#galeria">Galeria Real (12)</a>
+      <a href="#skatista-thps2">Skatista THPS2 (18 Ossos)</a>
+      <a href="#memoria-pc">Memória PC vs PS1</a>
+      <a href="#extracao">Extração ISO/NSF (100%)</a>
+      <a href="#auditoria-repo">Testes 15/15 &amp; GitHub</a>
+    </div>
+    <div class="mobile-drawer-actions">
+      <a class="btn btn-primary" href="https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+      <a class="btn btn-cyan" href="https://github.com/WagnerxOliveira/Tony_Hawk-s_Pro_Skater_2_Mod_PSX" target="_blank" rel="noopener noreferrer">THPS2 Mod PSX</a>
+    </div>
+  </nav>
 
   <main class="container">
     <!-- SECTION 1: HERO & KPIs -->
@@ -39,244 +65,203 @@
         <div class="pill-row">
           <span class="pill pill-orange">SCUS-94244 · MODE2/2352</span>
           <span class="pill pill-green" id="heroTestBadge">15/15 TESTES PASS</span>
-          <span class="pill pill-cyan">WIN32 KERNEL TELEMETRY + TRACEMALLOC</span>
+          <span class="pill pill-purple">WEBGL 3D + PS1 WASM JOGÁVEL</span>
         </div>
-        <h1>Engenharia Reversa Cirúrgica de Crash Bandicoot 3 para o Tony Hawk's Pro Skater 2</h1>
+        <h1>Crash Bandicoot 3: Warped — Jogue Online &amp; Engenharia Reversa Cirúrgica PS1 &rarr; THPS2</h1>
         <p>
-          Extração integral sem exceções de todo o CD-ROM <strong>Crash Bandicoot: Warped (USA)</strong>
-          (91 arquivos ISO, 42 NSFs, 14.778 entries, 1.042 TGEO, 445 WGEO, áudio SPU/XA e demo secreta de Spyro),
-          reconstrução anatômica do <strong>Crash Skatista</strong> (18 ossos, 16 partes soldadas ≤ 138 verts, 145 costuras e .TIM PS1)
-          e radiografia em tempo real de <strong>tudo o que acontece na memória do PC vs hardware PS1</strong>.
+          Jogue diretamente no navegador (<strong>Fase 3D WebGL nativa com modelo e sons originais do PS1</strong> ou
+          <strong>Emulador PlayStation 1 WebAssembly completo</strong>), ouça e baixe todos os <strong>974 áudios</strong>,
+          assista aos <strong>27 streams <code>VIDO</code></strong> e inspecione os <strong>18 ossos + 16 partes soldadas</strong> do skatista Crash para o THPS2.
         </p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#audios-jogo">Tocar Todos os 974 Áudios</a>
-          <a class="btn btn-cyan" href="#videos-jogo">Assistir Vídeos do Jogo (27 + 3D)</a>
-          <a class="btn" href="#memoria-pc">Laboratório de Memória do PC</a>
-          <a class="btn" id="heroRepoBtn" href="https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2" target="_blank" rel="noopener noreferrer">Código + Docs .MD no GitHub</a>
+          <a class="btn btn-primary" href="#jogar-crash3">&#9654; Jogar Crash 3 no Navegador</a>
+          <a class="btn btn-cyan" href="#audios-jogo">Ouvir / Baixar 974 Áudios</a>
+          <a class="btn" href="#videos-jogo">Vídeos (27 + 3D)</a>
+          <a class="btn" id="heroRepoBtn" href="https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2" target="_blank" rel="noopener noreferrer">Código + Docs no GitHub</a>
         </div>
       </div>
       <div class="hero-visual">
         <img src="web/assets/images/04_crash_thps2_tricks_preview.png" alt="Crash executando manobras no rig THPS2" data-lightbox-idx="3" />
         <div class="hero-caption">
-          <span>Render direto do rig THPS2 (6 manobras reais em 1,70 m)</span>
-          <a href="#skatista-thps2">Inspecionar ossos &rarr;</a>
+          <span>Render real da malha e ossos extraídos do Crash 3 (1,70 m THPS2)</span>
+          <a href="#jogar-crash3">Abrir Arena Jogável &rarr;</a>
         </div>
       </div>
     </section>
 
     <div class="kpi-grid" id="kpiGrid"></div>
 
-    <!-- SECTION 2: COMPLETE EXTRACTION X-RAY -->
-    <section id="extracao">
+    <!-- SECTION 2: PLAYABLE CRASH 3 ARENA -->
+    <section id="jogar-crash3">
       <div class="section-header">
         <div>
-          <span class="section-kicker">02 · Extração Integral do Disco (<code>215.902</code> arquivos locais · <code>1.883,18 MB</code>)</span>
-          <h2>Raio-X Completo do que Foi Extraído de <code>Crash Bandicoot - Warped (USA)</code></h2>
-          <p class="section-desc">Todos os 8 subdiretórios reconstruídos em sala limpa — incluindo os 42 bancos <code>.NSF</code> da Naughty Dog e a demo secreta completa de <em>Spyro the Dragon</em> na pasta <code>DRAGON/</code>.</p>
-        </div>
-      </div>
-
-      <div class="dir-grid" id="extractedDirsGrid"></div>
-
-      <div class="grid-2">
-        <div class="panel">
-          <h3><span>Distribuição das 14.778 Entries (.NSF / .NSD)</span><span class="pill pill-orange">2.282 chunks 64 KiB</span></h3>
-          <div class="bar-list" id="nsfChart"></div>
-        </div>
-        <div class="panel">
-          <h3><span>Demo Oculta de Spyro &amp; Áudio Streaming XA</span><span class="pill pill-cyan">DRAGON/</span></h3>
-          <p class="section-desc" style="margin-bottom: 0.75rem;">
-            Extraída integralmente da árvore ISO-9660 do disco: executável PS1 <code>SPYRO.EXE</code> (<code>393.216 B</code>, <code>pc0=0x80057aa0</code>, <code>t_addr=0x80010000</code>),
-            contêiner <code>WAD.WAD</code> com <strong id="wadSlotsCount">12</strong> slots + sub-WADs recursivos e 3 faixas XA-ADPCM estéreo 37.800 Hz em <code>CDEMO.STR</code>:
-          </p>
-          <div id="cdemoList" class="bar-list"></div>
-          <div style="margin-top: 0.9rem;">
-            <img src="web/assets/images/12_audio_spu_xa_waveforms.png" alt="Formas de onda SPU e XA-ADPCM" data-lightbox-idx="11" style="width:100%; border-radius:10px; border:1px solid var(--border); cursor:zoom-in;" />
-          </div>
-        </div>
-      </div>
-
-      <div class="panel" style="margin-top: 1.25rem;">
-        <h3><span>Explorador Pesquisável em Tempo Real dos Dados Extraídos</span><span class="pill" id="explorerCountPill">0 itens</span></h3>
-        <div class="tab-bar" id="explorerTabs">
-          <button class="tab-btn active" data-tab="animations">Animações Cr10G (89)</button>
-          <button class="tab-btn" data-tab="variants">Variantes Crash (35)</button>
-          <button class="tab-btn" data-tab="worlds">Cenários WGEO (34)</button>
-          <button class="tab-btn" data-tab="sfx">SFX Crash WAV (79)</button>
-          <button class="tab-btn" data-tab="iso">Arquivos ISO (91)</button>
-        </div>
-        <div class="search-row">
-          <input type="search" id="explorerSearch" class="input-box" placeholder="Filtrar por EID, nível S0000..., nome de arquivo ou .wav..." />
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead id="explorerThead"></thead>
-            <tbody id="explorerTbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: 6-STAGE TECHNICAL PIPELINE & SOLVED BUGS -->
-    <section id="pipeline">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">03 · Engenharia Reversa Passo a Passo</span>
-          <h2>Pipeline Completo em 6 Estágios &amp; Bugs Críticos Resolvidos</h2>
-          <p class="section-desc">Clique em cada estágio para inspecionar os offsets binários descobertos no <code>SCUS_942.44</code> e as armadilhas corrigidas durante a conversão PS1 &rarr; PC &rarr; THPS2.</p>
-        </div>
-      </div>
-      <div class="stage-pills" id="pipelineButtons"></div>
-      <div class="grid-2">
-        <div class="panel" id="pipelineDetailPanel"></div>
-        <div class="panel">
-          <h3><span>Evidência Visual: Bug <code>COLOR_0</code> &amp; Paletas PSX <code>.TIM</code></span><span class="pill pill-green">Corrigido em T05/T06/T10</span></h3>
-          <img src="web/assets/images/10_psx_tim_and_color0_bug_comparison.png" alt="Comparação visual Bug COLOR_0 vs Correção PS1" data-lightbox-idx="9" style="width:100%; border-radius:10px; border:1px solid var(--border); cursor:zoom-in;" />
-          <p class="section-desc" style="margin-top:0.65rem;">
-            Sem correção, shaders modernos multiplicam o atributo <code>COLOR_0</code> sobre texturas pré-iluminadas e tratam erroneamente o bit <code>STP</code>/índice <code>0</code> da CLUT PS1. Removemos <code>COLOR_0</code> de todos os 1.521 GLBs e validamos round-trip binário <code>.TIM</code> 4bpp e 8bpp.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: THPS2 CRASH SKATER RIG, 18 BONES & 16 PARTS -->
-    <section id="skatista-thps2">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">04 · Skatista Pronto para Tony Hawk's Pro Skater 2</span>
-          <h2>Inspetor Anatômico do Crash (<code>Cr10G</code>: 18 Ossos · 16 Partes Rígidas · 145 Costuras)</h2>
-          <p class="section-desc">Cada parte anatômica foi soldada abaixo do teto de <code>255</code> vértices <code>uint8</code> do PS1 (pico máximo: <strong>138 vértices</strong> na cabeça), com precisão de costura pai-filho de <strong>1,41&times;10<sup>-6</sup> m</strong>.</p>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="search-row" style="margin-bottom: 0.85rem;">
-          <div class="tab-bar" id="scaleTabs" style="margin-bottom: 0;">
-            <button class="tab-btn active" data-scale="apose_170">A-Pose 1,70 m (THPS2)</button>
-            <button class="tab-btn" data-scale="tpose_170">T-Pose 1,70 m</button>
-            <button class="tab-btn" data-scale="orig_115">Canônico 1,15 m</button>
-            <button class="tab-btn" data-scale="thps2_70in">THPS2 PSX (~70 in)</button>
-            <button class="tab-btn" data-scale="blender_zup">Blender Z-Up (px,-pz,py)</button>
-          </div>
-          <span class="pill pill-green">305 vértices únicos · 574 triângulos · 1.722 corners GPU</span>
-        </div>
-
-        <div class="bone-grid" id="boneGrid"></div>
-
-        <div class="grid-2">
-          <div class="panel" style="background: var(--bg-elev);" id="boneDetailBox"></div>
-          <div class="panel" style="background: var(--bg-elev);" id="boneRetargetBox"></div>
-        </div>
-      </div>
-
-      <div class="rig-visual-strip">
-        <figure>
-          <img src="web/assets/images/02_crash_bodyparts_segmentation.png" alt="Segmentação das 16 partes do Crash" data-lightbox-idx="1" />
-          <figcaption>Segmentação matemática em 16 partes via Union-Find + deslocamento de pulo (CJU1V - Cr10V).</figcaption>
-        </figure>
-        <figure>
-          <img src="web/assets/images/03_crash_tpose_and_skeleton.png" alt="T-Pose calibrada e hierarquia de 18 ossos" data-lightbox-idx="2" />
-          <figcaption>A-Pose original vs T-Pose calibrada em &plusmn;X + esqueletos para retargeting.</figcaption>
-        </figure>
-        <figure>
-          <img src="web/assets/images/11_crash_16_rigid_parts_exploded.png" alt="16 partes rígidas explodidas e limite 255 PSX" data-lightbox-idx="10" />
-          <figcaption>Vista explodida das 16 partes soldadas provando folga total sob o teto uint8 &le; 255 do PS1.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- SECTION 5: INTERACTIVE PC MEMORY VS PS1 HARDWARE LAB -->
-    <section id="memoria-pc">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">05 · Telemetria Win32 Kernel (<code>psapi!GetProcessMemoryInfo</code>) + <code>tracemalloc</code></span>
-          <h2>Laboratório Interativo: Tudo o que Acontece na Memória do PC vs PS1</h2>
+          <span class="section-kicker">02 · Jogue Agora em PC, Tablet &amp; Celular (WebGL Nativo 60 FPS + Libretro PCSX-ReARMed WASM)</span>
+          <h2>Arena Jogável: Crash Bandicoot 3 Direto no Navegador</h2>
           <p class="section-desc">
-            Selecione qualquer estágio medido em execução real no Windows 64-bit para acompanhar por onde os bytes trafegam — do <strong>SSD NVMe + Cache NTFS</strong> às páginas virtuais (<strong>Page Faults</strong>), heaps <strong><code>pymalloc</code> vs C-Heap Zero-Copy</strong>, caches <strong>L1d/L2/L3</strong>, <strong>Z-Buffer CPU</strong> e <strong>VRAM PCIe</strong>.
+            Alterne livremente entre a <strong>Fase 3D WebGL Nativa</strong> (carrega na hora em qualquer navegador usando o modelo <code>SVTX</code> de 35 quadros + sons reais <code>ADIO</code>/<code>MIDI</code> extraídos do disco) e o <strong>Emulador PlayStation 1 Real em WebAssembly</strong> para rodar a ISO completa de 1998.
           </p>
         </div>
+        <div class="tab-bar" id="playModeTabs" style="margin-bottom:0;">
+          <button class="tab-btn active" data-pmode="webgl">&#9654; Fase 3D WebGL (1 Clique · Offline)</button>
+          <button class="tab-btn" data-pmode="emu">Emulador PS1 Completo (WASM · ISO / BIN / CHD)</button>
+        </div>
       </div>
 
-      <div class="kpi-grid" id="memKernelSummary" style="margin-top: 0; margin-bottom: 1.25rem;"></div>
-
-      <div class="panel">
-        <h3><span>Seletor de Estágio Instrumentado em Tempo Real</span><span class="pill pill-cyan">Clique para simular camadas</span></h3>
-        <div class="mem-stage-selector" id="memStageButtons"></div>
-
-        <div class="mem-architecture-flow" id="memFlowNodes">
-          <div class="mem-layer-node" id="layer-disk">
-            <div class="mono" style="font-size:0.74rem; color:var(--accent);">1. ARMAZENAMENTO &amp; DMA</div>
-            <strong>SSD NVMe &rarr; NTFS Cache</strong>
-            <p class="dir-desc" style="margin:0.35rem 0 0;">Setores RAW 2.352 B ou JSONs chegam via DMA para o Windows System File Cache.</p>
+      <!-- MODE 1: NATIVE WEBGL 3D PLAYABLE -->
+      <div class="panel play-shell" id="playPanelWebgl">
+        <div class="game-toolbar">
+          <div class="tab-bar" id="gameEraTabs" style="margin-bottom:0;">
+            <button class="tab-btn active" data-era="0">Era 1: Toad Village (Sn0bM)</button>
+            <button class="tab-btn" data-era="1">Era 2: Time Twister (Sn02M)</button>
+            <button class="tab-btn" data-era="2">Era 3: Tomb Time (Sn0iM)</button>
           </div>
-          <div class="mem-layer-node" id="layer-win32">
-            <div class="mono" style="font-size:0.74rem; color:var(--accent-2);">2. KERNEL VIRTUAL (4 KiB)</div>
-            <strong>VirtualAlloc &amp; Page Faults</strong>
-            <p class="dir-desc" style="margin:0.35rem 0 0;">Reserve vs Commit (Private Bytes) e mapeamento físico sob demanda (Working Set).</p>
-          </div>
-          <div class="mem-layer-node" id="layer-pymalloc">
-            <div class="mono" style="font-size:0.74rem; color:#fbbf24;">3A. PYTHON HEAP</div>
-            <strong>pymalloc + PyObject</strong>
-            <p class="dir-desc" style="margin:0.35rem 0 0;">Dicionários EID, árvores AST JSON e bitstreams com contagem de referências.</p>
-          </div>
-          <div class="mem-layer-node" id="layer-cheap">
-            <div class="mono" style="font-size:0.74rem; color:var(--accent-3);">3B. C-HEAP &amp; CPU L1/L2</div>
-            <strong>np.frombuffer Zero-Copy</strong>
-            <p class="dir-desc" style="margin:0.35rem 0 0;">Vetores contíguos f32/f64/u16, atlas RGBA 1 MiB e matrizes 18&times;4&times;4 em cache L1d.</p>
-          </div>
-          <div class="mem-layer-node" id="layer-gpu">
-            <div class="mono" style="font-size:0.74rem; color:var(--accent-4);">4. DESTINO FINAL</div>
-            <strong>Z-Buffer CPU vs VRAM GPU</strong>
-            <p class="dir-desc" style="margin:0.35rem 0 0;">Framebuffer 480&times;520 f64 (2,62 MiB &gt; RAM PS1!) ou upload PCIe VBO+IBO 103,3 KB.</p>
+          <div class="audio-controls">
+            <button class="btn btn-primary" id="gameTopStartBtn">&#9654; Jogar</button>
+            <button class="btn" id="gameRestartBtn">Reiniciar (R)</button>
+            <button class="btn btn-purple" id="gameMusicBtn" aria-pressed="false">Música PS1: Off</button>
+            <button class="btn" id="gameTouchToggleBtn">Touch: Auto</button>
+            <button class="btn btn-cyan" id="gameFsBtn">Tela Cheia</button>
           </div>
         </div>
 
-        <div id="memStageDetail"></div>
+        <div class="game-viewport-wrap" id="gameViewportWrap">
+          <canvas id="crash3GameCanvas" width="960" height="540" aria-label="Viewport 3D WebGL do Crash Bandicoot 3"></canvas>
+
+          <div class="game-hud-bar" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+              <span class="hud-pill">Wumpas: <b id="hudWumpa">0</b></span>
+              <span class="hud-pill">Caixas: <b id="hudCrates">0/0</b></span>
+              <span class="hud-pill">Cristal: <b id="hudCrystal">0/1</b></span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+              <span class="hud-pill">Vidas: <b id="hudLives">4</b></span>
+              <span class="hud-pill">Aku Aku: <b id="hudAku">Sem máscara</b></span>
+              <span class="hud-pill">Tempo: <b id="hudTime">0:00</b></span>
+            </div>
+          </div>
+
+          <div class="game-overlay" id="gameOverlay">
+            <span class="pill pill-orange">MALHA SVTX REAL (35 KEYFRAMES) + SFX ADIO PS1 NATIVOS</span>
+            <h3 id="gameOverlayTitle">Crash Bandicoot 3: Warped — Fase 3D WebGL</h3>
+            <p id="gameOverlayDesc">Quebre as caixas com Giro Tornado, salte sobre TNTs (3-2-1-BOOM), evite as Nitro verdes, colete frutas Wumpa e alcance o Portal Warp do Time Twister.</p>
+            <button class="btn btn-primary" id="gameStartBtn" style="padding:0.7rem 1.4rem; font-size:0.95rem;">&#9654; Iniciar Fase 3D</button>
+          </div>
+
+          <div class="game-touch-layer" id="gameTouchLayer">
+            <div class="touch-joystick" id="gameJoyZone" aria-label="Analógico virtual">
+              <div class="touch-joy-knob" id="gameJoyKnob"></div>
+            </div>
+            <div class="touch-action-btns">
+              <button class="touch-btn touch-btn-spin" id="gameBtnSpin" aria-label="Giro Tornado">GIRAR</button>
+              <button class="touch-btn touch-btn-jump" id="gameBtnJump" aria-label="Pular">PULAR</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-strip">
+          <div class="control-hint-card">
+            <strong>Teclado (PC / Notebook)</strong>
+            <code>WASD</code> ou <code>Setas</code> mover · <code>Espaço</code>/<code>Z</code> pular (duplo) · <code>X</code>/<code>Shift</code> giro · <code>R</code> reiniciar
+          </div>
+          <div class="control-hint-card">
+            <strong>Controle USB / Bluetooth (Gamepad API)</strong>
+            Analógico/D-Pad mover · Botão <code>A / Cruz</code> pular · Botão <code>X / Quadrado</code> girar
+          </div>
+          <div class="control-hint-card">
+            <strong>Celular / Tablet (Multi-Touch)</strong>
+            Joystick virtual à esquerda · Botões grandes <code>GIRAR</code> e <code>PULAR</code> à direita
+          </div>
+        </div>
       </div>
 
-      <div class="grid-2" style="margin-top: 1.25rem;">
-        <div class="panel">
-          <h3><span>Footprints Binários Exatos na Memória (Cr10G vs Hardware PS1)</span></h3>
-          <div class="bar-list" id="memFootprintsChart"></div>
+      <!-- MODE 2: REAL PLAYSTATION 1 EMULATOR (EMULATORJS WASM) -->
+      <div class="panel play-shell" id="playPanelEmu" style="display:none;">
+        <div class="game-toolbar">
+          <div>
+            <span class="pill pill-cyan">LIBRETRO PCSX-REARMED · WEBASSEMBLY PS1</span>
+            <div class="mono" id="emuStatusText" style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">
+              Pronto: escolha sua imagem de disco (.bin/.chd/.zip/.pbp) ou use a ISO detectada localmente.
+            </div>
+          </div>
+          <div class="audio-controls">
+            <button class="btn" id="emuResetBtn" disabled>Reiniciar PS1</button>
+            <button class="btn" id="emuStopBtn" disabled>Encerrar</button>
+            <button class="btn btn-cyan" id="emuFsBtn" disabled>Tela Cheia</button>
+          </div>
         </div>
-        <div class="panel">
-          <h3><span>Comparação Direta: Orçamento Físico PS1 vs PC Medido</span></h3>
-          <div id="ps1VsPcTableBox"></div>
+
+        <div class="emu-banner" id="emuLocalBanner">
+          <div>
+            <strong style="color:#86efac; display:block;">ISO Original Detectada no Servidor Local!</strong>
+            <span class="mono" id="emuLocalText" style="font-size:0.8rem; color:var(--text-muted);"></span>
+          </div>
+          <button class="btn btn-green" id="emuLocalBootBtn">&#9654; Iniciar Crash 3 PS1 (1 Clique)</button>
+        </div>
+
+        <div class="emu-banner emu-banner-purple" id="emuVaultBanner">
+          <div>
+            <strong style="color:#d8b4fe; display:block;">ROM Salva no Cofre Local (IndexedDB do Navegador)</strong>
+            <span class="mono" id="emuVaultText" style="font-size:0.8rem; color:var(--text-muted);"></span>
+          </div>
+          <div class="audio-controls">
+            <button class="btn btn-purple" id="emuVaultBootBtn">&#9654; Jogar do Cofre</button>
+            <button class="btn" id="emuVaultClearBtn">Limpar Cofre</button>
+          </div>
+        </div>
+
+        <div class="emu-setup-grid" id="emuSetupBox">
+          <div class="emu-dropzone" id="emuDropzone">
+            <span class="pill pill-orange">PASSO RÁPIDO · ARRASTE OU SELECIONE A ROM</span>
+            <strong style="font-size:1rem;">Carregar Imagem PS1 (<code>.bin</code>, <code>.chd</code>, <code>.pbp</code>, <code>.zip</code>, <code>.iso</code>)</strong>
+            <p class="dir-desc" style="margin:0;">
+              Seus arquivos rodam <strong>100% localmente na RAM do seu dispositivo</strong> (nada é enviado pela internet). Para <code>Crash Bandicoot - Warped (USA)</code> de pista única, basta selecionar o arquivo <code>.bin</code> (ou ambos <code>.bin</code> + <code>.cue</code>).
+            </p>
+            <div class="audio-controls">
+              <label class="btn btn-primary" style="cursor:pointer;">
+                Escolher ROM / ISO
+                <input type="file" id="emuRomInput" multiple accept=".bin,.chd,.pbp,.iso,.zip,.cue" hidden />
+              </label>
+              <label class="btn" style="cursor:pointer;">
+                BIOS PS1 (Opcional)
+                <input type="file" id="emuBiosInput" accept=".bin,.rom" hidden />
+              </label>
+            </div>
+            <div class="mono" id="emuBiosLabel" style="font-size:0.76rem; color:var(--text-muted);">BIOS: HLE integrada ativa (opcionalmente anexe <code>scph5501.bin</code>)</div>
+            <label class="mono" style="font-size:0.78rem; display:flex; align-items:center; gap:0.45rem; cursor:pointer;">
+              <input type="checkbox" id="emuSaveVaultCheck" />
+              Salvar no Cofre IndexedDB para abrir com 1 clique depois
+            </label>
+          </div>
+
+          <div class="panel" style="background:var(--bg-code); box-shadow:none;">
+            <h3 style="margin-top:0;"><span>Como Jogar o Jogo Completo de 1998</span><span class="pill pill-green">Zero ROMs no Git</span></h3>
+            <p class="dir-desc" style="margin-bottom:0.65rem;">
+              <strong>1. No PC local (1 Clique Automático com Threads WASM):</strong> rode o servidor dedicado incluído no repositório e ele detecta automaticamente o seu <code>Crash Bandicoot - Warped (USA).bin</code> fora do Git:
+            </p>
+            <pre class="code-block" style="margin:0 0 0.75rem;">python Tools/start_play_server.py --port 8765</pre>
+            <p class="dir-desc" style="margin-bottom:0.45rem;">
+              <strong>2. No GitHub Pages / Celular / Tablet:</strong> selecione o arquivo <code>.bin</code>, <code>.chd</code> ou <code>.zip</code> no quadro ao lado. No celular/tablet, o EmulatorJS exibe o DualShock virtual na tela automaticamente.
+            </p>
+            <div class="code-block" style="font-size:0.75rem;">DualShock PS1 Padrão · Teclado: Setas (D-Pad) | Z (Cruz/Pular) | X (Quadrado/Girar) | A (Triângulo/HUD) | Enter (Start)</div>
+          </div>
+        </div>
+
+        <div class="emu-stage-wrap" id="emuStageWrap">
+          <iframe id="psxEmuFrame" allow="autoplay; fullscreen; gamepad; focus-without-user-activation" title="Emulador PlayStation 1 WebAssembly"></iframe>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: 12-IMAGE REAL GAME GALLERY -->
-    <section id="galeria">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">06 · Evidência Visual Renderizada dos Ativos Extraídos</span>
-          <h2>Galeria Completa com 12 Pranchas Reais de Alta Resolução</h2>
-          <p class="section-desc">Clique em qualquer imagem para ampliar em tela cheia (Lightbox) com navegação por teclado (&larr; / &rarr; / Esc).</p>
-        </div>
-        <div class="tab-bar" id="galleryFilters" style="margin-bottom:0;">
-          <button class="tab-btn active" data-cat="all">Todas (12)</button>
-          <button class="tab-btn" data-cat="skater">Skatista &amp; Rig</button>
-          <button class="tab-btn" data-cat="models">Modelos 3D</button>
-          <button class="tab-btn" data-cat="worlds">Cenários WGEO</button>
-          <button class="tab-btn" data-cat="vram">VRAM &amp; Bug TIM</button>
-          <button class="tab-btn" data-cat="audio">Áudio SPU/XA</button>
-        </div>
-      </div>
-      <div class="gallery-grid" id="galleryGrid"></div>
-    </section>
-
-    <!-- SECTION 7: ALL 974 PLAYABLE GAME AUDIOS -->
+    <!-- SECTION 3: ALL 974 PLAYABLE GAME AUDIOS + PER-ROW DOWNLOADS -->
     <section id="audios-jogo">
       <div class="section-header">
         <div>
-          <span class="section-kicker">07 · Central SPU ADPCM + Sintetizador VAB/SEQ + CD-XA Estéreo (974 Itens Reproduzíveis)</span>
-          <h2>Todos os Áudios do Jogo com Reprodução Direta no Navegador</h2>
+          <span class="section-kicker">03 · Central SPU ADPCM + Sintetizador VAB/SEQ + CD-XA Estéreo (974 Itens com Play &amp; Download)</span>
+          <h2>Todos os Áudios do Jogo com Reprodução &amp; Download Direto</h2>
           <p class="section-desc">
-            Decodificador binário PS1 em tempo real via Web Audio API com taxas de amostragem exatas desmontadas de <code>SCUS_942.44</code> e <code>557</code> scripts GOOL e download direto em <strong>todos os 974 áudios</strong> (<code>.WAV</code> PCM 16-bit em cada linha e também <code>.MID</code> nas 28 músicas):
-            <strong>28 músicas interativas</strong> (<code>pBAV</code> .vh + <code>pQES</code> .seq + bancos .vb),
-            <strong>394 efeitos sonoros ADIO</strong> (frequência real SPU por som, filtro dos 79 SFX Crash), <strong>166 vozes SDIO</strong> (<code>22.050 / 21.167 Hz</code>),
-            <strong>383 amostras INST</strong> na frequência natural <code>VAB+SEQ</code> com seletor de semitons e <strong>3 faixas CD-XA 37.800 Hz</strong> da demo de Spyro.
+            Decodificador binário PS1 em tempo real via Web Audio API com taxas exatas desmontadas de <code>SCUS_942.44</code> e <code>557</code> scripts GOOL e download individual em <strong>todos os 974 áudios</strong> (<code>.WAV</code> PCM 16-bit em cada linha e também <code>.MID</code> nas 28 músicas):
+            <strong>28 músicas interativas</strong>, <strong>394 efeitos sonoros ADIO</strong>, <strong>166 vozes SDIO</strong>,
+            <strong>383 amostras INST</strong> e <strong>3 faixas CD-XA 37.800 Hz</strong> da demo de Spyro.
           </p>
         </div>
         <span class="pill pill-cyan" id="audioMemPill">RAM Browser Mídia: 0 B</span>
@@ -367,11 +352,11 @@
       </div>
     </section>
 
-    <!-- SECTION 8: ALL GAME VIDEOS (27 NATIVE VIDO + 6 WARP ROOMS + 3 WEBM REELS) -->
+    <!-- SECTION 4: ALL GAME VIDEOS (27 NATIVE VIDO + 6 WARP ROOMS + 3 WEBM REELS) -->
     <section id="videos-jogo">
       <div class="section-header">
         <div>
-          <span class="section-kicker">08 · Engenharia Reversa MIPS R3000A (<code>S0/WARPSCUS.BIN @ 0x8006ea78</code>) &amp; HTML5 WebM VP8</span>
+          <span class="section-kicker">04 · Engenharia Reversa MIPS R3000A (<code>S0/WARPSCUS.BIN @ 0x8006ea78</code>) &amp; HTML5 WebM VP8</span>
           <h2>Todos os Vídeos Extraídos do Jogo (<code>27 VIDO Nativos</code> + <code>3 Reproduções WebM 3D</code>)</h2>
           <p class="section-desc">
             Auditoria forense do CD-ROM provou <strong>0 vídeos MDEC <code>.STR</code></strong> no disco (<code>CDEMO.STR</code> tem 7.440 setores áudio XA + 15.448 setores de preenchimento).
@@ -430,11 +415,211 @@
       <div class="video-reels-grid" id="webmReelsGrid"></div>
     </section>
 
-    <!-- SECTION 9: 15/15 VERIFICATION AUDIT & COMPLETE GITHUB DIRECTORY -->
+    <!-- SECTION 5: 12-IMAGE REAL GAME GALLERY -->
+    <section id="galeria">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">05 · Evidência Visual Renderizada dos Ativos Extraídos</span>
+          <h2>Galeria Completa com 12 Pranchas Reais de Alta Resolução</h2>
+          <p class="section-desc">Clique em qualquer imagem para ampliar em tela cheia (Lightbox) com navegação por teclado (&larr; / &rarr; / Esc).</p>
+        </div>
+        <div class="tab-bar" id="galleryFilters" style="margin-bottom:0;">
+          <button class="tab-btn active" data-cat="all">Todas (12)</button>
+          <button class="tab-btn" data-cat="skater">Skatista &amp; Rig</button>
+          <button class="tab-btn" data-cat="models">Modelos 3D</button>
+          <button class="tab-btn" data-cat="worlds">Cenários WGEO</button>
+          <button class="tab-btn" data-cat="vram">VRAM &amp; Bug TIM</button>
+          <button class="tab-btn" data-cat="audio">Áudio SPU/XA</button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- SECTION 6: THPS2 CRASH SKATER RIG, 18 BONES & 16 PARTS -->
+    <section id="skatista-thps2">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">06 · Skatista Pronto para Tony Hawk's Pro Skater 2</span>
+          <h2>Inspetor Anatômico do Crash (<code>Cr10G</code>: 18 Ossos · 16 Partes Rígidas · 145 Costuras)</h2>
+          <p class="section-desc">Cada parte anatômica foi soldada abaixo do teto de <code>255</code> vértices <code>uint8</code> do PS1 (pico máximo: <strong>138 vértices</strong> na cabeça), com precisão de costura pai-filho de <strong>1,41&times;10<sup>-6</sup> m</strong>.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="search-row" style="margin-bottom: 0.85rem;">
+          <div class="tab-bar" id="scaleTabs" style="margin-bottom: 0;">
+            <button class="tab-btn active" data-scale="apose_170">A-Pose 1,70 m (THPS2)</button>
+            <button class="tab-btn" data-scale="tpose_170">T-Pose 1,70 m</button>
+            <button class="tab-btn" data-scale="orig_115">Canônico 1,15 m</button>
+            <button class="tab-btn" data-scale="thps2_70in">THPS2 PSX (~70 in)</button>
+            <button class="tab-btn" data-scale="blender_zup">Blender Z-Up (px,-pz,py)</button>
+          </div>
+          <span class="pill pill-green">305 vértices únicos · 574 triângulos · 1.722 corners GPU</span>
+        </div>
+
+        <div class="bone-grid" id="boneGrid"></div>
+
+        <div class="grid-2">
+          <div class="panel" style="background: var(--bg-elev);" id="boneDetailBox"></div>
+          <div class="panel" style="background: var(--bg-elev);" id="boneRetargetBox"></div>
+        </div>
+      </div>
+
+      <div class="rig-visual-strip">
+        <figure>
+          <img src="web/assets/images/02_crash_bodyparts_segmentation.png" alt="Segmentação das 16 partes do Crash" data-lightbox-idx="1" />
+          <figcaption>Segmentação matemática em 16 partes via Union-Find + deslocamento de pulo (CJU1V - Cr10V).</figcaption>
+        </figure>
+        <figure>
+          <img src="web/assets/images/03_crash_tpose_and_skeleton.png" alt="T-Pose calibrada e hierarquia de 18 ossos" data-lightbox-idx="2" />
+          <figcaption>A-Pose original vs T-Pose calibrada em &plusmn;X + esqueletos para retargeting.</figcaption>
+        </figure>
+        <figure>
+          <img src="web/assets/images/11_crash_16_rigid_parts_exploded.png" alt="16 partes rígidas explodidas e limite 255 PSX" data-lightbox-idx="10" />
+          <figcaption>Vista explodida das 16 partes soldadas provando folga total sob o teto uint8 &le; 255 do PS1.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 7: INTERACTIVE PC MEMORY VS PS1 HARDWARE LAB -->
+    <section id="memoria-pc">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">07 · Telemetria Win32 Kernel (<code>psapi!GetProcessMemoryInfo</code>) + <code>tracemalloc</code></span>
+          <h2>Laboratório Interativo: Tudo o que Acontece na Memória do PC vs PS1</h2>
+          <p class="section-desc">
+            Selecione qualquer estágio medido em execução real no Windows 64-bit para acompanhar por onde os bytes trafegam — do <strong>SSD NVMe + Cache NTFS</strong> às páginas virtuais (<strong>Page Faults</strong>), heaps <strong><code>pymalloc</code> vs C-Heap Zero-Copy</strong>, caches <strong>L1d/L2/L3</strong>, <strong>Z-Buffer CPU</strong> e <strong>VRAM PCIe</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="memKernelSummary" style="margin-top: 0; margin-bottom: 1.25rem;"></div>
+
+      <div class="panel">
+        <h3><span>Seletor de Estágio Instrumentado em Tempo Real</span><span class="pill pill-cyan">Clique para simular camadas</span></h3>
+        <div class="mem-stage-selector" id="memStageButtons"></div>
+
+        <div class="mem-architecture-flow" id="memFlowNodes">
+          <div class="mem-layer-node" id="layer-disk">
+            <div class="mono" style="font-size:0.74rem; color:var(--accent);">1. ARMAZENAMENTO &amp; DMA</div>
+            <strong>SSD NVMe &rarr; NTFS Cache</strong>
+            <p class="dir-desc" style="margin:0.35rem 0 0;">Setores RAW 2.352 B ou JSONs chegam via DMA para o Windows System File Cache.</p>
+          </div>
+          <div class="mem-layer-node" id="layer-win32">
+            <div class="mono" style="font-size:0.74rem; color:var(--accent-2);">2. KERNEL VIRTUAL (4 KiB)</div>
+            <strong>VirtualAlloc &amp; Page Faults</strong>
+            <p class="dir-desc" style="margin:0.35rem 0 0;">Reserve vs Commit (Private Bytes) e mapeamento físico sob demanda (Working Set).</p>
+          </div>
+          <div class="mem-layer-node" id="layer-pymalloc">
+            <div class="mono" style="font-size:0.74rem; color:#fbbf24;">3A. PYTHON HEAP</div>
+            <strong>pymalloc + PyObject</strong>
+            <p class="dir-desc" style="margin:0.35rem 0 0;">Dicionários EID, árvores AST JSON e bitstreams com contagem de referências.</p>
+          </div>
+          <div class="mem-layer-node" id="layer-cheap">
+            <div class="mono" style="font-size:0.74rem; color:var(--accent-3);">3B. C-HEAP &amp; CPU L1/L2</div>
+            <strong>np.frombuffer Zero-Copy</strong>
+            <p class="dir-desc" style="margin:0.35rem 0 0;">Vetores contíguos f32/f64/u16, atlas RGBA 1 MiB e matrizes 18&times;4&times;4 em cache L1d.</p>
+          </div>
+          <div class="mem-layer-node" id="layer-gpu">
+            <div class="mono" style="font-size:0.74rem; color:var(--accent-4);">4. DESTINO FINAL</div>
+            <strong>Z-Buffer CPU vs VRAM GPU</strong>
+            <p class="dir-desc" style="margin:0.35rem 0 0;">Framebuffer 480&times;520 f64 (2,62 MiB &gt; RAM PS1!) ou upload PCIe VBO+IBO 103,3 KB.</p>
+          </div>
+        </div>
+
+        <div id="memStageDetail"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        <div class="panel">
+          <h3><span>Footprints Binários Exatos na Memória (Cr10G vs Hardware PS1)</span></h3>
+          <div class="bar-list" id="memFootprintsChart"></div>
+        </div>
+        <div class="panel">
+          <h3><span>Comparação Direta: Orçamento Físico PS1 vs PC Medido</span></h3>
+          <div id="ps1VsPcTableBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: COMPLETE EXTRACTION X-RAY -->
+    <section id="extracao">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">08 · Extração Integral do Disco (<code>215.902</code> arquivos locais · <code>1.883,18 MB</code>)</span>
+          <h2>Raio-X Completo do que Foi Extraído de <code>Crash Bandicoot - Warped (USA)</code></h2>
+          <p class="section-desc">Todos os 8 subdiretórios reconstruídos em sala limpa — incluindo os 42 bancos <code>.NSF</code> da Naughty Dog e a demo secreta completa de <em>Spyro the Dragon</em> na pasta <code>DRAGON/</code>.</p>
+        </div>
+      </div>
+
+      <div class="dir-grid" id="extractedDirsGrid"></div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3><span>Distribuição das 14.778 Entries (.NSF / .NSD)</span><span class="pill pill-orange">2.282 chunks 64 KiB</span></h3>
+          <div class="bar-list" id="nsfChart"></div>
+        </div>
+        <div class="panel">
+          <h3><span>Demo Oculta de Spyro &amp; Áudio Streaming XA</span><span class="pill pill-cyan">DRAGON/</span></h3>
+          <p class="section-desc" style="margin-bottom: 0.75rem;">
+            Extraída integralmente da árvore ISO-9660 do disco: executável PS1 <code>SPYRO.EXE</code> (<code>393.216 B</code>, <code>pc0=0x80057aa0</code>, <code>t_addr=0x80010000</code>),
+            contêiner <code>WAD.WAD</code> com <strong id="wadSlotsCount">12</strong> slots + sub-WADs recursivos e 3 faixas XA-ADPCM estéreo 37.800 Hz em <code>CDEMO.STR</code>:
+          </p>
+          <div id="cdemoList" class="bar-list"></div>
+          <div style="margin-top: 0.9rem;">
+            <img src="web/assets/images/12_audio_spu_xa_waveforms.png" alt="Formas de onda SPU e XA-ADPCM" data-lightbox-idx="11" style="width:100%; border-radius:10px; border:1px solid var(--border); cursor:zoom-in;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 1.25rem;">
+        <h3><span>Explorador Pesquisável em Tempo Real dos Dados Extraídos</span><span class="pill" id="explorerCountPill">0 itens</span></h3>
+        <div class="tab-bar" id="explorerTabs">
+          <button class="tab-btn active" data-tab="animations">Animações Cr10G (89)</button>
+          <button class="tab-btn" data-tab="variants">Variantes Crash (35)</button>
+          <button class="tab-btn" data-tab="worlds">Cenários WGEO (34)</button>
+          <button class="tab-btn" data-tab="sfx">SFX Crash WAV (79)</button>
+          <button class="tab-btn" data-tab="iso">Arquivos ISO (91)</button>
+        </div>
+        <div class="search-row">
+          <input type="search" id="explorerSearch" class="input-box" placeholder="Filtrar por EID, nível S0000..., nome de arquivo ou .wav..." />
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead id="explorerThead"></thead>
+            <tbody id="explorerTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: 6-STAGE TECHNICAL PIPELINE & SOLVED BUGS -->
+    <section id="pipeline">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">09 · Engenharia Reversa Passo a Passo</span>
+          <h2>Pipeline Completo em 6 Estágios &amp; Bugs Críticos Resolvidos</h2>
+          <p class="section-desc">Clique em cada estágio para inspecionar os offsets binários descobertos no <code>SCUS_942.44</code> e as armadilhas corrigidas durante a conversão PS1 &rarr; PC &rarr; THPS2.</p>
+        </div>
+      </div>
+      <div class="stage-pills" id="pipelineButtons"></div>
+      <div class="grid-2">
+        <div class="panel" id="pipelineDetailPanel"></div>
+        <div class="panel">
+          <h3><span>Evidência Visual: Bug <code>COLOR_0</code> &amp; Paletas PSX <code>.TIM</code></span><span class="pill pill-green">Corrigido em T05/T06/T10</span></h3>
+          <img src="web/assets/images/10_psx_tim_and_color0_bug_comparison.png" alt="Comparação visual Bug COLOR_0 vs Correção PS1" data-lightbox-idx="9" style="width:100%; border-radius:10px; border:1px solid var(--border); cursor:zoom-in;" />
+          <p class="section-desc" style="margin-top:0.65rem;">
+            Sem correção, shaders modernos multiplicam o atributo <code>COLOR_0</code> sobre texturas pré-iluminadas e tratam erroneamente o bit <code>STP</code>/índice <code>0</code> da CLUT PS1. Removemos <code>COLOR_0</code> de todos os 1.521 GLBs e validamos round-trip binário <code>.TIM</code> 4bpp e 8bpp.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: 15/15 VERIFICATION AUDIT & COMPLETE GITHUB DIRECTORY -->
     <section id="auditoria-repo">
       <div class="section-header">
         <div>
-          <span class="section-kicker">09 · Garantia de Qualidade &amp; Documentação GitHub</span>
+          <span class="section-kicker">10 · Garantia de Qualidade &amp; Documentação GitHub</span>
           <h2>Suíte de 15 Testes (<code>15/15 PASS</code>) &amp; Guia de Finalidade dos Arquivos</h2>
           <p class="section-desc">Todos os testes abaixo rodaram fora do diretório raiz (<code>executed_from_external_cwd: true</code>) validando 215.902 arquivos sem erros. Cada documento <code>.md</code>, relatório e ferramenta <code>.py</code> está acessível diretamente no GitHub.</p>
         </div>
@@ -464,7 +649,7 @@
 
   <footer>
     <p>
-      <strong>Crash Bandicoot 3: Warped (PS1) — Engenharia Reversa &amp; Integração THPS2</strong> ·
+      <strong>Crash Bandicoot 3: Warped (PS1) — Jogue Online · Engenharia Reversa &amp; Integração THPS2</strong> ·
       <a href="https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2" target="_blank" rel="noopener noreferrer">GitHub do Projeto</a> ·
       <a href="https://github.com/WagnerxOliveira/Tony_Hawk-s_Pro_Skater_2_Mod_PSX" target="_blank" rel="noopener noreferrer">Repositório Destino THPS2 Mod PSX</a> ·
       <a href="https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2/blob/main/Docs/09_GUIA_USO_REPRODUCIBILIDADE_E_LEGALIDADE.md" target="_blank" rel="noopener noreferrer">Escopo Legal (MIT / Sem ROMs Comerciais)</a>
@@ -492,6 +677,8 @@
   <script src="web/js/data.js"></script>
   <script src="web/js/media_data.js"></script>
   <script src="web/js/psx_media_engine.js"></script>
+  <script src="web/js/crash3_webgl_game.js"></script>
+  <script src="web/js/psx_emulator_bridge.js"></script>
   <script src="web/js/app.js"></script>
 </body>
 </html>

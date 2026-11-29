@@ -8,6 +8,8 @@
   const fetchCache = new Map();
   const vabRawCache = new Map();
   const bankPcmCache = new Map();
+  const sfxBufferCache = new Map();
+  let adioByNameMap = null;
 
   // AudioContext + analyser + memory accounting
   let audioCtx = null;
@@ -727,6 +729,54 @@
     return { notes: songMeta.notes, duration: playbackState.duration, pcmBytes: activeDecodedPcmBytes };
   }
 
+  // ---------------- Polyphonic Non-Interrupting Game SFX + BGM Helpers ----------------
+  async function playAdioSfxByName(ename, volume = 0.72) {
+    const M = window.CRASH3_MEDIA;
+    if (!M || !M.audio) return null;
+    if (!adioByNameMap) {
+      adioByNameMap = new Map(M.audio.adio.map((x) => [x.ename, x]));
+    }
+    const item = adioByNameMap.get(ename);
+    if (!item) return null;
+
+    const ctx = ensureAudioCtx();
+    let entry = sfxBufferCache.get(ename);
+    if (!entry) {
+      const bank = await fetchBankBytes(M.audio.banks.adio);
+      const dec = decodeSpuAdpcm(bank.subarray(item.off, item.off + item.len), false);
+      const buf = ctx.createBuffer(1, Math.max(1, dec.pcm.length), 44100);
+      if (dec.pcm.length > 0) buf.copyToChannel(dec.pcm, 0);
+      entry = { buf, sr: item.sr };
+      sfxBufferCache.set(ename, entry);
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = entry.buf;
+    src.playbackRate.value = Math.max(0.05, Math.min(4.0, (entry.sr || 9991) / 44100.0));
+    const gNode = ctx.createGain();
+    gNode.gain.value = Math.max(0, Math.min(1.5, volume));
+    src.connect(gNode);
+    gNode.connect(masterGain);
+    src.start(0);
+    return { ename, sr: entry.sr };
+  }
+
+  async function startBackgroundMidiByEname(ename) {
+    const M = window.CRASH3_MEDIA;
+    if (!M || !M.audio) return null;
+    const song = M.audio.midi_songs.find((s) => s.ename === ename);
+    if (!song) return null;
+    playbackState.loop = true;
+    return playMidiSong(song, M.audio.banks, null);
+  }
+
+  function stopBackgroundMidi() {
+    if (playbackState.kind === "midi") {
+      playbackState.loop = false;
+      stopPlayback(true);
+    }
+  }
+
   function togglePause() {
     if (!playbackState.playing && !playbackState.paused) return false;
     if (playbackState.playing) {
@@ -1152,6 +1202,9 @@
     playSpuVag,
     playXaTrack,
     playMidiSong,
+    playAdioSfxByName,
+    startBackgroundMidiByEname,
+    stopBackgroundMidi,
     togglePause,
     stopPlayback,
     seekTo,

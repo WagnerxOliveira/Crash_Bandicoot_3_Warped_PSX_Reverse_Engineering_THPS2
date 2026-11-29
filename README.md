@@ -26,7 +26,20 @@
   <img src="web/assets/images/10_psx_tim_and_color0_bug_comparison.png" width="49%" alt="Comparação visual de correção do bug COLOR_0 e paletas TIM" />
 </p>
 
-> Veja todas as **12 pranchas em alta resolução**, além do inspetor interativo dos 18 ossos e o simulador de memória do PC na [**Página Web Showcase**](https://wagnerxoliveira.github.io/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2/).
+> Veja todas as **12 pranchas em alta resolução**, além da **Arena Jogável 3D no Navegador** (Fase WebGL nativa + Emulador PS1 WASM), dos **974 áudios**, **30 vídeos**, inspetor dos 18 ossos e simulador de memória do PC na [**Página Web Showcase**](https://wagnerxoliveira.github.io/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2/).
+
+---
+
+## Jogue *Crash Bandicoot 3* Direto no Navegador (`#jogar-crash3`)
+
+A nova interface web responsiva (**Desktop, Tablet e Mobile**, `v2.0.0`) traz duas formas complementares de jogar diretamente no navegador:
+
+1. **Modo 1 — Fase 3D WebGL 1.0 Nativa (Play Instantâneo Offline / GitHub Pages):**
+   - Motor próprio em JavaScript puro + WebGL 1.0 ([`web/js/crash3_webgl_game.js`](web/js/crash3_webgl_game.js)) alimentado pelo ativo binário compacto `CR3M` extraído das malhas originais `SVTX` do Crash (`web/assets/models/crash3_playable.bin`, **`372.008` B** / **`363,3 KiB`** com `35` keyframes de `Cr10V`/`CrR0V`/`CrS1V`/`CJU1V` e `web/assets/models/crash3_atlas.png`, **`88.784` B** / **`86,7 KiB`**).
+   - **3 Eras jogáveis**, caixas Wumpa, TNT (`3-2-1-BOOM`), Nitro, Máscara Aku Aku, Cristal Roxo e Portal Time Twister, com **SFX `ADIO` reais + trilhas `VAB/SEQ` do PS1** e controles por **Teclado**, **Gamepad API** e **Joystick/Botões Multi-Touch** automáticos em celulares e tablets.
+2. **Modo 2 — Emulador PlayStation 1 Completo (`EmulatorJS pcsx_rearmed` WASM):**
+   - Carrega o disco original do próprio usuário em um `iframe` isolado ([`web/emulator.html`](web/emulator.html)) gerenciado por [`web/js/psx_emulator_bridge.js`](web/js/psx_emulator_bridge.js) com cofre local em **IndexedDB** (`crash3_psx_rom_vault`) ou autodetecção via servidor local:
+   - Execute `python Tools/start_play_server.py --port 8765` para servir a página com **`COOP: same-origin` + `COEP: credentialless`** (`SharedArrayBuffer`), suporte a HTTP **`Range 206`** e endpoint somente leitura `/local-rom/status` que detecta automaticamente a imagem `.bin`/`.chd`/`.iso`/`.pbp`/`.zip` do seu disco sem copiar ROMs nem BIOS comerciais para o Git.
 
 ---
 
@@ -75,9 +88,9 @@ Leia a análise completa com tabelas de todos os 9 estágios medidos em [**`Docs
 | Diretório / Arquivo | Finalidade |
 | :--- | :--- |
 | [**`Docs/`**](Docs/00_INDICE_E_FINALIDADE_DOS_ARQUIVOS.md) | Série técnica completa (`00_` a `09_`) documentando disco ISO, formato NSD/NSF, VRAM/TIM, TGEO/WGEO, áudio SPU/XA/Spyro, rig THPS2, memória do PC, auditoria de bugs/testes e reprodutibilidade. |
-| [**`Tools/`**](Tools/) | Todos os `10` scripts Python portáveis e reproduzíveis responsáveis pela extração, rigging THPS2, Blender Z-up, telemetria Win32, auditoria `15/15 PASS` e geração dos bancos multimídia web. |
+| [**`Tools/`**](Tools/) | Scripts Python portáveis e reproduzíveis para extração ISO/NSF, rigging THPS2, Blender Z-up, telemetria Win32, auditoria `15/15 PASS`, bancos multimídia web, empacotamento `CR3M` jogável (`build_playable_crash3_asset.py`) e servidor local com COOP/COEP + `Range` (`start_play_server.py`). |
 | [**`Specs_And_Reports/`**](Specs_And_Reports/) | Todos os `17` relatórios técnicos (`.txt`, `.md`, `.json`) contendo hierarquia dos 18 ossos, retargeting THPS2/THUG/Mixamo/Unity/Unreal, `145` costuras, `.gitignore` recomendado e telemetria real Win32. |
-| [**`web/`**](web/) + [**`index.html`**](index.html) | Aplicação Web showcase (HTML/CSS/JS puro) no GitHub Pages com visualizador 3D/memória, **`974` áudios reproduzíveis** (`VAB/SEQ`, `ADIO`, `SDIO`, `INST`, `CD-XA`), **`27` streams `VIDO` decodificados via `WARPSCUS.BIN`** + `3` vídeos `.webm` e `12` pranchas PNG. |
+| [**`web/`**](web/) + [**`index.html`**](index.html) | Aplicação Web showcase responsiva (**Desktop, Tablet e Mobile**, HTML/CSS/JS + WebGL 1.0) no GitHub Pages com **Arena Jogável** (Fase 3D WebGL + ponte `EmulatorJS pcsx_rearmed`), **`974` áudios reproduzíveis com download `.WAV`/`.MID`**, **`27` streams `VIDO` + `3` `.webm`**, inspetor 18 ossos, laboratório de memória e `12` pranchas PNG. |
 
 > Consulte [`Docs/00_INDICE_E_FINALIDADE_DOS_ARQUIVOS.md`](Docs/00_INDICE_E_FINALIDADE_DOS_ARQUIVOS.md) para ver a lista individual de cada arquivo `.py`, `.md`, `.txt`, `.json` e `.png` e sua respectiva finalidade.
 

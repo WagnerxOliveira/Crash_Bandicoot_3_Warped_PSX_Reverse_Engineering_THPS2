@@ -1279,6 +1279,164 @@
     selectStream(0);
   }
 
+  // 10. Responsive Header Drawer, Scroll-Spy & Playable Crash 3 Arena
+  function initResponsiveChrome() {
+    const menuBtn = document.getElementById("mobileMenuBtn");
+    const drawer = document.getElementById("mobileNavDrawer");
+    if (menuBtn && drawer) {
+      const toggleDrawer = (forceClose = false) => {
+        const nextOpen = forceClose ? false : !drawer.classList.contains("open");
+        drawer.classList.toggle("open", nextOpen);
+        menuBtn.setAttribute("aria-expanded", String(nextOpen));
+      };
+      menuBtn.addEventListener("click", () => toggleDrawer(false));
+      drawer.addEventListener("click", (e) => {
+        if (e.target.closest("a")) toggleDrawer(true);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("open")) toggleDrawer(true);
+      });
+    }
+
+    const navLinks = Array.from(document.querySelectorAll("#desktopNavLinks a[href^='#']"));
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+    if ("IntersectionObserver" in window && sections.length) {
+      const obs = new IntersectionObserver((entries) => {
+        for (const ent of entries) {
+          if (ent.isIntersecting) {
+            const id = `#${ent.target.id}`;
+            navLinks.forEach((a) => a.classList.toggle("active-link", a.getAttribute("href") === id));
+          }
+        }
+      }, { rootMargin: "-25% 0px -65% 0px" });
+      sections.forEach((s) => obs.observe(s));
+    }
+  }
+
+  function initPlayArena() {
+    const modeTabs = document.getElementById("playModeTabs");
+    const panelWebgl = document.getElementById("playPanelWebgl");
+    const panelEmu = document.getElementById("playPanelEmu");
+    if (!modeTabs || !panelWebgl || !panelEmu) return;
+
+    const G = window.Crash3WebGLGame;
+    const Emu = window.PSXEmulatorBridge;
+
+    if (G) {
+      G.mount({
+        canvas: document.getElementById("crash3GameCanvas"),
+        overlay: document.getElementById("gameOverlay"),
+        overlayTitle: document.getElementById("gameOverlayTitle"),
+        overlayDesc: document.getElementById("gameOverlayDesc"),
+        startBtn: document.getElementById("gameStartBtn"),
+        hudWumpa: document.getElementById("hudWumpa"),
+        hudCrates: document.getElementById("hudCrates"),
+        hudCrystal: document.getElementById("hudCrystal"),
+        hudLives: document.getElementById("hudLives"),
+        hudAku: document.getElementById("hudAku"),
+        hudTime: document.getElementById("hudTime"),
+        joyZone: document.getElementById("gameJoyZone"),
+        joyKnob: document.getElementById("gameJoyKnob"),
+        touchJump: document.getElementById("gameBtnJump"),
+        touchSpin: document.getElementById("gameBtnSpin"),
+      });
+
+      const startHandler = () => G.start();
+      document.getElementById("gameStartBtn")?.addEventListener("click", startHandler);
+      document.getElementById("gameTopStartBtn")?.addEventListener("click", startHandler);
+      document.getElementById("gameRestartBtn")?.addEventListener("click", () => G.restart());
+
+      const eraTabs = document.getElementById("gameEraTabs");
+      if (eraTabs) {
+        eraTabs.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-era]");
+          if (!b) return;
+          eraTabs.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          G.setEra(Number(b.dataset.era));
+        });
+      }
+
+      const musicBtn = document.getElementById("gameMusicBtn");
+      if (musicBtn) {
+        musicBtn.addEventListener("click", () => {
+          const on = G.toggleMusic();
+          musicBtn.textContent = `Música PS1: ${on ? "On" : "Off"}`;
+          musicBtn.classList.toggle("btn-primary", on);
+          musicBtn.setAttribute("aria-pressed", String(on));
+        });
+      }
+
+      const touchLayer = document.getElementById("gameTouchLayer");
+      const touchToggle = document.getElementById("gameTouchToggleBtn");
+      let touchMode = "auto"; // auto | on | off
+      if (touchLayer && touchToggle) {
+        touchToggle.addEventListener("click", () => {
+          touchMode = touchMode === "auto" ? "on" : (touchMode === "on" ? "off" : "auto");
+          touchLayer.classList.toggle("force-on", touchMode === "on");
+          touchLayer.classList.toggle("force-off", touchMode === "off");
+          touchToggle.textContent = touchMode === "auto" ? "Touch: Auto" : (touchMode === "on" ? "Touch: On" : "Touch: Off");
+        });
+      }
+
+      const fsBtn = document.getElementById("gameFsBtn");
+      const vpWrap = document.getElementById("gameViewportWrap");
+      if (fsBtn && vpWrap) {
+        fsBtn.addEventListener("click", () => {
+          if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+          } else if (vpWrap.requestFullscreen) {
+            vpWrap.requestFullscreen().catch(() => {});
+          }
+        });
+      }
+    }
+
+    if (Emu) {
+      Emu.mount({
+        iframe: document.getElementById("psxEmuFrame"),
+        stageWrap: document.getElementById("emuStageWrap"),
+        setupBox: document.getElementById("emuSetupBox"),
+        status: document.getElementById("emuStatusText"),
+        localBanner: document.getElementById("emuLocalBanner"),
+        localText: document.getElementById("emuLocalText"),
+        localBtn: document.getElementById("emuLocalBootBtn"),
+        vaultBanner: document.getElementById("emuVaultBanner"),
+        vaultText: document.getElementById("emuVaultText"),
+        vaultPlayBtn: document.getElementById("emuVaultBootBtn"),
+        vaultClearBtn: document.getElementById("emuVaultClearBtn"),
+        dropzone: document.getElementById("emuDropzone"),
+        romInput: document.getElementById("emuRomInput"),
+        biosInput: document.getElementById("emuBiosInput"),
+        biosLabel: document.getElementById("emuBiosLabel"),
+        saveVaultCheck: document.getElementById("emuSaveVaultCheck"),
+        resetBtn: document.getElementById("emuResetBtn"),
+        stopBtn: document.getElementById("emuStopBtn"),
+        fsBtn: document.getElementById("emuFsBtn"),
+      });
+    }
+
+    modeTabs.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pmode]");
+      if (!b) return;
+      modeTabs.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      const mode = b.dataset.pmode;
+      panelWebgl.style.display = mode === "webgl" ? "block" : "none";
+      panelEmu.style.display = mode === "emu" ? "block" : "none";
+      if (mode === "emu" && G) {
+        G.pause();
+        if (window.PSXMediaEngine) window.PSXMediaEngine.stopBackgroundMidi();
+      } else if (mode === "webgl" && G && G.getStats().status === "playing") {
+        G.resume();
+      }
+    });
+  }
+
+  initResponsiveChrome();
+  initPlayArena();
   renderKPIs();
   renderExtractionSection();
   renderPipelineSection();

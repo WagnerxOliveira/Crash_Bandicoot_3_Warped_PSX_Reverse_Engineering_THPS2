@@ -40,6 +40,9 @@ python Tools/generate_web_gallery_and_telemetry.py
 
 # 8. Geração dos bancos web de áudio (974 faixas), VIDO (27) e vídeos WebM (3) + web/js/media_data.js
 python Tools/build_web_audio_video_banks.py
+
+# 9. Empacotamento do ativo 3D morph jogável CR3M (35 keyframes SVTX -> 363,3 KiB) + atlas PNG (86,7 KiB)
+python Tools/build_playable_crash3_asset.py
 ```
 
 ### 2.1 Importação Automática no Blender (3.x / 4.x)
@@ -65,13 +68,22 @@ O script converte explicitamente as coordenadas `Y-up` (`glTF`/`PS1`) para **`Z-
 
 ---
 
-## 4. Abrindo a Página Web Showcase Localmente
+## 4. Abrindo e Jogando na Página Web Showcase Localmente
 
-A página estática funciona diretamente em **GitHub Pages** ou via servidor HTTP local:
+A interface estática funciona diretamente no **GitHub Pages** (incluindo o **Modo 1: Fase 3D WebGL 1.0 nativa**, `974` áudios e `30` vídeos em **Desktop, Tablet e Mobile**) ou localmente.
+
+Para habilitar também **SharedArrayBuffer (`threads`)** e **autodetecção da sua ISO/ROM local** no **Modo 2 (Emulador PS1 `EmulatorJS pcsx_rearmed`)**, inicie o servidor dedicado incluído em [`Tools/start_play_server.py`](../Tools/start_play_server.py):
 
 ```powershell
-python -m http.server 8765 --bind 127.0.0.1
+python Tools/start_play_server.py --port 8765
 # Abra no navegador: http://127.0.0.1:8765/index.html
+```
+
+Esse servidor ativa os cabeçalhos **`Cross-Origin-Opener-Policy: same-origin`**, **`Cross-Origin-Embedder-Policy: credentialless`**, suporte a **`HTTP 206 Partial Content` (`Range`)** e expõe em modo somente leitura os endpoints locais `/local-rom/status` e `/local-rom/<arquivo>` apontando para a pasta pai do repositório (customizável via `--rom-dir`). Se abrir via GitHub Pages ou servidor estático comum, basta arrastar sua própria cópia (`.bin`/`.chd`/`.pbp`/`.iso`/`.zip`/`.cue` + BIOS opcional) para a zona do emulador — os dados ficam armazenados somente no **IndexedDB** (`crash3_psx_rom_vault`) do seu navegador.
+
+```powershell
+# Alternativa estática simples (sem autodetecção /local-rom/status nem cabeçalhos COOP/COEP):
+python -m http.server 8765 --bind 127.0.0.1
 ```
 
 ---
@@ -79,5 +91,5 @@ python -m http.server 8765 --bind 127.0.0.1
 ## 5. Aviso Legal e Política de Código Aberto
 
 - **Código e Documentação (Licença MIT):** Todos os scripts Python de análise/extração em [`Tools/`](../Tools/), a interface web em [`web/`](../web/) e toda a documentação em [`Docs/`](./) estão sob licença **MIT** ([`LICENSE`](../LICENSE)).
-- **Ativos Comerciais Protegidos por Direitos Autorais:** Este repositório público **NÃO distribui** a ISO/ROM original (`Crash Bandicoot - Warped (USA).bin`/`.cue`), arquivos `.NSF`/`.NSD`, executáveis `.EXE` originais, malhas `GLB/OBJ` nem o dump completo dos `215.902` arquivos brutos. Para demonstração interativa na Web (GitHub Pages), estão incluídas apenas capturas documentais (`web/assets/images/`), documentação técnica e bancos compactos reempacotados em `web/assets/media/` (`< 8,2 MB`/arquivo).
+- **Ativos Comerciais Protegidos por Direitos Autorais:** Este repositório público **NÃO distribui** a ISO/ROM original (`Crash Bandicoot - Warped (USA).bin`/`.cue`), arquivos de **BIOS** de PlayStation 1, contêineres `.NSF`/`.NSD`, executáveis `.EXE` originais, malhas `GLB/OBJ` brutas nem o dump completo dos `215.902` arquivos extraídos. Para demonstração interativa na Web (GitHub Pages), estão incluídas apenas capturas documentais (`web/assets/images/`), documentação técnica, o ativo compacto de demonstração WebGL `web/assets/models/crash3_playable.bin` (`363,3 KiB`) + `crash3_atlas.png` (`86,7 KiB`) e bancos compactos reempacotados em `web/assets/media/` (`< 8,2 MB`/arquivo). No **Modo 2 (Emulador PS1)**, cada usuário fornece sua própria imagem/BIOS local no navegador ou via `start_play_server.py` em loopback (`127.0.0.1`).
 - *Crash Bandicoot* é marca registrada de seus respectivos detentores; *Tony Hawk's Pro Skater 2* é propriedade de seus respectivos detentores. Este projeto tem finalidade estritamente educacional, de pesquisa técnica em formatos históricos do PS1 e preservação/modding pessoal.
