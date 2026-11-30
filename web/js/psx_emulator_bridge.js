@@ -473,6 +473,7 @@
     if (keepSetupVisible) {
       if (els.localBanner && localInfo && localInfo.available) els.localBanner.style.display = "flex";
       refreshVaultBanner();
+      refreshRemoteBanner();
       setStatus("PlayStation 1 encerrado com segurança. Memória e áudio liberados.", "info");
     }
   }
@@ -503,6 +504,7 @@
     if (els.setupBox) els.setupBox.style.display = "none";
     if (els.localBanner) els.localBanner.style.display = "none";
     if (els.vaultBanner) els.vaultBanner.style.display = "none";
+    if (els.remoteBanner) els.remoteBanner.style.display = "none";
     if (els.stageWrap) els.stageWrap.style.display = "block";
     root.__PSX_EMULATOR_ACTIVE = true;
     if (document.body) document.body.classList.add("psx-running");
@@ -628,6 +630,7 @@
     if (els.setupBox) els.setupBox.style.display = "none";
     if (els.localBanner) els.localBanner.style.display = "none";
     if (els.vaultBanner) els.vaultBanner.style.display = "none";
+    if (els.remoteBanner) els.remoteBanner.style.display = "none";
     if (els.stageWrap) els.stageWrap.style.display = "block";
     setStatus("Carregando disco real do servidor local...", "info");
 
@@ -746,6 +749,40 @@
     }
   }
 
+  function buildShareableRemoteLink(romUrl, biosUrl = "") {
+    const cleanRom = String(romUrl || "").trim();
+    if (!cleanRom) return "";
+    const base = `${root.location.origin}${root.location.pathname}`;
+    const q = new URLSearchParams();
+    q.set("romUrl", cleanRom);
+    if (biosUrl && String(biosUrl).trim()) q.set("biosUrl", String(biosUrl).trim());
+    return `${base}?${q.toString()}#jogar-crash3`;
+  }
+
+  function refreshRemoteBanner() {
+    if (!els.remoteBanner) return;
+    if (nostalInstance || isBooting) {
+      els.remoteBanner.style.display = "none";
+      return;
+    }
+    const romUrl = String(els.remoteRomInput?.value || "").trim();
+    if (!romUrl) {
+      els.remoteBanner.style.display = "none";
+      return;
+    }
+    try {
+      const u = new URL(romUrl, root.location.href);
+      const fname = decodeURIComponent(u.pathname.split("/").pop() || "Crash3_Warped_USA.chd");
+      els.remoteBanner.style.display = "flex";
+      if (els.remoteBannerText) {
+        const cacheHint = els.saveVaultCheck?.checked ? " · Salva no Cofre OPFS na 1ª vez" : "";
+        els.remoteBannerText.textContent = `${fname} · Origem: ${u.host}${cacheHint}`;
+      }
+    } catch (_) {
+      els.remoteBanner.style.display = "none";
+    }
+  }
+
   async function bootFromRemoteUrl(romUrl, biosUrl = "") {
     const cleanRom = String(romUrl || "").trim();
     if (!cleanRom) {
@@ -757,26 +794,64 @@
     if (els.setupBox) els.setupBox.style.display = "none";
     if (els.localBanner) els.localBanner.style.display = "none";
     if (els.vaultBanner) els.vaultBanner.style.display = "none";
+    if (els.remoteBanner) els.remoteBanner.style.display = "none";
     if (els.stageWrap) els.stageWrap.style.display = "block";
     try {
       const urlObj = new URL(cleanRom, root.location.href);
-      const rawName = decodeURIComponent(urlObj.pathname.split("/").pop() || "crash3.chd");
+      const rawName = decodeURIComponent(urlObj.pathname.split("/").pop() || "Crash3_Warped_USA.chd");
       const romBlob = await fetchBlobWithProgress(cleanRom, rawName);
+
+      // Forensic check: reject HTML error/virus pages immediately
+      const romFile = new File([romBlob], rawName, { type: "application/octet-stream" });
+      let launchEntries = [{ fileName: rawName, blob: romBlob }];
+      let summary = `Backup Remoto (${urlObj.host}): ${rawName} (${fmtSize(romBlob.size)})`;
+      let modeTag = "remote";
+
+      if (Inspector()) {
+        const inspectRes = await Inspector().inspectDiscSelection([romFile]);
+        if (!inspectRes.ok) {
+          throw new Error(
+            `${inspectRes.error} (Verifique se a URL retorna o arquivo binário .chd/.bin e não uma página HTML de login/antivírus.)`
+          );
+        }
+        launchEntries = inspectRes.launchFiles;
+        summary = `${inspectRes.summary} · Origem: ${urlObj.host}`;
+        modeTag = inspectRes.mode;
+        setDiag(`<div><strong style="color:#86efac;">Backup Remoto Verificado:</strong> ${escapeHtml(summary)}</div>`);
+      }
 
       let explicitBios = null;
       if (biosUrl && String(biosUrl).trim()) {
         const bBlob = await fetchBlobWithProgress(String(biosUrl).trim(), "BIOS Remota");
-        explicitBios = { fileName: "scph5501.bin", blob: bBlob, label: "BIOS Remota (Backup Pessoal)" };
+        const bFile = new File([bBlob], "scph5501.bin");
+        const bInfo = Inspector() ? await Inspector().inspectBiosFile(bFile) : { ok: bBlob.size === 524288, label: "BIOS Remota" };
+        if (bInfo.ok) {
+          explicitBios = { fileName: "scph5501.bin", blob: bBlob, label: bInfo.label || "BIOS Remota (Backup Pessoal)" };
+          if (Vault()) await Vault().saveBios(bFile, bInfo).catch(() => {});
+        }
       }
 
-      const entries = [{ fileName: rawName, blob: romBlob }];
-      if (rawName.toLowerCase().endsWith(".bin") && Inspector()) {
-        const synth = Inspector().buildSyntheticCue(rawName, "MODE2/2352");
-        entries.unshift({ fileName: synth.fileName, blob: synth.blob });
+      // Auto-cache into OPFS Vault on 1st load so next visits open instantaneously offline
+      if (els.saveVaultCheck && els.saveVaultCheck.checked && Vault()) {
+        try {
+          setStatus("Salvando backup remoto no Cofre OPFS para abrir offline em 1 clique depois...", "info");
+          await Vault().saveDiscFiles(
+            launchEntries,
+            { summary, mode: modeTag },
+            (pct, mbps, backend) => {
+              setProgress(pct, `Salvando no cofre (${backend}): ${Math.round(pct)}% (${mbps.toFixed(1)} MiB/s)`);
+            }
+          );
+          setProgress(-1);
+          await refreshVaultBanner();
+        } catch (_) {
+          setProgress(-1);
+        }
       }
-      await launchDiscEntries(entries, {
+
+      await launchDiscEntries(launchEntries, {
         gameName: rawName.replace(/\.[^.]+$/i, ""),
-        summary: `URL Privada: ${rawName} (${fmtSize(romBlob.size)})`,
+        summary,
         explicitBios,
       });
     } catch (err) {
@@ -784,11 +859,23 @@
       setStatus(`Falha ao carregar URL privada (verifique CORS e HTTPS): ${err.message}`, "error");
       if (els.stageWrap) els.stageWrap.style.display = "none";
       if (els.setupBox) els.setupBox.style.display = "grid";
+      refreshRemoteBanner();
     }
   }
 
   async function probeLocalServer() {
     if (!els.localBanner) return;
+    const h = root.location.hostname || "";
+    const isLocalHostOrLan =
+      h === "127.0.0.1" ||
+      h === "localhost" ||
+      /^192\.168\./.test(h) ||
+      /^10\./.test(h) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(h);
+    if (!isLocalHostOrLan) {
+      els.localBanner.style.display = "none";
+      return;
+    }
     try {
       const resp = await fetch("/local-rom/status", { cache: "no-store" });
       if (!resp.ok) {
@@ -1006,16 +1093,51 @@
       });
     }
 
-    // Private Remote Backup URL (BYOR)
+    // Private Remote Backup URL (BYOR / Cloudflare R2)
     if (els.remoteRomInput && Vault()) {
       const cfg = Vault().getRemoteConfig();
       const params = new URLSearchParams(location.search);
-      els.remoteRomInput.value = params.get("romUrl") || cfg.romUrl || "";
-      if (els.remoteBiosInput) els.remoteBiosInput.value = params.get("biosUrl") || cfg.biosUrl || "";
+      const urlParamRom = params.get("romUrl") || "";
+      const urlParamBios = params.get("biosUrl") || "";
+      els.remoteRomInput.value = urlParamRom || cfg.romUrl || "";
+      if (els.remoteBiosInput) els.remoteBiosInput.value = urlParamBios || cfg.biosUrl || "";
+      if (urlParamRom) {
+        Vault().setRemoteConfig(urlParamRom, urlParamBios || cfg.biosUrl || "");
+        if (els.remoteDetails) els.remoteDetails.open = true;
+      }
+      els.remoteRomInput.addEventListener("input", refreshRemoteBanner);
     }
-    if (els.remoteLoadBtn) {
-      els.remoteLoadBtn.addEventListener("click", () => {
-        bootFromRemoteUrl(els.remoteRomInput?.value || "", els.remoteBiosInput?.value || "");
+    const triggerRemoteBoot = () => {
+      bootFromRemoteUrl(els.remoteRomInput?.value || "", els.remoteBiosInput?.value || "");
+    };
+    if (els.remoteLoadBtn) els.remoteLoadBtn.addEventListener("click", triggerRemoteBoot);
+    if (els.remoteBannerBootBtn) els.remoteBannerBootBtn.addEventListener("click", triggerRemoteBoot);
+    if (els.remoteBannerClearBtn) {
+      els.remoteBannerClearBtn.addEventListener("click", () => {
+        if (els.remoteRomInput) els.remoteRomInput.value = "";
+        if (els.remoteBiosInput) els.remoteBiosInput.value = "";
+        if (Vault()) Vault().setRemoteConfig("", "");
+        refreshRemoteBanner();
+        setStatus("URL de backup remoto removida.", "info");
+      });
+    }
+    if (els.copyRemoteLinkBtn) {
+      els.copyRemoteLinkBtn.addEventListener("click", async () => {
+        const link = buildShareableRemoteLink(els.remoteRomInput?.value || "", els.remoteBiosInput?.value || "");
+        if (!link) {
+          setStatus("Cole primeiro a URL HTTPS do seu arquivo .chd no campo acima.", "warn");
+          return;
+        }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(link);
+            setStatus("Link de 1 clique copiado! Salve nos favoritos para abrir em qualquer lugar.", "ok");
+          } else {
+            setStatus(`Link de 1 clique: ${link}`, "ok");
+          }
+        } catch (_) {
+          setStatus(`Link de 1 clique: ${link}`, "ok");
+        }
       });
     }
 
@@ -1196,6 +1318,7 @@
     applyStageVisualSettings();
     probeLocalServer();
     refreshVaultBanner();
+    refreshRemoteBanner();
     refreshMemcardBadge();
     refreshStateSlotsUI();
   }

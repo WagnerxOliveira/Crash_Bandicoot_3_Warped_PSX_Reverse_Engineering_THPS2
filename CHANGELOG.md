@@ -1,5 +1,13 @@
 # Changelog — Engenharia Reversa Crash Bandicoot 3 (PS1) -> THPS2
 
+## [v3.1.0] — Banner 1-Clique Nuvem (`?romUrl=...`), Auto-Cache OPFS & Assistente Cloudflare R2
+- **Experiência 1-Clique de Qualquer Lugar (`#emuRemoteBanner` em [`index.html`](index.html), [`web/css/style.css`](web/css/style.css), [`web/js/psx_emulator_bridge.js`](web/js/psx_emulator_bridge.js), [`web/js/app.js`](web/js/app.js)):**
+  - Ao abrir o site com `?romUrl=https://...` (ou com URL pessoal já salva no `localStorage`), exibe automaticamente o banner azul no topo com botão **"▶ Jogar Crash 3 da Nuvem (1 Clique)"**.
+  - Valida o cabeçalho binário baixado (`MComprHD` / `MODE2/2352`), rejeitando páginas HTML de erro/antivírus, e **salva automaticamente o `.chd` no Cofre OPFS** na 1ª visita para reabrir offline em 1 clique nas próximas partidas.
+  - Adicionado botão **"Copiar Link 1-Clique (`?romUrl=...`)"** para gerar o link favorito pronto.
+- **Assistente 1-Comando para Cloudflare R2 ([`Tools/deploy_cloudflare_r2_backup.py`](Tools/deploy_cloudflare_r2_backup.py), [`Tools/r2_cors_policy.json`](Tools/r2_cors_policy.json), [`CONFIGURAR_CLOUDFLARE_R2.bat`](CONFIGURAR_CLOUDFLARE_R2.bat)):**
+  - Automatiza login via `npx wrangler`, criação do bucket R2, aplicação da política CORS restrita ao GitHub Pages, upload do `.chd` (`99,24 MiB`, fora do Git), ativação da URL `r2.dev` e geração do link pessoal de 1 clique.
+
 ## [v3.0.0] — Console PlayStation 1 Real em WebAssembly (*Crash Bandicoot 3: Warped* Autêntico no Navegador)
 - **Remoção Completa do Mini-Game Inventado (`crash3_webgl_game.js`, `crash3_playable.bin`, `web/emulator.html`, `build_playable_crash3_asset.py`):**
   - A seção `#jogar-crash3` ([`index.html`](index.html), [`web/css/style.css`](web/css/style.css), [`web/js/app.js`](web/js/app.js)) agora entrega **direta e exclusivamente o console PlayStation 1 real em WebAssembly**, rodando o executável autêntico `SCUS_942.44` e os `42` `.NSF` originais de 1998.

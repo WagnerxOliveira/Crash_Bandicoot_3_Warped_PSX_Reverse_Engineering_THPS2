@@ -583,6 +583,11 @@ body.psx-running .psx-screen-shell {
   background: rgba(168, 85, 247, 0.11);
 }
 
+.emu-banner-cyan {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.11);
+}
+
 .emu-banner .btn {
   white-space: normal;
   text-align: center;
@@ -659,6 +664,11 @@ body.psx-running .psx-screen-shell {
   border-radius: 10px;
   border: 1px solid var(--border);
   background: rgba(15, 22, 36, 0.75);
+}
+
+.emu-remote-details .input-box {
+  flex: 0 0 auto;
+  width: 100%;
 }
 
 .emu-stage-wrap {

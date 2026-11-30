@@ -148,6 +148,18 @@
           </div>
         </div>
 
+        <!-- 1-Click Remote Private Backup Banner (?romUrl=... / Cloudflare R2 / S3) -->
+        <div class="emu-banner emu-banner-cyan" id="emuRemoteBanner">
+          <div>
+            <strong style="color:#7dd3fc; display:block; font-size:0.98rem;">Backup Remoto Pronto (Cloudflare R2 / URL Privada)!</strong>
+            <span class="mono" id="emuRemoteBannerText" style="font-size:0.8rem; color:var(--text-muted);"></span>
+          </div>
+          <div class="audio-controls">
+            <button type="button" class="btn btn-primary" id="emuRemoteBannerBootBtn" style="padding:0.65rem 1.25rem; font-size:0.95rem;">&#9654; Jogar Crash 3 da Nuvem (1 Clique)</button>
+            <button type="button" class="btn" id="emuRemoteBannerClearBtn">Limpar URL</button>
+          </div>
+        </div>
+
         <!-- Real-Time Streaming / OPFS Progress Bar -->
         <div class="emu-progress-wrap" id="emuProgressWrap" style="display:none;">
           <div class="emu-progress-track">
@@ -202,14 +214,17 @@
               <strong>2. Compactar para <code>.chd</code> lossless (<code>272 MiB &rarr; 99 MiB</code>):</strong>
             </p>
             <pre class="code-block" style="margin:0;">python Tools/prepare_crash3_disc.py --download-chdman</pre>
-            <details class="emu-remote-details">
+            <details class="emu-remote-details" id="emuRemoteDetails">
               <summary class="mono" style="cursor:pointer; font-size:0.8rem; color:var(--accent-2); font-weight:700;">
-                3. Carregar de URL Privada (Backup Pessoal HTTPS/CORS — R2 / S3 / NAS)
+                3. Carregar de URL Privada (Backup Pessoal HTTPS/CORS — Cloudflare R2 / S3 / NAS)
               </summary>
               <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:0.55rem;">
-                <input type="url" id="emuRemoteRomInput" class="input-box" placeholder="https://seu-bucket-privado/Crash3.chd" />
-                <input type="url" id="emuRemoteBiosInput" class="input-box" placeholder="(Opcional) https://seu-bucket-privado/scph5501.bin" />
-                <button type="button" class="btn btn-cyan btn-sm" id="emuRemoteLoadBtn" style="align-self:flex-start;">&#9654; Carregar do Backup Privado</button>
+                <input type="url" id="emuRemoteRomInput" class="input-box" placeholder="https://pub-xxxx.r2.dev/Crash3_Warped_USA.chd" />
+                <input type="url" id="emuRemoteBiosInput" class="input-box" placeholder="(Opcional) https://pub-xxxx.r2.dev/scph5501.bin" />
+                <div class="audio-controls">
+                  <button type="button" class="btn btn-cyan btn-sm" id="emuRemoteLoadBtn">&#9654; Carregar e Salvar no Cofre</button>
+                  <button type="button" class="btn btn-sm" id="emuCopyRemoteLinkBtn">Copiar Link 1-Clique (?romUrl=...)</button>
+                </div>
               </div>
             </details>
           </div>

@@ -11,6 +11,7 @@
 | [`README.md`](../README.md) | Porta de entrada do projeto no GitHub: resumo executivo, console PlayStation 1 real em WebAssembly, arquitetura Mermaid, métricas reais do disco/PC, imagens reais, links diretos para o Showcase Web (GitHub Pages) e para o projeto irmão [`Tony_Hawk-s_Pro_Skater_2_Mod_PSX`](https://github.com/WagnerxOliveira/Tony_Hawk-s_Pro_Skater_2_Mod_PSX). |
 | [`index.html`](../index.html) | Página Web Interativa principal servida diretamente pelo GitHub Pages (`/index.html`), com o **Console PlayStation 1 Real** (`#jogar-crash3`), 974 áudios, 27 VIDOs + 3 WebM, laboratório de memória do PC e galeria visual real. |
 | [`JOGAR_CRASH_3.bat`](../JOGAR_CRASH_3.bat) / [`JOGAR_CRASH_3.ps1`](../JOGAR_CRASH_3.ps1) | Lançadores 1-clique Windows para subir o servidor local (e Wi-Fi LAN via `-Lan`), baixar automaticamente o runtime WASM offline (~3,1 MiB) e abrir o navegador direto no console PS1 real (`#jogar-crash3`). |
+| [`CONFIGURAR_CLOUDFLARE_R2.bat`](../CONFIGURAR_CLOUDFLARE_R2.bat) | Assistente 1-clique para conectar sua conta Cloudflare R2 (10 GB grátis, \$0 egress), aplicar CORS restrito (`Tools/r2_cors_policy.json`), enviar seu `.chd` pessoal e imprimir seu link 1-clique (`?romUrl=...`). |
 | [`HISTORIA_E_ENGENHARIA_DO_PROJETO.md`](../HISTORIA_E_ENGENHARIA_DO_PROJETO.md) | Crônica técnica completa descrevendo a jornada da mídia física/BIN até o skatista Crash funcional, todas as descobertas binárias, bugs vencidos e arquitetura cruzada PC ↔ PS1. |
 | [`CHANGELOG.md`](../CHANGELOG.md) | Registro cronológico detalhado de cada marco de engenharia, correções de precisão e adição de telemetria real Win32. |
 | [`LICENSE`](../LICENSE) | Licença MIT para ferramentas, documentação e interface Web + termo explícito de exclusão de ativos binários comerciais protegidos. |
@@ -55,6 +56,7 @@
 | [`start_play_server.py`](../Tools/start_play_server.py) | Servidor HTTP multi-thread (stdlib) com suporte completo `GET/HEAD Range 206`, exposição somente-leitura `/local-rom/status` (prioridade `.chd` > `.cue+.bin` > `.pbp` > `.bin` > `.iso` > `.zip`), proteção path-traversal, modo Wi-Fi `--lan` e autoabertura `--open`. |
 | [`test_psx_unit_and_server.py`](../Tools/test_psx_unit_and_server.py) | Suíte automatizada `T-UNIT-01..04`: sintaxe Python/JS, testes HTTP Range 206/403/pareamento, inspector de disco/OpenBIOS e auditoria legal Git/`.gitignore`. |
 | [`test_psx_browser_e2e.mjs`](../Tools/test_psx_browser_e2e.mjs) | Suíte E2E real via Playwright + Chrome (`T-E2E-01..07`): boot real `SCUS-94244`, prova matemática anti-tela-preta + progressão de quadros, inputs até título/gameplay, Save State + Memory Card `128 KiB .mcr`, simulação GitHub Pages BYOR e responsividade. |
+| [`deploy_cloudflare_r2_backup.py`](../Tools/deploy_cloudflare_r2_backup.py) + [`r2_cors_policy.json`](../Tools/r2_cors_policy.json) | Automatiza via `npx wrangler` o provisionamento do bucket Cloudflare R2 do próprio usuário, aplica CORS restrito ao GitHub Pages, envia o `.chd` local fora do Git e imprime o link pessoal de 1 clique (`?romUrl=...`). |
 
 ---
 
