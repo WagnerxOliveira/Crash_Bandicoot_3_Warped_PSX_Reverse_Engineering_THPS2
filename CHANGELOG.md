@@ -1,5 +1,17 @@
 # Changelog — Engenharia Reversa Crash Bandicoot 3 (PS1) -> THPS2
 
+## [v3.3.0] — Tela Cheia `[ ]` PC/Mobile, Paisagem Horizontal Automática + Controle Touch Exclusivo Mobile & Cadeado de Trava/Destrava
+- **Tela Cheia Real no PC e no Mobile ([`index.html`](index.html), [`web/css/style.css`](web/css/style.css), [`web/js/psx_emulator_bridge.js`](web/js/psx_emulator_bridge.js), [`web/js/app.js`](web/js/app.js)):**
+  - Adicionado botão flutuante com ícone clássico de cantos **`[ ]` / `] [`** (`#emuStageFsBtn`) diretamente sobre a tela do jogo (além do atalho `F` no teclado e ícone na barra superior).
+  - Corrigida expansão do canvas `#psxCanvasMount` em tela cheia (removendo trava `860×640` em `:fullscreen` / `.is-pseudo-fullscreen`), expandindo o jogo para **100% da altura útil** mantendo `4:3` nítido (ou `16:9` expandido).
+- **Mobile Horizontal Automático + Controle Touch Exclusivo para Dispositivos Touch:**
+  - Removida a media query `(max-width: 900px)` que podia exibir botões touch em janelas estreitas de PC; detecção agora usa capacidade real de toque (`pointer: coarse` / `hover: none` / `maxTouchPoints` + UA mobile), mantendo **zero botões touch no Desktop/PC** por padrão.
+  - Ao ativar Tela Cheia no Mobile, tenta `requestFullscreen({ navigationUI: "hide" })` + `screen.orientation.lock("landscape")` + `WakeLock`; em navegadores que recusam rotação nativa (ex.: iOS Safari ou Android com trava de rotação), ativa automaticamente rotação horizontal CSS 90° no container interno `.psx-stage-viewport` (com compensação exata de coordenadas no D-Pad 8-direções).
+  - Ocultada completamente a barra superior de telemetria (`Core / Runtime / BIOS / Controle / FPS`) em celulares/dispositivos touch (normal e tela cheia) e no Fullscreen Desktop, eliminando o corte vertical do jogo em smartphones paisagem (`1024×472` / `844×390`).
+  - Overlay **transparente (`rgba(8, 13, 24, 0.22)`)** diretamente sobre o jogo expandido (`16:9` no mobile paisagem) com **14 botões PS1 tocáveis** (`D-Pad` contínuo 8 direções, `△ ○ ✕ □`, `L1/L2`, `R1/R2`, `SELECT`, `START`), respeitando `safe-area-inset` e sem `backdrop-filter` (evitando stalls de GPU WebGL).
+- **Cadeado Mobile de Trava/Destrava da Tela (`#emuScreenLockBtn`):**
+  - Disponível exclusivamente no Mobile (oculto no PC Desktop): ao travar (`🔒 Destravar`), oculta o botão de sair da tela cheia, bloqueia saída acidental por toque em qualquer área vazia da tela, bloqueia rolagem/menu de contexto/botão Voltar (`popstate`) e mantém a tela imersiva travada mesmo se o sistema tentar recolher o fullscreen, deixando todos os 14 botões do controle 100% jogáveis; ao tocar novamente no cadeado (`🔓 Travar`), destrava imediatamente e reexibe o botão `] [` para retornar à tela normal.
+
 ## [v3.2.0] — Template Cloudflare Worker Gratuito (Zero Cartão) para Google Drive + Zero 404 no GitHub Pages
 - **Proxy Streaming CORS Grátis (`Tools/cloudflare_drive_worker/` — [`worker.js`](Tools/cloudflare_drive_worker/worker.js), [`wrangler.toml`](Tools/cloudflare_drive_worker/wrangler.toml), [`README.md`](Tools/cloudflare_drive_worker/README.md)):**
   - Permite reproduzir seu backup pessoal `.chd` hospedado no **Google Drive (15 GB grátis, zero cartão)** através do **Cloudflare Workers Plano Free (100.000 req/dia, \$0, zero cartão)** em streaming puro Web Streams (`Cache-Control: private, no-store`, suporte a `HEAD` e `Range 206`).

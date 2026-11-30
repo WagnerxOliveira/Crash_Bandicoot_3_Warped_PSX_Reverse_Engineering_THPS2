@@ -526,6 +526,26 @@ body.psx-running .psx-screen-shell {
   box-shadow: none !important;
 }
 
+body.psx-immersive,
+body.psx-screen-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.btn-icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.psx-ui-ico {
+  flex: 0 0 auto;
+  display: block;
+}
+
 .game-toolbar {
   display: flex;
   justify-content: space-between;
@@ -746,26 +766,453 @@ body.psx-running .psx-screen-shell {
   display: block;
 }
 
-/* Custom Responsive Multi-Touch DualShock Pad */
+/* ==================== In-Stage Floating Fullscreen [ ] & Mobile Screen Lock ==================== */
+.psx-stage-overlay-bar {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  pointer-events: auto;
+  transition: opacity 0.22s ease;
+}
+
+.emu-stage-wrap.is-ui-idle:not(.is-screen-locked) .psx-stage-overlay-bar {
+  opacity: 0.22;
+}
+
+.emu-stage-wrap.is-ui-idle:not(.is-screen-locked) .psx-stage-overlay-bar:hover,
+.emu-stage-wrap.is-ui-idle:not(.is-screen-locked) .psx-stage-overlay-bar:focus-within {
+  opacity: 1;
+}
+
+.psx-overlay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0 0.65rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(148, 163, 184, 0.55);
+  background: rgba(7, 11, 22, 0.78);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, opacity 0.2s ease;
+}
+
+.psx-overlay-btn:hover {
+  background: rgba(15, 23, 42, 0.94);
+  border-color: var(--accent-2);
+  color: #fff;
+}
+
+.psx-overlay-btn:active {
+  transform: scale(0.94);
+}
+
+.psx-fs-corner-btn {
+  padding: 0;
+  width: 44px;
+  height: 44px;
+}
+
+.psx-fs-corner-btn .psx-ico-fs-exit {
+  display: none;
+}
+
+.emu-stage-wrap.is-fullscreen .psx-fs-corner-btn .psx-ico-fs-enter,
+.emu-stage-wrap:fullscreen .psx-fs-corner-btn .psx-ico-fs-enter,
+.emu-stage-wrap:-webkit-full-screen .psx-fs-corner-btn .psx-ico-fs-enter {
+  display: none;
+}
+
+.emu-stage-wrap.is-fullscreen .psx-fs-corner-btn .psx-ico-fs-exit,
+.emu-stage-wrap:fullscreen .psx-fs-corner-btn .psx-ico-fs-exit,
+.emu-stage-wrap:-webkit-full-screen .psx-fs-corner-btn .psx-ico-fs-exit {
+  display: block;
+}
+
+/* Padlock button: Mobile / Touch ONLY (NEVER shown on PC/Desktop unless Touch forced) */
+.psx-lock-btn {
+  display: none;
+}
+
+.emu-stage-wrap.is-touch-device .psx-lock-btn,
+.emu-stage-wrap.is-touch-forced .psx-lock-btn {
+  display: inline-flex;
+}
+
+.psx-lock-btn .psx-ico-locked {
+  display: none;
+}
+
+.emu-stage-wrap.is-screen-locked .psx-lock-btn {
+  background: rgba(245, 158, 11, 0.92);
+  border-color: #fef08a;
+  color: #090d16;
+}
+
+.emu-stage-wrap.is-screen-locked .psx-lock-btn .psx-ico-unlocked {
+  display: none;
+}
+
+.emu-stage-wrap.is-screen-locked .psx-lock-btn .psx-ico-locked {
+  display: block;
+}
+
+.emu-stage-wrap.is-screen-locked.is-ui-idle .psx-lock-btn {
+  opacity: 0.56;
+}
+
+.emu-stage-wrap.is-screen-locked .psx-fs-corner-btn {
+  display: none !important;
+}
+
+.psx-lock-toast {
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  z-index: 46;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  background: rgba(9, 13, 24, 0.92);
+  color: #fef08a;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.psx-lock-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==================== Fullscreen (Native + CSS Pseudo-Fullscreen + Mobile Landscape) ==================== */
+.emu-stage-wrap:fullscreen,
+.emu-stage-wrap:-webkit-full-screen,
+.emu-stage-wrap.is-pseudo-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  width: 100dvw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  touch-action: none !important;
+}
+
+/* Automatic 90deg Horizontal Landscape fallback on inner .psx-stage-viewport (works inside BOTH native :fullscreen AND iOS pseudo-fullscreen!) */
+.psx-stage-viewport {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.emu-stage-wrap:fullscreen .psx-stage-viewport,
+.emu-stage-wrap:-webkit-full-screen .psx-stage-viewport,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.emu-stage-wrap:fullscreen.is-css-landscape .psx-stage-viewport,
+.emu-stage-wrap:-webkit-full-screen.is-css-landscape .psx-stage-viewport,
+.emu-stage-wrap.is-pseudo-fullscreen.is-css-landscape .psx-stage-viewport {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 100vh !important;
+  width: 100dvh !important;
+  height: 100vw !important;
+  height: 100dvw !important;
+  transform: translate(-50%, -50%) rotate(90deg) !important;
+  transform-origin: center center !important;
+  flex: none !important;
+}
+
+/* Hide top telemetry pills completely on Mobile/Touch (normal & fullscreen) AND in Desktop Fullscreen */
+.emu-stage-wrap.is-touch-device .emu-telemetry-bar,
+.emu-stage-wrap:fullscreen .emu-telemetry-bar,
+.emu-stage-wrap:-webkit-full-screen .emu-telemetry-bar,
+.emu-stage-wrap.is-pseudo-fullscreen .emu-telemetry-bar {
+  display: none !important;
+}
+
+.emu-stage-wrap:fullscreen .psx-screen-shell,
+.emu-stage-wrap:-webkit-full-screen .psx-screen-shell,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-screen-shell {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #000 !important;
+  overflow: visible !important;
+}
+
+.emu-stage-wrap:fullscreen #psxCanvasMount,
+.emu-stage-wrap:-webkit-full-screen #psxCanvasMount,
+.emu-stage-wrap.is-pseudo-fullscreen #psxCanvasMount {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  height: 100% !important;
+  width: auto !important;
+  aspect-ratio: 4 / 3 !important;
+}
+
+/* Mobile Landscape (BOTH normal horizontal tilt AND Fullscreen/CSS-90deg):
+   NEVER crop vertically (fixes 640px overflow on 390-472px tall phones!), expand game cleanly horizontally (16:9 fill),
+   and float transparent touch controls directly ON TOP of the game! */
+.emu-stage-wrap.is-touch-device.is-mobile-landscape:not(.is-fullscreen) {
+  border: none !important;
+  margin-bottom: 0.4rem !important;
+}
+
+.emu-stage-wrap.is-touch-device.is-mobile-landscape:not(.is-fullscreen) .psx-stage-viewport {
+  height: calc(100dvh - 12px);
+  min-height: 250px;
+  max-height: calc(100dvh - 8px);
+  width: 100%;
+  background: #000;
+  align-items: center;
+  justify-content: center;
+}
+
+.emu-stage-wrap.is-touch-device.is-mobile-landscape:not(.is-fullscreen) .psx-screen-shell {
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+}
+
+.emu-stage-wrap.is-touch-device.is-landscape-overlay #psxCanvasMount,
+.emu-stage-wrap.is-touch-device:fullscreen #psxCanvasMount,
+.emu-stage-wrap.is-touch-device:-webkit-full-screen #psxCanvasMount,
+.emu-stage-wrap.is-touch-device.is-pseudo-fullscreen #psxCanvasMount {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  height: 100% !important;
+  width: auto !important;
+  aspect-ratio: 16 / 9 !important;
+}
+
+.emu-stage-wrap.is-touch-device:not(.is-landscape-overlay):not(.is-fullscreen) #psxCanvasMount {
+  width: 100%;
+  max-width: 100%;
+  max-height: 56dvh;
+  aspect-ratio: 4 / 3;
+}
+
+.emu-stage-wrap.aspect-wide:fullscreen #psxCanvasMount,
+.emu-stage-wrap.aspect-wide:-webkit-full-screen #psxCanvasMount,
+.emu-stage-wrap.aspect-wide.is-pseudo-fullscreen #psxCanvasMount,
+.emu-stage-wrap.is-touch-device.aspect-wide.is-landscape-overlay #psxCanvasMount {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+}
+
+/* Mobile Landscape / Fullscreen: move Lock + [ ] bar to Top-Center safe zone (zero collision with L/R & thumbs!) */
+.emu-stage-wrap.is-touch-device.is-landscape-overlay .psx-stage-overlay-bar,
+.emu-stage-wrap.is-touch-device.is-fullscreen .psx-stage-overlay-bar,
+.emu-stage-wrap.is-touch-device:fullscreen .psx-stage-overlay-bar,
+.emu-stage-wrap.is-touch-device:-webkit-full-screen .psx-stage-overlay-bar,
+.emu-stage-wrap.is-touch-device.is-pseudo-fullscreen .psx-stage-overlay-bar,
+.emu-stage-wrap.is-touch-forced.is-fullscreen .psx-stage-overlay-bar,
+.emu-stage-wrap.is-touch-forced.is-pseudo-fullscreen .psx-stage-overlay-bar {
+  top: max(8px, env(safe-area-inset-top));
+  bottom: auto;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Custom Responsive Multi-Touch DualShock Pad (Mobile / Touch ONLY — NEVER shown on Desktop PC by default) */
 .psx-touch-layer {
   display: none;
   flex-direction: column;
   gap: 0.65rem;
   padding: 0.75rem 0.9rem;
-  background: rgba(7, 11, 20, 0.96);
+  background: rgba(7, 11, 20, 0.92);
   border-top: 1px solid var(--border);
   user-select: none;
+  -webkit-user-select: none;
   touch-action: none;
 }
 
+.emu-stage-wrap.is-touch-device .psx-touch-layer:not(.force-off),
 .psx-touch-layer.force-on {
   display: flex;
 }
 
-@media (hover: none) and (pointer: coarse), (max-width: 900px) {
-  .psx-touch-layer:not(.force-off) {
-    display: flex;
-  }
+/* Mobile Landscape & Fullscreen: TRANSPARENT Gamepad Overlay directly ON TOP of the expanded game! */
+.emu-stage-wrap.is-touch-device.is-landscape-overlay .psx-touch-layer:not(.force-off),
+.emu-stage-wrap.is-touch-device.is-fullscreen .psx-touch-layer:not(.force-off),
+.emu-stage-wrap.is-touch-device:fullscreen .psx-touch-layer:not(.force-off),
+.emu-stage-wrap.is-touch-device:-webkit-full-screen .psx-touch-layer:not(.force-off),
+.emu-stage-wrap.is-touch-device.is-pseudo-fullscreen .psx-touch-layer:not(.force-off),
+.emu-stage-wrap.is-touch-forced.is-fullscreen .psx-touch-layer.force-on,
+.emu-stage-wrap.is-touch-forced.is-pseudo-fullscreen .psx-touch-layer.force-on {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap:fullscreen .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-meta-btn,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-meta-btn,
+.emu-stage-wrap:fullscreen .psx-touch-layer .psx-meta-btn,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-meta-btn,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-dpad,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-dpad,
+.emu-stage-wrap:fullscreen .psx-touch-layer .psx-dpad,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-dpad,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-face-pad,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-face-pad,
+.emu-stage-wrap:fullscreen .psx-touch-layer .psx-face-pad,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-face-pad {
+  pointer-events: auto;
+}
+
+/* Genuine transparent look directly over the live game (zero opaque blocks, zero WebGL ReadPixels blur!) */
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-dpad-btn,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-dpad-btn,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-dpad-btn,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-face-btn,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-face-btn,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-face-btn,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-meta-btn,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-meta-btn,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-meta-btn {
+  background: rgba(8, 13, 24, 0.22);
+  border-width: 1.5px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92);
+}
+
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-dpad-btn,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-dpad-btn,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-dpad-btn {
+  border-color: rgba(125, 211, 252, 0.56);
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-shoulder-btn,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-meta-btn,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-meta-btn,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-meta-btn {
+  border-color: rgba(203, 213, 225, 0.44);
+  color: rgba(248, 250, 252, 0.84);
+}
+
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-dpad-btn.active,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-dpad-btn.active,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-dpad-btn.active,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-face-btn.active,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-face-btn.active,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-face-btn.active,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-shoulder-btn.active,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-shoulder-btn.active,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-shoulder-btn.active,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-meta-btn.active,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-meta-btn.active,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-meta-btn.active {
+  background: rgba(255, 122, 0, 0.68);
+  border-color: #fff;
+  color: #fff;
+}
+
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-touch-top-row,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-touch-top-row,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-touch-top-row {
+  align-items: flex-start;
+}
+
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-meta-group,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-meta-group,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-meta-group {
+  position: absolute;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-dpad,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-dpad,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-dpad,
+.emu-stage-wrap.is-landscape-overlay .psx-touch-layer .psx-face-pad,
+.emu-stage-wrap.is-fullscreen .psx-touch-layer .psx-face-pad,
+.emu-stage-wrap.is-pseudo-fullscreen .psx-touch-layer .psx-face-pad {
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(3, 52px);
+  gap: 5px;
+}
+
+/* Subtle translucent top-center Lock + [ ] bar in mobile landscape so it never competes with the game */
+.emu-stage-wrap.is-touch-device.is-landscape-overlay .psx-overlay-btn,
+.emu-stage-wrap.is-touch-device.is-fullscreen .psx-overlay-btn {
+  background: rgba(7, 11, 22, 0.42);
+  border-color: rgba(203, 213, 225, 0.45);
+  color: #f8fafc;
+}
+
+.emu-stage-wrap.is-screen-locked .psx-lock-btn {
+  background: rgba(245, 158, 11, 0.92) !important;
+  border-color: #fef08a !important;
+  color: #090d16 !important;
 }
 
 .psx-touch-top-row {
@@ -773,6 +1220,19 @@ body.psx-running .psx-screen-shell {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
+}
+
+.psx-shoulder-group,
+.psx-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.psx-shoulder-sub {
+  font-size: 0.68rem;
+  padding: 0.3rem 0.68rem;
+  opacity: 0.9;
 }
 
 .psx-shoulder-btn,

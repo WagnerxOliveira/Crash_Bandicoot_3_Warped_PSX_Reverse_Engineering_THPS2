@@ -122,7 +122,15 @@
             <button class="btn" id="emuPauseBtn" disabled>Pausar</button>
             <button class="btn" id="emuResetBtn" disabled>Reiniciar PS1</button>
             <button class="btn" id="emuMuteBtn" disabled>Som: Ativo</button>
-            <button class="btn btn-cyan" id="emuFsBtn" disabled>Tela Cheia</button>
+            <button class="btn btn-cyan btn-icon-label" id="emuFsBtn" disabled aria-label="Alternar Tela Cheia" title="Tela Cheia (F)">
+              <svg class="psx-ui-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="8 3 3 3 3 8"></polyline>
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <polyline points="8 21 3 21 3 16"></polyline>
+                <polyline points="16 21 21 21 21 16"></polyline>
+              </svg>
+              <span id="emuFsBtnLabel">Tela Cheia</span>
+            </button>
             <button class="btn" id="emuStopBtn" disabled>Encerrar</button>
           </div>
         </div>
@@ -230,38 +238,93 @@
           </div>
         </div>
 
-        <!-- Live PlayStation 1 Viewport + Custom Multi-Touch DualShock -->
+        <!-- Live PlayStation 1 Viewport + Corner Fullscreen [ ] + Mobile Lock + Multi-Touch DualShock -->
         <div class="emu-stage-wrap" id="emuStageWrap">
           <div class="emu-telemetry-bar" id="emuTelemetryBar"></div>
-          <div class="psx-screen-shell">
+          <div class="psx-stage-viewport" id="psxStageViewport">
+          <div class="psx-screen-shell" id="psxScreenShell">
             <div id="psxCanvasMount"></div>
             <div class="psx-crt-overlay" aria-hidden="true"></div>
+
+            <!-- In-Stage Floating Controls: Mobile Screen Lock (Padlock) + Desktop/Mobile Fullscreen [ ] -->
+            <div class="psx-stage-overlay-bar" id="psxStageOverlayBar">
+              <button
+                type="button"
+                class="psx-overlay-btn psx-lock-btn"
+                id="emuScreenLockBtn"
+                aria-label="Travar tela (impede sair por toque acidental)"
+                aria-pressed="false"
+                title="Travar tela no mobile (impede saída acidental)"
+              >
+                <svg class="psx-ico-unlocked" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 7.6-1.7"></path>
+                </svg>
+                <svg class="psx-ico-locked" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                </svg>
+                <span class="psx-overlay-btn-label" id="emuScreenLockLabel">Travar</span>
+              </button>
+
+              <button
+                type="button"
+                class="psx-overlay-btn psx-fs-corner-btn"
+                id="emuStageFsBtn"
+                aria-label="Tela Cheia"
+                aria-pressed="false"
+                title="Tela Cheia (F)"
+              >
+                <svg class="psx-ico-fs-enter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="8 3 3 3 3 8"></polyline>
+                  <polyline points="16 3 21 3 21 8"></polyline>
+                  <polyline points="8 21 3 21 3 16"></polyline>
+                  <polyline points="16 21 21 21 21 16"></polyline>
+                </svg>
+                <svg class="psx-ico-fs-exit" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 8 8 8 8 3"></polyline>
+                  <polyline points="21 8 16 8 16 3"></polyline>
+                  <polyline points="3 16 8 16 8 21"></polyline>
+                  <polyline points="21 16 16 16 16 21"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Subtle toast feedback when Screen Lock blocks accidental touches / unlocks -->
+            <div class="psx-lock-toast" id="emuLockToast" role="status" aria-live="polite"></div>
           </div>
 
-          <!-- Responsive Multi-Touch DualShock Controls (Mobile / Tablet / Toggleable) -->
+          <!-- Responsive Multi-Touch DualShock Controls (Mobile / Touch ONLY — NEVER shown on Desktop PC by default) -->
           <div class="psx-touch-layer" id="psxTouchLayer" aria-label="Controle Virtual DualShock">
             <div class="psx-touch-top-row">
-              <button type="button" class="psx-shoulder-btn" data-psx-btn="l">L1</button>
-              <div style="display:flex; gap:0.45rem;">
+              <div class="psx-shoulder-group">
+                <button type="button" class="psx-shoulder-btn" data-psx-btn="l">L1</button>
+                <button type="button" class="psx-shoulder-btn psx-shoulder-sub" data-psx-btn="l2">L2</button>
+              </div>
+              <div class="psx-meta-group">
                 <button type="button" class="psx-meta-btn" data-psx-btn="select">SELECT</button>
                 <button type="button" class="psx-meta-btn" data-psx-btn="start">START</button>
               </div>
-              <button type="button" class="psx-shoulder-btn" data-psx-btn="r">R1</button>
+              <div class="psx-shoulder-group">
+                <button type="button" class="psx-shoulder-btn psx-shoulder-sub" data-psx-btn="r2">R2</button>
+                <button type="button" class="psx-shoulder-btn" data-psx-btn="r">R1</button>
+              </div>
             </div>
             <div class="psx-touch-bottom-row">
-              <div class="psx-dpad">
+              <div class="psx-dpad" id="psxTouchDpad" aria-label="Direcional Digital">
                 <button type="button" class="psx-dpad-btn dpad-up" data-psx-btn="up" aria-label="Cima">&#9650;</button>
                 <button type="button" class="psx-dpad-btn dpad-left" data-psx-btn="left" aria-label="Esquerda">&#9664;</button>
                 <button type="button" class="psx-dpad-btn dpad-right" data-psx-btn="right" aria-label="Direita">&#9654;</button>
                 <button type="button" class="psx-dpad-btn dpad-down" data-psx-btn="down" aria-label="Baixo">&#9660;</button>
               </div>
-              <div class="psx-face-pad">
+              <div class="psx-face-pad" aria-label="Botões de Ação PlayStation">
                 <button type="button" class="psx-face-btn face-tri" data-psx-btn="x" aria-label="Triângulo">&#9651;</button>
                 <button type="button" class="psx-face-btn face-sq" data-psx-btn="y" aria-label="Quadrado">&#9633;</button>
                 <button type="button" class="psx-face-btn face-cir" data-psx-btn="a" aria-label="Círculo">&#9675;</button>
                 <button type="button" class="psx-face-btn face-x" data-psx-btn="b" aria-label="Cruz">&#10005;</button>
               </div>
             </div>
+          </div>
           </div>
         </div>
 

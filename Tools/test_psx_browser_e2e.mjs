@@ -394,26 +394,88 @@ try {
     if (ov.overflow) throw new Error(`FAIL T-E2E-06 horizontal overflow on ${vp.name}: ${JSON.stringify(ov)}`);
   }
 
-  // Verify touch controls visible on Mobile viewport when stage is open
+  // Verify Desktop (non-touch) keeps touch overlay & mobile padlock strictly HIDDEN even at narrow widths, while corner [ ] Fullscreen is visible
   await page.evaluate(() => {
     document.getElementById("emuStageWrap").style.display = "block";
   });
   await page.waitForTimeout(200);
-  const mobileTouchVisible = await page.evaluate(() => {
+  const desktopIsolation = await page.evaluate(() => ({
+    touchDisplay: getComputedStyle(document.getElementById("psxTouchLayer")).display,
+    lockDisplay: getComputedStyle(document.getElementById("emuScreenLockBtn")).display,
+    fsDisplay: getComputedStyle(document.getElementById("emuStageFsBtn")).display,
+  }));
+  if (desktopIsolation.touchDisplay !== "none" || desktopIsolation.lockDisplay !== "none" || desktopIsolation.fsDisplay === "none") {
+    throw new Error(`FAIL T-E2E-06 desktop touch/lock isolation broken: ${JSON.stringify(desktopIsolation)}`);
+  }
+  await ctx.close();
+
+  // Verify real Mobile Touch context (390x844 hasTouch:true, isMobile:true): 14-button DualShock touch, horizontal landscape fullscreen & Screen Lock padlock!
+  const ctxMob = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    userAgent:
+      "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+  });
+  const pageMob = await ctxMob.newPage();
+  await pageMob.goto(`http://127.0.0.1:${localPort}/index.html#jogar-crash3`, { waitUntil: "networkidle" });
+  await pageMob.evaluate(() => {
+    document.getElementById("emuStageWrap").style.display = "block";
+  });
+  await pageMob.waitForTimeout(200);
+  const mobileTouchVisible = await pageMob.evaluate(() => {
     const tl = document.getElementById("psxTouchLayer");
     const cs = getComputedStyle(tl);
     const btns = tl.querySelectorAll("[data-psx-btn]").length;
-    return { display: cs.display, buttons: btns };
+    const lockVisible = getComputedStyle(document.getElementById("emuScreenLockBtn")).display !== "none";
+    const fsVisible = getComputedStyle(document.getElementById("emuStageFsBtn")).display !== "none";
+    return { display: cs.display, buttons: btns, lockVisible, fsVisible };
   });
-  if (mobileTouchVisible.display === "none" || mobileTouchVisible.buttons < 10) {
-    throw new Error(`FAIL T-E2E-06 touch overlay missing on mobile: ${JSON.stringify(mobileTouchVisible)}`);
+  if (mobileTouchVisible.display === "none" || mobileTouchVisible.buttons < 14 || !mobileTouchVisible.lockVisible || !mobileTouchVisible.fsVisible) {
+    throw new Error(`FAIL T-E2E-06 touch/lock/fs missing on mobile: ${JSON.stringify(mobileTouchVisible)}`);
   }
+  await pageMob.click("#emuStageFsBtn");
+  await pageMob.waitForTimeout(350);
+  const mobFsState = await pageMob.evaluate(() => ({
+    st: window.PSXEmulatorBridge.getStatus(),
+    vpTransform: getComputedStyle(document.getElementById("psxStageViewport")).transform,
+  }));
+  if (!mobFsState.st.isFullscreen || !mobFsState.st.isCssLandscape || mobFsState.vpTransform === "none") {
+    throw new Error(`FAIL T-E2E-06 mobile horizontal fullscreen failed: ${JSON.stringify(mobFsState)}`);
+  }
+  await pageMob.click("#emuScreenLockBtn");
+  await pageMob.waitForTimeout(200);
+  const mobLockCheck = await pageMob.evaluate(async () => ({
+    exitBlocked: (await window.PSXEmulatorBridge.exitFullscreen()) === false,
+    st: window.PSXEmulatorBridge.getStatus(),
+    fsHiddenWhileLocked: getComputedStyle(document.getElementById("emuStageFsBtn")).display === "none",
+  }));
+  if (!mobLockCheck.exitBlocked || !mobLockCheck.st.isScreenLocked || !mobLockCheck.fsHiddenWhileLocked) {
+    throw new Error(`FAIL T-E2E-06 mobile screen lock failed: ${JSON.stringify(mobLockCheck)}`);
+  }
+  await pageMob.click("#emuScreenLockBtn");
+  await pageMob.waitForTimeout(200);
+  await pageMob.click("#emuStageFsBtn");
+  await pageMob.waitForTimeout(250);
+  const mobExitCheck = await pageMob.evaluate(() => window.PSXEmulatorBridge.getStatus());
+  if (mobExitCheck.isScreenLocked || mobExitCheck.isFullscreen) {
+    throw new Error(`FAIL T-E2E-06 mobile unlock/exit failed: ${JSON.stringify(mobExitCheck)}`);
+  }
+
   const shotMobile = path.join(cfg.outDir, "07_mobile_390px_touch.png");
-  await page.locator("#jogar-crash3").screenshot({ path: shotMobile });
+  await pageMob.locator("#jogar-crash3").screenshot({ path: shotMobile });
   report.screenshots.mobileTouch = shotMobile;
-  report.tests["T-E2E-06"] = { pass: true, viewports: vpResults, mobileTouch: mobileTouchVisible, regression: regCheck };
-  console.log("  PASS T-E2E-06: 0 overflow on Desktop/Tablet/Mobile, 12-button DualShock touch visible, 0 regressions.");
-  await ctx.close();
+  report.tests["T-E2E-06"] = {
+    pass: true,
+    viewports: vpResults,
+    desktopIsolation,
+    mobileTouch: mobileTouchVisible,
+    mobFsState,
+    mobLockCheck,
+    regression: regCheck,
+  };
+  console.log("  PASS T-E2E-06: 0 overflow, PC touch-free, Mobile 14-button landscape fullscreen + screen lock/unlock verified, 0 regressions.");
+  await ctxMob.close();
 
   // =========================================================================
   // T-E2E-05: Static GitHub Pages BYOR Mode (Zero Backend /local-rom/status)

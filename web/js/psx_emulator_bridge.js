@@ -85,6 +85,15 @@
   let aspectMode = "4:3"; // "4:3" | "16:9"
   let biosPreference = "auto"; // "auto" | "openbios" | "hle"
   let touchMode = "auto"; // "auto" | "on" | "off"
+  let isTouchDevice = false;
+  let isFullscreenActive = false;
+  let isPseudoFullscreen = false;
+  let isCssLandscape = false;
+  let isScreenLocked = false;
+  let lockHistoryPushed = false;
+  let wakeLockSentinel = null;
+  let uiIdleTimer = null;
+  let lockToastTimer = null;
   let cachedScriptPromise = null;
   let lastMemcardBytes = null;
   let pendingUserBios = null; // { fileName, blob, kind, label }
@@ -134,11 +143,12 @@
 
   function updateToolbarState(running) {
     const toggle = (el, disabled) => { if (el) el.disabled = disabled; };
-    toggle(els.pauseBtn, !running);
-    toggle(els.resetBtn, !running);
-    toggle(els.stopBtn, !running);
-    toggle(els.fsBtn, !running);
-    toggle(els.muteBtn, !running);
+    const locked = isScreenLocked;
+    toggle(els.pauseBtn, !running || locked);
+    toggle(els.resetBtn, !running || locked);
+    toggle(els.stopBtn, !running || locked);
+    toggle(els.fsBtn, !running || locked);
+    toggle(els.muteBtn, !running || locked);
     toggle(els.mcExportBtn, false); // always available if memcard exists or running
     if (els.pauseBtn) els.pauseBtn.textContent = isPaused ? "Retomar" : "Pausar";
     if (els.muteBtn) els.muteBtn.textContent = isMuted ? "Som: Mudo" : "Som: Ativo";
@@ -184,6 +194,270 @@
     fpsRaf = null;
   }
 
+  function detectTouchDevice() {
+    const coarse = typeof root.matchMedia === "function" && root.matchMedia("(pointer: coarse)").matches;
+    const noHover = typeof root.matchMedia === "function" && root.matchMedia("(hover: none)").matches;
+    const mobileUa = /Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|Kindle/i.test((root.navigator && root.navigator.userAgent) || "");
+    const touchPoints = (root.navigator && root.navigator.maxTouchPoints) || 0;
+    return Boolean((coarse && noHover) || (coarse && touchPoints > 0) || (mobileUa && touchPoints > 0));
+  }
+
+  function isNativeFullscreenElement(el) {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement || null;
+    return Boolean(fsEl && (!el || fsEl === el));
+  }
+
+  function showLockToast(message, durationMs = 2300) {
+    if (!els.lockToast) return;
+    els.lockToast.textContent = message;
+    els.lockToast.classList.add("visible");
+    if (lockToastTimer) clearTimeout(lockToastTimer);
+    lockToastTimer = setTimeout(() => {
+      if (els.lockToast) els.lockToast.classList.remove("visible");
+    }, durationMs);
+  }
+
+  function bumpUiActivity() {
+    if (!els.stageWrap) return;
+    els.stageWrap.classList.remove("is-ui-idle");
+    if (uiIdleTimer) clearTimeout(uiIdleTimer);
+    if (isFullscreenActive || isScreenLocked) {
+      uiIdleTimer = setTimeout(() => {
+        if (els.stageWrap && (isFullscreenActive || isScreenLocked)) {
+          els.stageWrap.classList.add("is-ui-idle");
+        }
+      }, 2800);
+    }
+  }
+
+  function syncMobileLandscapeOrientation() {
+    const wantsMobileLandscape = isFullscreenActive && (isTouchDevice || touchMode === "on");
+    if (!wantsMobileLandscape) {
+      isCssLandscape = false;
+      return;
+    }
+    const isPortraitViewport = root.innerHeight > root.innerWidth;
+    isCssLandscape = isPortraitViewport;
+  }
+
+  function syncViewportControls() {
+    isTouchDevice = detectTouchDevice();
+    syncMobileLandscapeOrientation();
+    const isMobileLandscape = isTouchDevice && root.innerWidth > root.innerHeight;
+    const isLandscapeOverlay = isTouchDevice && (isMobileLandscape || isFullscreenActive);
+
+    if (els.stageWrap) {
+      els.stageWrap.classList.toggle("is-touch-device", isTouchDevice);
+      els.stageWrap.classList.toggle("is-touch-forced", touchMode === "on");
+      els.stageWrap.classList.toggle("is-mobile-landscape", isMobileLandscape);
+      els.stageWrap.classList.toggle("is-landscape-overlay", isLandscapeOverlay);
+      els.stageWrap.classList.toggle("is-fullscreen", isFullscreenActive);
+      els.stageWrap.classList.toggle("is-pseudo-fullscreen", isPseudoFullscreen);
+      els.stageWrap.classList.toggle("is-css-landscape", isCssLandscape);
+      els.stageWrap.classList.toggle("is-screen-locked", isScreenLocked);
+      if (!isFullscreenActive && !isScreenLocked) {
+        els.stageWrap.classList.remove("is-ui-idle");
+      }
+    }
+    if (document.body) {
+      document.body.classList.toggle("psx-immersive", isFullscreenActive);
+      document.body.classList.toggle("psx-screen-locked", isScreenLocked);
+    }
+    if (els.stageFsBtn) {
+      els.stageFsBtn.setAttribute("aria-pressed", isFullscreenActive ? "true" : "false");
+      els.stageFsBtn.setAttribute("aria-label", isFullscreenActive ? "Sair da Tela Cheia" : "Tela Cheia");
+      els.stageFsBtn.title = isFullscreenActive ? "Sair da Tela Cheia (Esc / F)" : "Tela Cheia (F)";
+    }
+    if (els.fsBtnLabel) {
+      els.fsBtnLabel.textContent = isFullscreenActive ? "Sair Tela Cheia" : "Tela Cheia";
+    }
+    if (els.screenLockBtn) {
+      els.screenLockBtn.setAttribute("aria-pressed", isScreenLocked ? "true" : "false");
+      els.screenLockBtn.setAttribute(
+        "aria-label",
+        isScreenLocked
+          ? "Destravar tela (permitir sair da tela cheia)"
+          : "Travar tela (impede sair por toque acidental)"
+      );
+      els.screenLockBtn.title = isScreenLocked
+        ? "Toque para destravar a tela"
+        : "Travar tela (impede saída acidental no mobile)";
+    }
+    if (els.screenLockLabel) {
+      els.screenLockLabel.textContent = isScreenLocked ? "Destravar" : "Travar";
+    }
+    updateToolbarState(Boolean(nostalInstance));
+  }
+
+  async function requestWakeLockSafe() {
+    try {
+      if (root.navigator && root.navigator.wakeLock && typeof root.navigator.wakeLock.request === "function") {
+        wakeLockSentinel = await root.navigator.wakeLock.request("screen");
+        wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
+      }
+    } catch (_) {}
+  }
+
+  function releaseWakeLockSafe() {
+    try {
+      if (wakeLockSentinel) {
+        wakeLockSentinel.release().catch(() => {});
+        wakeLockSentinel = null;
+      }
+    } catch (_) {}
+  }
+
+  async function enterFullscreen() {
+    const target = els.stageWrap || activeCanvas;
+    if (!target) return;
+    isTouchDevice = detectTouchDevice();
+    let nativeOk = false;
+
+    const reqFn = target.requestFullscreen || target.webkitRequestFullscreen;
+    if (typeof reqFn === "function") {
+      try {
+        const res = reqFn.call(target, { navigationUI: "hide" });
+        if (res && typeof res.then === "function") await res;
+        nativeOk = isNativeFullscreenElement(target);
+      } catch (_) {
+        try {
+          const res2 = reqFn.call(target);
+          if (res2 && typeof res2.then === "function") await res2;
+          nativeOk = isNativeFullscreenElement(target);
+        } catch (_) {
+          nativeOk = false;
+        }
+      }
+    }
+
+    isFullscreenActive = true;
+    isPseudoFullscreen = !nativeOk;
+
+    // Mobile / Touch: automatically request horizontal landscape orientation!
+    if (isTouchDevice || touchMode === "on") {
+      try {
+        if (root.screen && root.screen.orientation && typeof root.screen.orientation.lock === "function") {
+          await root.screen.orientation.lock("landscape");
+        }
+      } catch (_) {
+        // Handled cleanly by CSS 90deg horizontal rotation fallback (.is-css-landscape)
+      }
+      await requestWakeLockSafe();
+    }
+
+    syncViewportControls();
+    bumpUiActivity();
+    if (typeof root.requestAnimationFrame === "function") {
+      root.requestAnimationFrame(() => {
+        try { root.dispatchEvent(new Event("resize")); } catch (_) {}
+      });
+    }
+
+    if (!isTouchDevice && activeCanvas) {
+      try { activeCanvas.focus({ preventScroll: true }); } catch (_) {}
+    }
+  }
+
+  async function exitFullscreen(force = false) {
+    if (isScreenLocked && !force) {
+      bumpUiActivity();
+      showLockToast("Tela travada — toque no cadeado para destravar");
+      return false;
+    }
+
+    if (isNativeFullscreenElement()) {
+      try {
+        const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+        if (typeof exitFn === "function") {
+          const res = exitFn.call(document);
+          if (res && typeof res.then === "function") await res;
+        }
+      } catch (_) {}
+    }
+
+    isFullscreenActive = false;
+    isPseudoFullscreen = false;
+    isCssLandscape = false;
+
+    try {
+      if (root.screen && root.screen.orientation && typeof root.screen.orientation.unlock === "function") {
+        root.screen.orientation.unlock();
+      }
+    } catch (_) {}
+
+    try {
+      if (root.navigator && root.navigator.keyboard && typeof root.navigator.keyboard.unlock === "function") {
+        root.navigator.keyboard.unlock();
+      }
+    } catch (_) {}
+
+    releaseWakeLockSafe();
+    syncViewportControls();
+    if (typeof root.requestAnimationFrame === "function") {
+      root.requestAnimationFrame(() => {
+        try { root.dispatchEvent(new Event("resize")); } catch (_) {}
+      });
+    }
+    return true;
+  }
+
+  async function toggleFullscreen() {
+    if (isFullscreenActive) {
+      return exitFullscreen(false);
+    }
+    await enterFullscreen();
+    return true;
+  }
+
+  function setScreenLock(locked, silent = false) {
+    const next = Boolean(locked);
+    if (next === isScreenLocked) return isScreenLocked;
+    isScreenLocked = next;
+
+    if (isScreenLocked) {
+      if (!lockHistoryPushed) {
+        try {
+          root.history.pushState({ psxScreenLock: true }, "", root.location.href);
+          lockHistoryPushed = true;
+        } catch (_) {}
+      }
+      try {
+        if (isFullscreenActive && root.navigator && root.navigator.keyboard && typeof root.navigator.keyboard.lock === "function") {
+          root.navigator.keyboard.lock(["Escape"]).catch(() => {});
+        }
+      } catch (_) {}
+      requestWakeLockSafe();
+      syncViewportControls();
+      bumpUiActivity();
+      if (!silent) {
+        showLockToast("Tela travada · Toque no cadeado para destravar", 2600);
+      }
+    } else {
+      try {
+        if (root.navigator && root.navigator.keyboard && typeof root.navigator.keyboard.unlock === "function") {
+          root.navigator.keyboard.unlock();
+        }
+      } catch (_) {}
+      if (lockHistoryPushed) {
+        lockHistoryPushed = false;
+        try {
+          if (root.history.state && root.history.state.psxScreenLock) {
+            root.history.back();
+          }
+        } catch (_) {}
+      }
+      if (!isFullscreenActive) {
+        releaseWakeLockSafe();
+      }
+      syncViewportControls();
+      bumpUiActivity();
+      if (!silent) {
+        showLockToast("Tela destravada · Agora você pode sair da tela cheia", 2200);
+      }
+    }
+    return isScreenLocked;
+  }
+
   function applyStageVisualSettings() {
     if (!els.stageWrap) return;
     els.stageWrap.classList.toggle("aspect-wide", aspectMode === "16:9");
@@ -193,6 +467,7 @@
       els.touchLayer.classList.toggle("force-on", touchMode === "on");
       els.touchLayer.classList.toggle("force-off", touchMode === "off");
     }
+    syncViewportControls();
   }
 
   function loadScriptTag(src) {
@@ -476,6 +751,8 @@
     isPaused = false;
     isMuted = false;
     isBooting = false;
+    if (isScreenLocked) setScreenLock(false, true);
+    if (isFullscreenActive) await exitFullscreen(true);
     root.__PSX_EMULATOR_ACTIVE = false;
     if (document.body) document.body.classList.remove("psx-running");
     setProgress(-1);
@@ -930,31 +1207,131 @@
 
   function wireTouchOverlay() {
     if (!els.touchLayer) return;
-    const pressed = new Map(); // pointerId -> btnName
+    const pressedButtons = new Map(); // pointerId -> btnName (for non-dpad buttons)
+    const dpadDirections = ["up", "down", "left", "right"];
+    let dpadPointerId = null;
+    let activeDpadDirs = new Set();
+
+    const hapticTap = () => {
+      try {
+        if (root.navigator && typeof root.navigator.vibrate === "function") {
+          root.navigator.vibrate(8);
+        }
+      } catch (_) {}
+    };
+
+    const setVirtualBtn = (btnName, down) => {
+      const node = els.touchLayer.querySelector(`[data-psx-btn="${btnName}"]`);
+      if (node) node.classList.toggle("active", down);
+      if (nostalInstance) {
+        try {
+          if (down) nostalInstance.pressDown(btnName);
+          else nostalInstance.pressUp(btnName);
+        } catch (_) {}
+      }
+    };
+
+    const applyDpadSet = (nextSet) => {
+      let changed = false;
+      for (const d of dpadDirections) {
+        const was = activeDpadDirs.has(d);
+        const now = nextSet.has(d);
+        if (was && !now) {
+          setVirtualBtn(d, false);
+          changed = true;
+        } else if (!was && now) {
+          setVirtualBtn(d, true);
+          changed = true;
+        }
+      }
+      if (changed && nextSet.size > 0) hapticTap();
+      activeDpadDirs = nextSet;
+    };
+
+    const computeDpadDirsFromPoint = (clientX, clientY) => {
+      const dpad = els.touchDpad;
+      if (!dpad) return new Set();
+      const rect = dpad.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const sdx = clientX - cx;
+      const sdy = clientY - cy;
+
+      // Exact coordinate inverse when CSS rotate(90deg) landscape fallback is active
+      const localX = isCssLandscape ? sdy : sdx;
+      const localY = isCssLandscape ? -sdx : sdy;
+      const radius = Math.max(12, Math.min(rect.width, rect.height) * 0.5);
+      const deadzone = radius * 0.2;
+      const next = new Set();
+
+      if (Math.hypot(localX, localY) >= deadzone) {
+        const axisThresh = radius * 0.24;
+        if (localX <= -axisThresh) next.add("left");
+        else if (localX >= axisThresh) next.add("right");
+        if (localY <= -axisThresh) next.add("up");
+        else if (localY >= axisThresh) next.add("down");
+        // Guarantee a direction if outside deadzone along shallow angle
+        if (next.size === 0) {
+          if (Math.abs(localX) >= Math.abs(localY)) next.add(localX > 0 ? "right" : "left");
+          else next.add(localY > 0 ? "down" : "up");
+        }
+      }
+      return next;
+    };
+
+    // 8-way continuous thumb-sliding D-Pad
+    if (els.touchDpad) {
+      els.touchDpad.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dpadPointerId = e.pointerId;
+        if (els.touchDpad.setPointerCapture) {
+          try { els.touchDpad.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        const directBtn = e.target && e.target.closest ? e.target.closest("[data-psx-btn]") : null;
+        const dirs = computeDpadDirsFromPoint(e.clientX, e.clientY);
+        if (dirs.size === 0 && directBtn && dpadDirections.includes(directBtn.dataset.psxBtn)) {
+          dirs.add(directBtn.dataset.psxBtn);
+        }
+        applyDpadSet(dirs);
+      });
+
+      els.touchDpad.addEventListener("pointermove", (e) => {
+        if (dpadPointerId !== e.pointerId) return;
+        e.preventDefault();
+        applyDpadSet(computeDpadDirsFromPoint(e.clientX, e.clientY));
+      });
+
+      const endDpad = (e) => {
+        if (dpadPointerId !== e.pointerId) return;
+        e.preventDefault();
+        dpadPointerId = null;
+        applyDpadSet(new Set());
+      };
+      els.touchDpad.addEventListener("pointerup", endDpad);
+      els.touchDpad.addEventListener("pointercancel", endDpad);
+      els.touchDpad.addEventListener("lostpointercapture", endDpad);
+    }
 
     const releasePointer = (pid) => {
-      const btn = pressed.get(pid);
+      const btn = pressedButtons.get(pid);
       if (!btn) return;
-      pressed.delete(pid);
-      if (nostalInstance) {
-        try { nostalInstance.pressUp(btn); } catch (_) {}
-      }
-      const node = els.touchLayer.querySelector(`[data-psx-btn="${btn}"]`);
-      if (node) node.classList.remove("active");
+      pressedButtons.delete(pid);
+      setVirtualBtn(btn, false);
     };
 
     els.touchLayer.querySelectorAll("[data-psx-btn]").forEach((btnEl) => {
       const btnName = btnEl.dataset.psxBtn;
+      if (dpadDirections.includes(btnName) && els.touchDpad) return; // Handled by 8-way slide D-Pad
       btnEl.addEventListener("pointerdown", (e) => {
         e.preventDefault();
+        e.stopPropagation();
         if (btnEl.setPointerCapture) {
           try { btnEl.setPointerCapture(e.pointerId); } catch (_) {}
         }
-        pressed.set(e.pointerId, btnName);
-        btnEl.classList.add("active");
-        if (nostalInstance) {
-          try { nostalInstance.pressDown(btnName); } catch (_) {}
-        }
+        pressedButtons.set(e.pointerId, btnName);
+        setVirtualBtn(btnName, true);
+        hapticTap();
       });
       const up = (e) => {
         e.preventDefault();
@@ -964,14 +1341,30 @@
       btnEl.addEventListener("pointercancel", up);
       btnEl.addEventListener("lostpointercapture", up);
     });
+
+    const releaseAllTouch = () => {
+      for (const pid of Array.from(pressedButtons.keys())) releasePointer(pid);
+      dpadPointerId = null;
+      if (activeDpadDirs.size) applyDpadSet(new Set());
+    };
+    root.addEventListener("blur", releaseAllTouch);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) releaseAllTouch();
+    });
   }
 
   function wireGlobalKeyboardHelpers() {
-    // Prevent page scroll on Arrow/Space while PS1 canvas is active, and map Space -> Cross (b)
+    // Prevent page scroll on Arrow/Space while PS1 canvas is active, map Space -> Cross (b), and F -> Fullscreen
     window.addEventListener("keydown", (e) => {
-      if (!nostalInstance || isPaused) return;
+      if (!nostalInstance) return;
       const tag = (document.activeElement && document.activeElement.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if ((e.key === "f" || e.key === "F") && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
+      if (isPaused) return;
       if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", " "].includes(e.key) || e.code === "Space") {
         e.preventDefault();
       }
@@ -1189,13 +1582,101 @@
 
     if (els.fsBtn) {
       els.fsBtn.addEventListener("click", () => {
-        const target = els.stageWrap || activeCanvas;
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
-        } else if (target && target.requestFullscreen) {
-          target.requestFullscreen().catch(() => {});
+        toggleFullscreen();
+      });
+    }
+
+    if (els.stageFsBtn) {
+      els.stageFsBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFullscreen();
+      });
+    }
+
+    if (els.screenLockBtn) {
+      els.screenLockBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setScreenLock(!isScreenLocked);
+      });
+    }
+
+    // Accidental touch / context-menu guard while Screen Lock is active + idle UI illumination
+    if (els.stageWrap) {
+      els.stageWrap.addEventListener("contextmenu", (e) => {
+        if (nostalInstance || isFullscreenActive || isScreenLocked) e.preventDefault();
+      });
+      els.stageWrap.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "mouse" && isFullscreenActive) bumpUiActivity();
+      });
+    }
+
+    if (els.screenShell) {
+      els.screenShell.addEventListener("pointerdown", (e) => {
+        if (e.target && e.target.closest && e.target.closest(".psx-stage-overlay-bar")) return;
+        if (isScreenLocked) {
+          e.preventDefault();
+          e.stopPropagation();
+          bumpUiActivity();
+          showLockToast("Tela travada — toque no cadeado para destravar");
+        } else if (isFullscreenActive) {
+          bumpUiActivity();
         }
       });
+    }
+
+    const onFullscreenChange = () => {
+      const nowNative = isNativeFullscreenElement(els.stageWrap);
+      if (!nowNative && isFullscreenActive && !isPseudoFullscreen) {
+        if (isScreenLocked) {
+          // OS forcibly dismissed native fullscreen (e.g., edge swipe) while Screen Lock is ON:
+          // Keep the user safely locked inside immersive pseudo-fullscreen until they unlock the padlock!
+          isPseudoFullscreen = true;
+          isFullscreenActive = true;
+          syncViewportControls();
+          bumpUiActivity();
+          showLockToast("Tela mantida travada — toque no cadeado para destravar");
+          return;
+        }
+        isFullscreenActive = false;
+        isPseudoFullscreen = false;
+        isCssLandscape = false;
+        try {
+          if (root.screen && root.screen.orientation && typeof root.screen.orientation.unlock === "function") {
+            root.screen.orientation.unlock();
+          }
+        } catch (_) {}
+        releaseWakeLockSafe();
+      } else if (nowNative) {
+        isFullscreenActive = true;
+        isPseudoFullscreen = false;
+      }
+      syncViewportControls();
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", onFullscreenChange);
+
+    root.addEventListener("popstate", () => {
+      if (isScreenLocked) {
+        try {
+          root.history.pushState({ psxScreenLock: true }, "", root.location.href);
+          lockHistoryPushed = true;
+        } catch (_) {}
+        bumpUiActivity();
+        showLockToast("Botão Voltar bloqueado — destrave o cadeado primeiro");
+      } else {
+        lockHistoryPushed = false;
+      }
+    });
+
+    const onViewportGeometryChange = () => {
+      syncViewportControls();
+    };
+    root.addEventListener("resize", onViewportGeometryChange);
+    root.addEventListener("orientationchange", onViewportGeometryChange);
+    if (root.screen && root.screen.orientation && typeof root.screen.orientation.addEventListener === "function") {
+      root.screen.orientation.addEventListener("change", onViewportGeometryChange);
     }
 
     // Selectors: BIOS mode, Pad type, Key preset, Filter, Aspect, Touch
@@ -1337,6 +1818,10 @@
     bootFromRemoteUrl,
     handleSelectedFiles,
     syncMemcardToVault,
+    enterFullscreen,
+    exitFullscreen,
+    toggleFullscreen,
+    setScreenLock,
     saveStateToSlot: async (slot = 1) => {
       if (!nostalInstance || !Vault()) throw new Error("Emulador não está em execução.");
       const thumb = await captureLiveThumbnail();
@@ -1379,6 +1864,11 @@
       activeBiosLabel,
       activeGameName,
       fps: fpsCounter.value,
+      isTouchDevice,
+      isFullscreen: isFullscreenActive,
+      isPseudoFullscreen,
+      isCssLandscape,
+      isScreenLocked,
       canvasSize: activeCanvas ? { width: activeCanvas.width, height: activeCanvas.height } : null,
     }),
   };
