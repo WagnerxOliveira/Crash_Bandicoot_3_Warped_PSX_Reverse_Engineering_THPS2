@@ -21,11 +21,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-THIRD-PARTY INTELLECTUAL PROPERTY NOTICE:
-All original game assets, characters, 3D geometry, textures, audio, and code
-from "Crash Bandicoot 3: Warped" (SCUS-94244) and "Spyro the Dragon" remain
-the intellectual property of their respective copyright holders (Naughty Dog /
-Universal Interactive / Sony Computer Entertainment / Insomniac Games /
-Activision). This repository contains only original reverse-engineering tools,
-technical documentation, telemetry, and verification renders derived from a
-user-owned legal disc backup, and does NOT distribute commercial ROM/ISO binaries.
+THIRD-PARTY INTELLECTUAL PROPERTY & OPEN-SOURCE NOTICE:
+1. All original game assets, characters, 3D geometry, textures, audio, and code
+   from "Crash Bandicoot 3: Warped" (SCUS-94244) and "Spyro the Dragon" remain
+   the intellectual property of their respective copyright holders (Naughty Dog /
+   Universal Interactive / Sony Computer Entertainment / Insomniac Games /
+   Activision). This repository contains only original reverse-engineering tools,
+   technical documentation, telemetry, and verification renders derived from a
+   user-owned legal disc backup, and does NOT distribute commercial ROM/ISO or
+   proprietary Sony BIOS binaries.
+2. OpenBIOS (web/assets/bios/openbios.bin): Clean-room open-source PlayStation 1
+   BIOS implementation by the PCSX-Redux authors (Copyright (c) 2019-2026
+   PCSX-Redux authors), distributed under the MIT License
+   (see web/assets/bios/OPENBIOS_LICENSE.txt).

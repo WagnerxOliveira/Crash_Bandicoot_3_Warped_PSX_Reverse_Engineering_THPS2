@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crash Bandicoot 3: Warped (PS1) — Jogue Online · Áudio SPU · Engenharia Reversa THPS2</title>
-  <meta name="description" content="Jogue Crash Bandicoot 3 diretamente no navegador (Fase 3D WebGL nativa + Emulador PS1 WebAssembly), ouça e baixe todos os 974 áudios, assista aos 27 vídeos VIDO e explore a engenharia reversa cirúrgica completa para o THPS2." />
+  <title>Crash Bandicoot 3: Warped (PS1 Real) — Jogue no Navegador · Áudio SPU · Engenharia Reversa THPS2</title>
+  <meta name="description" content="Jogue o verdadeiro Crash Bandicoot 3: Warped (PlayStation 1, 1998, SCUS-94244) direto no navegador via WebAssembly (Libretro PCSX-ReARMed + OpenBIOS MIT + Memory Card .mcr), ouça e baixe todos os 974 áudios, assista aos 27 vídeos VIDO e explore a engenharia reversa cirúrgica completa para o THPS2." />
+  <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
@@ -63,18 +64,19 @@
     <section id="visao-geral" class="hero">
       <div>
         <div class="pill-row">
-          <span class="pill pill-orange">SCUS-94244 · MODE2/2352</span>
+          <span class="pill pill-orange">SCUS-94244 · PLAYSTATION 1 REAL</span>
           <span class="pill pill-green" id="heroTestBadge">15/15 TESTES PASS</span>
-          <span class="pill pill-purple">WEBGL 3D + PS1 WASM JOGÁVEL</span>
+          <span class="pill pill-purple">LIBRETRO PCSX-REARMED WASM + OPENBIOS MIT</span>
         </div>
-        <h1>Crash Bandicoot 3: Warped — Jogue Online &amp; Engenharia Reversa Cirúrgica PS1 &rarr; THPS2</h1>
+        <h1>Crash Bandicoot 3: Warped (PS1) — Jogue o Jogo Real no Navegador &amp; Engenharia Reversa THPS2</h1>
         <p>
-          Jogue diretamente no navegador (<strong>Fase 3D WebGL nativa com modelo e sons originais do PS1</strong> ou
-          <strong>Emulador PlayStation 1 WebAssembly completo</strong>), ouça e baixe todos os <strong>974 áudios</strong>,
-          assista aos <strong>27 streams <code>VIDO</code></strong> e inspecione os <strong>18 ossos + 16 partes soldadas</strong> do skatista Crash para o THPS2.
+          Execute o <strong>verdadeiro <em>Crash Bandicoot 3: Warped</em> de 1998 (<code>SCUS-94244</code>)</strong> diretamente no navegador via
+          <strong>PlayStation 1 WebAssembly</strong> com <strong>OpenBIOS (MIT)</strong>, suporte a <code>.chd</code> (<code>~99 MiB</code>) e <code>.cue+.bin</code>,
+          <strong>Memory Card <code>.mcr</code> persistente</strong>, 4 Save States e controles Teclado/DualShock/Touch — além dos <strong>974 áudios</strong>,
+          <strong>27 vídeos <code>VIDO</code></strong> e os <strong>18 ossos + 16 partes soldadas</strong> do Crash para o THPS2.
         </p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#jogar-crash3">&#9654; Jogar Crash 3 no Navegador</a>
+          <a class="btn btn-primary" href="#jogar-crash3">&#9654; Jogar Crash 3 (PS1 Real)</a>
           <a class="btn btn-cyan" href="#audios-jogo">Ouvir / Baixar 974 Áudios</a>
           <a class="btn" href="#videos-jogo">Vídeos (27 + 3D)</a>
           <a class="btn" id="heroRepoBtn" href="https://github.com/WagnerxOliveira/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2" target="_blank" rel="noopener noreferrer">Código + Docs no GitHub</a>
@@ -84,123 +86,60 @@
         <img src="web/assets/images/04_crash_thps2_tricks_preview.png" alt="Crash executando manobras no rig THPS2" data-lightbox-idx="3" />
         <div class="hero-caption">
           <span>Render real da malha e ossos extraídos do Crash 3 (1,70 m THPS2)</span>
-          <a href="#jogar-crash3">Abrir Arena Jogável &rarr;</a>
+          <a href="#jogar-crash3">Ir para o Console PS1 Real &rarr;</a>
         </div>
       </div>
     </section>
 
     <div class="kpi-grid" id="kpiGrid"></div>
 
-    <!-- SECTION 2: PLAYABLE CRASH 3 ARENA -->
+    <!-- SECTION 2: REAL PLAYSTATION 1 CONSOLE (CRASH BANDICOOT 3: WARPED) -->
     <section id="jogar-crash3">
       <div class="section-header">
         <div>
-          <span class="section-kicker">02 · Jogue Agora em PC, Tablet &amp; Celular (WebGL Nativo 60 FPS + Libretro PCSX-ReARMed WASM)</span>
-          <h2>Arena Jogável: Crash Bandicoot 3 Direto no Navegador</h2>
+          <span class="section-kicker">02 · Console PlayStation 1 Real em WebAssembly (Libretro PCSX-ReARMed + OpenBIOS MIT · Zero Simulação Falsa)</span>
+          <h2>Jogue o Verdadeiro <em>Crash Bandicoot 3: Warped</em> (1998) no Navegador</h2>
           <p class="section-desc">
-            Alterne livremente entre a <strong>Fase 3D WebGL Nativa</strong> (carrega na hora em qualquer navegador usando o modelo <code>SVTX</code> de 35 quadros + sons reais <code>ADIO</code>/<code>MIDI</code> extraídos do disco) e o <strong>Emulador PlayStation 1 Real em WebAssembly</strong> para rodar a ISO completa de 1998.
+            Emulação real de hardware PlayStation 1 (MIPS R3000A, GTE, GPU, SPU e CD-ROM) executando o binário autêntico <code>SCUS_942.44</code> e os <code>42</code> bancos <code>.NSF</code> do disco original — com <strong>OpenBIOS (Licença MIT)</strong> embarcada, cofre persistente <strong>OPFS</strong>, <strong>Memory Card 128 KiB (<code>.mcr</code>)</strong> e <strong>4 Save States</strong>.
           </p>
         </div>
-        <div class="tab-bar" id="playModeTabs" style="margin-bottom:0;">
-          <button class="tab-btn active" data-pmode="webgl">&#9654; Fase 3D WebGL (1 Clique · Offline)</button>
-          <button class="tab-btn" data-pmode="emu">Emulador PS1 Completo (WASM · ISO / BIN / CHD)</button>
-        </div>
+        <span class="pill" id="emuGamepadBadge">Gamepad USB/BT: pronto (plug-and-play)</span>
       </div>
 
-      <!-- MODE 1: NATIVE WEBGL 3D PLAYABLE -->
-      <div class="panel play-shell" id="playPanelWebgl">
+      <div class="panel play-shell" id="playPanelEmu">
+        <!-- Console Control Toolbar -->
         <div class="game-toolbar">
-          <div class="tab-bar" id="gameEraTabs" style="margin-bottom:0;">
-            <button class="tab-btn active" data-era="0">Era 1: Toad Village (Sn0bM)</button>
-            <button class="tab-btn" data-era="1">Era 2: Time Twister (Sn02M)</button>
-            <button class="tab-btn" data-era="2">Era 3: Tomb Time (Sn0iM)</button>
-          </div>
-          <div class="audio-controls">
-            <button class="btn btn-primary" id="gameTopStartBtn">&#9654; Jogar</button>
-            <button class="btn" id="gameRestartBtn">Reiniciar (R)</button>
-            <button class="btn btn-purple" id="gameMusicBtn" aria-pressed="false">Música PS1: Off</button>
-            <button class="btn" id="gameTouchToggleBtn">Touch: Auto</button>
-            <button class="btn btn-cyan" id="gameFsBtn">Tela Cheia</button>
-          </div>
-        </div>
-
-        <div class="game-viewport-wrap" id="gameViewportWrap">
-          <canvas id="crash3GameCanvas" width="960" height="540" aria-label="Viewport 3D WebGL do Crash Bandicoot 3"></canvas>
-
-          <div class="game-hud-bar" aria-live="polite">
-            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-              <span class="hud-pill">Wumpas: <b id="hudWumpa">0</b></span>
-              <span class="hud-pill">Caixas: <b id="hudCrates">0/0</b></span>
-              <span class="hud-pill">Cristal: <b id="hudCrystal">0/1</b></span>
+          <div style="min-width:0; flex: 1 1 300px;">
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+              <span class="pill pill-orange">PS1 REAL · SCUS-94244</span>
+              <span class="pill pill-cyan">NOSTALGIST + PCSX-REARMED WASM</span>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-              <span class="hud-pill">Vidas: <b id="hudLives">4</b></span>
-              <span class="hud-pill">Aku Aku: <b id="hudAku">Sem máscara</b></span>
-              <span class="hud-pill">Tempo: <b id="hudTime">0:00</b></span>
-            </div>
-          </div>
-
-          <div class="game-overlay" id="gameOverlay">
-            <span class="pill pill-orange">MALHA SVTX REAL (35 KEYFRAMES) + SFX ADIO PS1 NATIVOS</span>
-            <h3 id="gameOverlayTitle">Crash Bandicoot 3: Warped — Fase 3D WebGL</h3>
-            <p id="gameOverlayDesc">Quebre as caixas com Giro Tornado, salte sobre TNTs (3-2-1-BOOM), evite as Nitro verdes, colete frutas Wumpa e alcance o Portal Warp do Time Twister.</p>
-            <button class="btn btn-primary" id="gameStartBtn" style="padding:0.7rem 1.4rem; font-size:0.95rem;">&#9654; Iniciar Fase 3D</button>
-          </div>
-
-          <div class="game-touch-layer" id="gameTouchLayer">
-            <div class="touch-joystick" id="gameJoyZone" aria-label="Analógico virtual">
-              <div class="touch-joy-knob" id="gameJoyKnob"></div>
-            </div>
-            <div class="touch-action-btns">
-              <button class="touch-btn touch-btn-spin" id="gameBtnSpin" aria-label="Giro Tornado">GIRAR</button>
-              <button class="touch-btn touch-btn-jump" id="gameBtnJump" aria-label="Pular">PULAR</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="controls-strip">
-          <div class="control-hint-card">
-            <strong>Teclado (PC / Notebook)</strong>
-            <code>WASD</code> ou <code>Setas</code> mover · <code>Espaço</code>/<code>Z</code> pular (duplo) · <code>X</code>/<code>Shift</code> giro · <code>R</code> reiniciar
-          </div>
-          <div class="control-hint-card">
-            <strong>Controle USB / Bluetooth (Gamepad API)</strong>
-            Analógico/D-Pad mover · Botão <code>A / Cruz</code> pular · Botão <code>X / Quadrado</code> girar
-          </div>
-          <div class="control-hint-card">
-            <strong>Celular / Tablet (Multi-Touch)</strong>
-            Joystick virtual à esquerda · Botões grandes <code>GIRAR</code> e <code>PULAR</code> à direita
-          </div>
-        </div>
-      </div>
-
-      <!-- MODE 2: REAL PLAYSTATION 1 EMULATOR (EMULATORJS WASM) -->
-      <div class="panel play-shell" id="playPanelEmu" style="display:none;">
-        <div class="game-toolbar">
-          <div>
-            <span class="pill pill-cyan">LIBRETRO PCSX-REARMED · WEBASSEMBLY PS1</span>
-            <div class="mono" id="emuStatusText" style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;">
-              Pronto: escolha sua imagem de disco (.bin/.chd/.zip/.pbp) ou use a ISO detectada localmente.
+            <div class="mono emu-status-line" id="emuStatusText" aria-live="polite">
+              Pronto: clique no botão verde abaixo (servidor local) ou selecione seu disco .chd / .cue+.bin.
             </div>
           </div>
           <div class="audio-controls">
+            <button class="btn" id="emuPauseBtn" disabled>Pausar</button>
             <button class="btn" id="emuResetBtn" disabled>Reiniciar PS1</button>
-            <button class="btn" id="emuStopBtn" disabled>Encerrar</button>
+            <button class="btn" id="emuMuteBtn" disabled>Som: Ativo</button>
             <button class="btn btn-cyan" id="emuFsBtn" disabled>Tela Cheia</button>
+            <button class="btn" id="emuStopBtn" disabled>Encerrar</button>
           </div>
         </div>
 
+        <!-- Turnkey Local Server Banner (1-Click Real Boot) -->
         <div class="emu-banner" id="emuLocalBanner">
           <div>
-            <strong style="color:#86efac; display:block;">ISO Original Detectada no Servidor Local!</strong>
+            <strong style="color:#86efac; display:block; font-size:0.98rem;">Disco Original Detectado no Servidor Local!</strong>
             <span class="mono" id="emuLocalText" style="font-size:0.8rem; color:var(--text-muted);"></span>
           </div>
-          <button class="btn btn-green" id="emuLocalBootBtn">&#9654; Iniciar Crash 3 PS1 (1 Clique)</button>
+          <button class="btn btn-primary" id="emuLocalBootBtn" style="padding:0.65rem 1.25rem; font-size:0.95rem;">&#9654; Jogar Crash Bandicoot 3: Warped (1 Clique)</button>
         </div>
 
+        <!-- Browser OPFS / FileSystemHandle Vault Banner -->
         <div class="emu-banner emu-banner-purple" id="emuVaultBanner">
           <div>
-            <strong style="color:#d8b4fe; display:block;">ROM Salva no Cofre Local (IndexedDB do Navegador)</strong>
+            <strong style="color:#d8b4fe; display:block;">Disco Salvo no Cofre Persistente do Navegador</strong>
             <span class="mono" id="emuVaultText" style="font-size:0.8rem; color:var(--text-muted);"></span>
           </div>
           <div class="audio-controls">
@@ -209,45 +148,186 @@
           </div>
         </div>
 
+        <!-- Real-Time Streaming / OPFS Progress Bar -->
+        <div class="emu-progress-wrap" id="emuProgressWrap" style="display:none;">
+          <div class="emu-progress-track">
+            <div class="emu-progress-fill" id="emuProgressFill"></div>
+          </div>
+          <div class="mono" id="emuProgressText" style="font-size:0.78rem; color:var(--accent-2); margin-top:0.35rem;"></div>
+        </div>
+
+        <!-- Disc Forensic Diagnostic Banner -->
+        <div class="emu-diag-box" id="emuDiagBox" style="display:none;"></div>
+
+        <!-- Disc Setup Grid (Hidden automatically while playing) -->
         <div class="emu-setup-grid" id="emuSetupBox">
           <div class="emu-dropzone" id="emuDropzone">
-            <span class="pill pill-orange">PASSO RÁPIDO · ARRASTE OU SELECIONE A ROM</span>
-            <strong style="font-size:1rem;">Carregar Imagem PS1 (<code>.bin</code>, <code>.chd</code>, <code>.pbp</code>, <code>.zip</code>, <code>.iso</code>)</strong>
+            <span class="pill pill-orange">CARREGAR DISCO ORIGINAL (100% CLIENT-SIDE)</span>
+            <strong style="font-size:1.02rem;">Selecione ou arraste <code>.chd</code> (99 MiB) ou <code>.cue</code> + <code>.bin</code></strong>
             <p class="dir-desc" style="margin:0;">
-              Seus arquivos rodam <strong>100% localmente na RAM do seu dispositivo</strong> (nada é enviado pela internet). Para <code>Crash Bandicoot - Warped (USA)</code> de pista única, basta selecionar o arquivo <code>.bin</code> (ou ambos <code>.bin</code> + <code>.cue</code>).
+              Nada é enviado pela internet: seu disco roda integralmente na memória do seu navegador. Se enviar apenas o <code>.bin</code> sem <code>.cue</code>, geramos o <code>.cue</code> <code>MODE2/2352</code> automaticamente.
             </p>
             <div class="audio-controls">
-              <label class="btn btn-primary" style="cursor:pointer;">
-                Escolher ROM / ISO
-                <input type="file" id="emuRomInput" multiple accept=".bin,.chd,.pbp,.iso,.zip,.cue" hidden />
-              </label>
-              <label class="btn" style="cursor:pointer;">
-                BIOS PS1 (Opcional)
-                <input type="file" id="emuBiosInput" accept=".bin,.rom" hidden />
+              <button type="button" class="btn btn-primary" id="emuFsPickerBtn">Abrir do Disco (Zero-Copy)</button>
+              <label class="btn btn-cyan" style="cursor:pointer;">
+                Escolher Arquivo(s)
+                <input type="file" id="emuRomInput" multiple accept=".chd,.cue,.bin,.pbp,.iso" hidden />
               </label>
             </div>
-            <div class="mono" id="emuBiosLabel" style="font-size:0.76rem; color:var(--text-muted);">BIOS: HLE integrada ativa (opcionalmente anexe <code>scph5501.bin</code>)</div>
             <label class="mono" style="font-size:0.78rem; display:flex; align-items:center; gap:0.45rem; cursor:pointer;">
-              <input type="checkbox" id="emuSaveVaultCheck" />
-              Salvar no Cofre IndexedDB para abrir com 1 clique depois
+              <input type="checkbox" id="emuSaveVaultCheck" checked />
+              Salvar no Cofre Persistente (OPFS / File Handle) para reabrir em 1 clique
             </label>
+            <div class="emu-bios-row">
+              <div class="mono" id="emuBiosLabel" style="font-size:0.76rem; color:var(--text-muted);">
+                BIOS Padrão: OpenBIOS (PCSX-Redux · Licença MIT Clean-Room · 512 KiB)
+              </div>
+              <div class="audio-controls">
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  Anexar BIOS Retail (Opcional: scph5501.bin)
+                  <input type="file" id="emuBiosInput" accept=".bin,.rom" hidden />
+                </label>
+                <button type="button" class="btn btn-sm" id="emuBiosClearBtn">Usar OpenBIOS MIT</button>
+              </div>
+            </div>
           </div>
 
-          <div class="panel" style="background:var(--bg-code); box-shadow:none;">
-            <h3 style="margin-top:0;"><span>Como Jogar o Jogo Completo de 1998</span><span class="pill pill-green">Zero ROMs no Git</span></h3>
-            <p class="dir-desc" style="margin-bottom:0.65rem;">
-              <strong>1. No PC local (1 Clique Automático com Threads WASM):</strong> rode o servidor dedicado incluído no repositório e ele detecta automaticamente o seu <code>Crash Bandicoot - Warped (USA).bin</code> fora do Git:
+          <div class="panel" style="background:var(--bg-code); box-shadow:none; display:flex; flex-direction:column; gap:0.7rem;">
+            <h3 style="margin:0;"><span>3 Formas Reais de Jogar</span><span class="pill pill-green">Zero ROMs no Git</span></h3>
+            <p class="dir-desc" style="margin:0;">
+              <strong>1. PC Local / Wi-Fi LAN (1 Clique · 100% Offline):</strong> execute <code>JOGAR_CRASH_3.bat</code> (ou o comando abaixo) — ele detecta automaticamente seu <code>.chd</code> / <code>.cue+.bin</code> fora do Git:
             </p>
-            <pre class="code-block" style="margin:0 0 0.75rem;">python Tools/start_play_server.py --port 8765</pre>
-            <p class="dir-desc" style="margin-bottom:0.45rem;">
-              <strong>2. No GitHub Pages / Celular / Tablet:</strong> selecione o arquivo <code>.bin</code>, <code>.chd</code> ou <code>.zip</code> no quadro ao lado. No celular/tablet, o EmulatorJS exibe o DualShock virtual na tela automaticamente.
+            <pre class="code-block" style="margin:0;">python Tools/start_play_server.py --open --lan</pre>
+            <p class="dir-desc" style="margin:0;">
+              <strong>2. Compactar para <code>.chd</code> lossless (<code>272 MiB &rarr; 99 MiB</code>):</strong>
             </p>
-            <div class="code-block" style="font-size:0.75rem;">DualShock PS1 Padrão · Teclado: Setas (D-Pad) | Z (Cruz/Pular) | X (Quadrado/Girar) | A (Triângulo/HUD) | Enter (Start)</div>
+            <pre class="code-block" style="margin:0;">python Tools/prepare_crash3_disc.py --download-chdman</pre>
+            <details class="emu-remote-details">
+              <summary class="mono" style="cursor:pointer; font-size:0.8rem; color:var(--accent-2); font-weight:700;">
+                3. Carregar de URL Privada (Backup Pessoal HTTPS/CORS — R2 / S3 / NAS)
+              </summary>
+              <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:0.55rem;">
+                <input type="url" id="emuRemoteRomInput" class="input-box" placeholder="https://seu-bucket-privado/Crash3.chd" />
+                <input type="url" id="emuRemoteBiosInput" class="input-box" placeholder="(Opcional) https://seu-bucket-privado/scph5501.bin" />
+                <button type="button" class="btn btn-cyan btn-sm" id="emuRemoteLoadBtn" style="align-self:flex-start;">&#9654; Carregar do Backup Privado</button>
+              </div>
+            </details>
           </div>
         </div>
 
+        <!-- Live PlayStation 1 Viewport + Custom Multi-Touch DualShock -->
         <div class="emu-stage-wrap" id="emuStageWrap">
-          <iframe id="psxEmuFrame" allow="autoplay; fullscreen; gamepad; focus-without-user-activation" title="Emulador PlayStation 1 WebAssembly"></iframe>
+          <div class="emu-telemetry-bar" id="emuTelemetryBar"></div>
+          <div class="psx-screen-shell">
+            <div id="psxCanvasMount"></div>
+            <div class="psx-crt-overlay" aria-hidden="true"></div>
+          </div>
+
+          <!-- Responsive Multi-Touch DualShock Controls (Mobile / Tablet / Toggleable) -->
+          <div class="psx-touch-layer" id="psxTouchLayer" aria-label="Controle Virtual DualShock">
+            <div class="psx-touch-top-row">
+              <button type="button" class="psx-shoulder-btn" data-psx-btn="l">L1</button>
+              <div style="display:flex; gap:0.45rem;">
+                <button type="button" class="psx-meta-btn" data-psx-btn="select">SELECT</button>
+                <button type="button" class="psx-meta-btn" data-psx-btn="start">START</button>
+              </div>
+              <button type="button" class="psx-shoulder-btn" data-psx-btn="r">R1</button>
+            </div>
+            <div class="psx-touch-bottom-row">
+              <div class="psx-dpad">
+                <button type="button" class="psx-dpad-btn dpad-up" data-psx-btn="up" aria-label="Cima">&#9650;</button>
+                <button type="button" class="psx-dpad-btn dpad-left" data-psx-btn="left" aria-label="Esquerda">&#9664;</button>
+                <button type="button" class="psx-dpad-btn dpad-right" data-psx-btn="right" aria-label="Direita">&#9654;</button>
+                <button type="button" class="psx-dpad-btn dpad-down" data-psx-btn="down" aria-label="Baixo">&#9660;</button>
+              </div>
+              <div class="psx-face-pad">
+                <button type="button" class="psx-face-btn face-tri" data-psx-btn="x" aria-label="Triângulo">&#9651;</button>
+                <button type="button" class="psx-face-btn face-sq" data-psx-btn="y" aria-label="Quadrado">&#9633;</button>
+                <button type="button" class="psx-face-btn face-cir" data-psx-btn="a" aria-label="Círculo">&#9675;</button>
+                <button type="button" class="psx-face-btn face-x" data-psx-btn="b" aria-label="Cruz">&#10005;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Console Options Bar -->
+        <div class="emu-options-bar">
+          <label class="emu-opt-field">
+            <span>BIOS</span>
+            <select id="emuBiosModeSelect" class="input-box">
+              <option value="auto" selected>Auto (Retail &rarr; OpenBIOS MIT)</option>
+              <option value="openbios">Forçar OpenBIOS (MIT)</option>
+              <option value="hle">Fallback HLE Embutida</option>
+            </select>
+          </label>
+          <label class="emu-opt-field">
+            <span>Controle PS1</span>
+            <select id="emuPadTypeSelect" class="input-box">
+              <option value="standard" selected>PS1 Digital (Padrão)</option>
+              <option value="dualshock">DualShock (Analógico)</option>
+            </select>
+          </label>
+          <label class="emu-opt-field">
+            <span>Teclado</span>
+            <select id="emuKeyPresetSelect" class="input-box">
+              <option value="arrows" selected>Setas + Z/X/C/A</option>
+              <option value="wasd">WASD + J/K/L/I</option>
+            </select>
+          </label>
+          <label class="emu-opt-field">
+            <span>Vídeo</span>
+            <select id="emuVideoFilterSelect" class="input-box">
+              <option value="sharp" selected>Pixel Sharp (Nítido)</option>
+              <option value="smooth">Suave (Bilinear)</option>
+              <option value="crt">CRT Scanlines</option>
+            </select>
+          </label>
+          <label class="emu-opt-field">
+            <span>Proporção</span>
+            <select id="emuAspectSelect" class="input-box">
+              <option value="4:3" selected>4:3 Original PS1</option>
+              <option value="16:9">16:9 Expandido</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-sm" id="emuTouchToggleBtn">Touch: Auto</button>
+        </div>
+
+        <!-- Memory Card 1 (128 KiB .mcr) + 4 Save State Slots -->
+        <div class="emu-saves-panel">
+          <div class="emu-memcard-bar">
+            <div>
+              <strong style="display:block; font-size:0.9rem;">Memory Card PS1 — Slot 1 (<code>128 KiB .mcr</code> · Compatível com DuckStation / RetroArch)</strong>
+              <span class="mono" id="emuMcStatus" style="font-size:0.78rem; color:var(--text-muted);">Memory Card 1: 128 KiB pronto</span>
+            </div>
+            <div class="audio-controls">
+              <button type="button" class="btn btn-sm btn-cyan" id="emuMcExportBtn">&darr; Exportar .MCR</button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                &uarr; Importar .MCR / .SRM
+                <input type="file" id="emuMcImportInput" accept=".mcr,.srm,.mcd,.bin" hidden />
+              </label>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                &uarr; Carregar .STATE
+                <input type="file" id="emuStateImportInput" accept=".state" hidden />
+              </label>
+            </div>
+          </div>
+          <div class="state-slots-grid" id="emuStateSlotsWrap"></div>
+        </div>
+
+        <!-- Controls Reference Strip -->
+        <div class="controls-strip">
+          <div class="control-hint-card">
+            <strong>Teclado (PC / Notebook)</strong>
+            <code>Setas</code> D-Pad · <code>Z</code> / <code>Espaço</code> Cruz (Pular) · <code>X</code> Quadrado (Girar) · <code>C</code> Círculo (Agachar) · <code>A</code> Triângulo (HUD) · <code>Enter</code> Start · <code>Q</code>/<code>E</code> L1/R1
+          </div>
+          <div class="control-hint-card">
+            <strong>Controle USB / Bluetooth (Gamepad API)</strong>
+            Plug-and-play Xbox / DualSense / DualShock 4 · Mapeamento PS1 automático (selecione <em>DualShock</em> acima para analógico)
+          </div>
+          <div class="control-hint-card">
+            <strong>Celular / Tablet (Multi-Touch)</strong>
+            D-Pad + <code>✕ □ ○ △</code> + <code>L1 / R1 / START / SELECT</code> exibidos automaticamente em telas touch (ou clique em <em>Touch</em>)
+          </div>
         </div>
       </div>
     </section>
@@ -677,7 +757,8 @@
   <script src="web/js/data.js"></script>
   <script src="web/js/media_data.js"></script>
   <script src="web/js/psx_media_engine.js"></script>
-  <script src="web/js/crash3_webgl_game.js"></script>
+  <script src="web/js/psx_disc_inspector.js"></script>
+  <script src="web/js/psx_storage_vault.js"></script>
   <script src="web/js/psx_emulator_bridge.js"></script>
   <script src="web/js/app.js"></script>
 </body>

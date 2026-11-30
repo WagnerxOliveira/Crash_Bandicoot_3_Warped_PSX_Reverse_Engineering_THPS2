@@ -26,20 +26,21 @@
   <img src="web/assets/images/10_psx_tim_and_color0_bug_comparison.png" width="49%" alt="Comparação visual de correção do bug COLOR_0 e paletas TIM" />
 </p>
 
-> Veja todas as **12 pranchas em alta resolução**, além da **Arena Jogável 3D no Navegador** (Fase WebGL nativa + Emulador PS1 WASM), dos **974 áudios**, **30 vídeos**, inspetor dos 18 ossos e simulador de memória do PC na [**Página Web Showcase**](https://wagnerxoliveira.github.io/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2/).
+> Veja todas as **12 pranchas em alta resolução**, além do **Console PlayStation 1 Real em WebAssembly** (rodando o verdadeiro *Crash Bandicoot 3: Warped* de 1998 via `pcsx_rearmed` + `OpenBIOS MIT`), dos **974 áudios**, **30 vídeos**, inspetor dos 18 ossos e simulador de memória do PC na [**Página Web Showcase**](https://wagnerxoliveira.github.io/Crash_Bandicoot_3_Warped_PSX_Reverse_Engineering_THPS2/).
 
 ---
 
-## Jogue *Crash Bandicoot 3* Direto no Navegador (`#jogar-crash3`)
+## Jogue o Verdadeiro *Crash Bandicoot 3: Warped* (1998) no Navegador (`#jogar-crash3`)
 
-A nova interface web responsiva (**Desktop, Tablet e Mobile**, `v2.0.0`) traz duas formas complementares de jogar diretamente no navegador:
+A partir da **`v3.0.0`**, o antigo mini-game procedural WebGL foi **completamente removido** e substituído pelo **console PlayStation 1 real em WebAssembly** (**Nostalgist.js + Libretro `pcsx_rearmed` WASM**), executando o executável MIPS R3000A original (`SCUS_942.44`) e os `42` bancos `.NSF` do disco autêntico:
 
-1. **Modo 1 — Fase 3D WebGL 1.0 Nativa (Play Instantâneo Offline / GitHub Pages):**
-   - Motor próprio em JavaScript puro + WebGL 1.0 ([`web/js/crash3_webgl_game.js`](web/js/crash3_webgl_game.js)) alimentado pelo ativo binário compacto `CR3M` extraído das malhas originais `SVTX` do Crash (`web/assets/models/crash3_playable.bin`, **`372.008` B** / **`363,3 KiB`** com `35` keyframes de `Cr10V`/`CrR0V`/`CrS1V`/`CJU1V` e `web/assets/models/crash3_atlas.png`, **`88.784` B** / **`86,7 KiB`**).
-   - **3 Eras jogáveis**, caixas Wumpa, TNT (`3-2-1-BOOM`), Nitro, Máscara Aku Aku, Cristal Roxo e Portal Time Twister, com **SFX `ADIO` reais + trilhas `VAB/SEQ` do PS1** e controles por **Teclado**, **Gamepad API** e **Joystick/Botões Multi-Touch** automáticos em celulares e tablets.
-2. **Modo 2 — Emulador PlayStation 1 Completo (`EmulatorJS pcsx_rearmed` WASM):**
-   - Carrega o disco original do próprio usuário em um `iframe` isolado ([`web/emulator.html`](web/emulator.html)) gerenciado por [`web/js/psx_emulator_bridge.js`](web/js/psx_emulator_bridge.js) com cofre local em **IndexedDB** (`crash3_psx_rom_vault`) ou autodetecção via servidor local:
-   - Execute `python Tools/start_play_server.py --port 8765` para servir a página com **`COOP: same-origin` + `COEP: credentialless`** (`SharedArrayBuffer`), suporte a HTTP **`Range 206`** e endpoint somente leitura `/local-rom/status` que detecta automaticamente a imagem `.bin`/`.chd`/`.iso`/`.pbp`/`.zip` do seu disco sem copiar ROMs nem BIOS comerciais para o Git.
+- **BIOS Legal Out-of-the-Box:** Embarca o **OpenBIOS (PCSX-Redux · Licença MIT Clean-Room · `512 KiB`)** em [`web/assets/bios/openbios.bin`](web/assets/bios/openbios.bin), validado empiricamente no *Crash 3: Warped* (boot → logos → título → jogo + Memory Card `128 KiB`), com suporte prioritário à BIOS retail do próprio usuário (`scph5501.bin`, `scph1001.bin`, `psxonpsp660.bin`) se fornecida.
+- **Formato `.CHD` Lossless (`-63,5%` menor) + `.CUE/.BIN` Inteligente:** [`Tools/prepare_crash3_disc.py`](Tools/prepare_crash3_disc.py) converte `Crash Bandicoot - Warped (USA).cue/.bin` (`271,92 MiB`) para `Crash Bandicoot - Warped (USA).chd` (**`99,24 MiB`**, `chdman verify PASS`). No navegador, [`web/js/psx_disc_inspector.js`](web/js/psx_disc_inspector.js) também suporta `.cue + .bin`, gera `.cue` `MODE2/2352` sintético para `.bin` isolado, `.pbp` e `.iso`.
+- **Memory Card PS1 Real (`128 KiB .mcr`) & 4 Save States:** Auto-sincronização persistente em [`web/js/psx_storage_vault.js`](web/js/psx_storage_vault.js) (**OPFS** em blocos de `4 MiB` + **File System Access API Zero-Copy** + fallback **IndexedDB em chunks**), com botões de **Exportar/Importar `.mcr`** (compatível com DuckStation/RetroArch/PS1) e **4 slots de Save State com thumbnail**.
+- **3 Formas Reais de Jogar (Zero ROMs/BIOS proprietárias no Git):**
+  1. **PC Local / Wi-Fi LAN (1 Clique · 100% Offline):** execute [`JOGAR_CRASH_3.bat`](JOGAR_CRASH_3.bat) (ou `python Tools/start_play_server.py --open --lan`) — o runtime WASM local (`3,12 MiB` em `web/assets/psx_runtime/`) e o seu `.chd`/`.cue+.bin` fora do Git são detectados automaticamente (`boot ~3,3 s`).
+  2. **GitHub Pages / Celular / Tablet (BYOR 100% Client-Side):** arraste seu `.chd` (`~99 MiB`) ou `.cue + .bin` na zona do console (controles DualShock Multi-Touch, Gamepad API USB/Bluetooth e Teclado integrados).
+  3. **URL Privada de Backup Pessoal:** suporte opcional a endpoint HTTPS/CORS próprio (Cloudflare R2 / S3 / NAS residencial).
 
 ---
 
@@ -88,9 +89,9 @@ Leia a análise completa com tabelas de todos os 9 estágios medidos em [**`Docs
 | Diretório / Arquivo | Finalidade |
 | :--- | :--- |
 | [**`Docs/`**](Docs/00_INDICE_E_FINALIDADE_DOS_ARQUIVOS.md) | Série técnica completa (`00_` a `09_`) documentando disco ISO, formato NSD/NSF, VRAM/TIM, TGEO/WGEO, áudio SPU/XA/Spyro, rig THPS2, memória do PC, auditoria de bugs/testes e reprodutibilidade. |
-| [**`Tools/`**](Tools/) | Scripts Python portáveis e reproduzíveis para extração ISO/NSF, rigging THPS2, Blender Z-up, telemetria Win32, auditoria `15/15 PASS`, bancos multimídia web, empacotamento `CR3M` jogável (`build_playable_crash3_asset.py`) e servidor local com COOP/COEP + `Range` (`start_play_server.py`). |
+| [**`Tools/`**](Tools/) | Scripts Python/JS portáveis para extração ISO/NSF, rigging THPS2, Blender Z-up, telemetria Win32, auditoria `15/15 PASS`, bancos multimídia web, conversão lossless `.chd` (`prepare_crash3_disc.py`), cache offline WASM (`setup_local_psx_runtime.py`), servidor local/LAN (`start_play_server.py`) e suítes automatizadas `test_psx_unit_and_server.py` (`4/4`) + `test_psx_browser_e2e.mjs` (`7/7`). |
 | [**`Specs_And_Reports/`**](Specs_And_Reports/) | Todos os `17` relatórios técnicos (`.txt`, `.md`, `.json`) contendo hierarquia dos 18 ossos, retargeting THPS2/THUG/Mixamo/Unity/Unreal, `145` costuras, `.gitignore` recomendado e telemetria real Win32. |
-| [**`web/`**](web/) + [**`index.html`**](index.html) | Aplicação Web showcase responsiva (**Desktop, Tablet e Mobile**, HTML/CSS/JS + WebGL 1.0) no GitHub Pages com **Arena Jogável** (Fase 3D WebGL + ponte `EmulatorJS pcsx_rearmed`), **`974` áudios reproduzíveis com download `.WAV`/`.MID`**, **`27` streams `VIDO` + `3` `.webm`**, inspetor 18 ossos, laboratório de memória e `12` pranchas PNG. |
+| [**`web/`**](web/) + [**`index.html`**](index.html) | Aplicação Web showcase responsiva (**Desktop, Tablet e Mobile**, HTML/CSS/JS + WebAssembly) no GitHub Pages com **Console PlayStation 1 Real** (`Nostalgist.js + pcsx_rearmed WASM`, `OpenBIOS MIT`, cofre **OPFS**, Memory Card `.mcr`, 4 Save States e DualShock Touch/Gamepad), **`974` áudios reproduzíveis com download `.WAV`/`.MID`**, **`27` streams `VIDO` + `3` `.webm`**, inspetor 18 ossos, laboratório de memória e `12` pranchas PNG. |
 
 > Consulte [`Docs/00_INDICE_E_FINALIDADE_DOS_ARQUIVOS.md`](Docs/00_INDICE_E_FINALIDADE_DOS_ARQUIVOS.md) para ver a lista individual de cada arquivo `.py`, `.md`, `.txt`, `.json` e `.png` e sua respectiva finalidade.
 

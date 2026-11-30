@@ -1047,8 +1047,18 @@
 
     // Live UI/Scope Loop
     let scopeBuf = new Uint8Array(512);
+    let audioIdlePainted = false;
     function tickAudioVisuals() {
+      if (window.__PSX_EMULATOR_ACTIVE) {
+        setTimeout(() => requestAnimationFrame(tickAudioVisuals), 500);
+        return;
+      }
       const st = E.getState();
+      if (!st.playing && audioIdlePainted) {
+        setTimeout(() => requestAnimationFrame(tickAudioVisuals), 250);
+        return;
+      }
+      audioIdlePainted = !st.playing;
       const dur = st.duration || 0;
       const cur = E.getCurrentTime();
       if (!scrubbing && dur > 0) {
@@ -1181,6 +1191,7 @@
       if (timerId) clearInterval(timerId);
       if (!playing || !decoded) return;
       timerId = setInterval(() => {
+        if (window.__PSX_EMULATOR_ACTIVE || document.hidden) return;
         frameIdx = (frameIdx + 1) % decoded.frames.length;
         paintCurrentFrame();
       }, Math.max(25, Math.round(1000 / fps)));
@@ -1316,122 +1327,54 @@
   }
 
   function initPlayArena() {
-    const modeTabs = document.getElementById("playModeTabs");
-    const panelWebgl = document.getElementById("playPanelWebgl");
-    const panelEmu = document.getElementById("playPanelEmu");
-    if (!modeTabs || !panelWebgl || !panelEmu) return;
-
-    const G = window.Crash3WebGLGame;
     const Emu = window.PSXEmulatorBridge;
+    if (!Emu) return;
 
-    if (G) {
-      G.mount({
-        canvas: document.getElementById("crash3GameCanvas"),
-        overlay: document.getElementById("gameOverlay"),
-        overlayTitle: document.getElementById("gameOverlayTitle"),
-        overlayDesc: document.getElementById("gameOverlayDesc"),
-        startBtn: document.getElementById("gameStartBtn"),
-        hudWumpa: document.getElementById("hudWumpa"),
-        hudCrates: document.getElementById("hudCrates"),
-        hudCrystal: document.getElementById("hudCrystal"),
-        hudLives: document.getElementById("hudLives"),
-        hudAku: document.getElementById("hudAku"),
-        hudTime: document.getElementById("hudTime"),
-        joyZone: document.getElementById("gameJoyZone"),
-        joyKnob: document.getElementById("gameJoyKnob"),
-        touchJump: document.getElementById("gameBtnJump"),
-        touchSpin: document.getElementById("gameBtnSpin"),
-      });
-
-      const startHandler = () => G.start();
-      document.getElementById("gameStartBtn")?.addEventListener("click", startHandler);
-      document.getElementById("gameTopStartBtn")?.addEventListener("click", startHandler);
-      document.getElementById("gameRestartBtn")?.addEventListener("click", () => G.restart());
-
-      const eraTabs = document.getElementById("gameEraTabs");
-      if (eraTabs) {
-        eraTabs.addEventListener("click", (e) => {
-          const b = e.target.closest("[data-era]");
-          if (!b) return;
-          eraTabs.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          G.setEra(Number(b.dataset.era));
-        });
-      }
-
-      const musicBtn = document.getElementById("gameMusicBtn");
-      if (musicBtn) {
-        musicBtn.addEventListener("click", () => {
-          const on = G.toggleMusic();
-          musicBtn.textContent = `Música PS1: ${on ? "On" : "Off"}`;
-          musicBtn.classList.toggle("btn-primary", on);
-          musicBtn.setAttribute("aria-pressed", String(on));
-        });
-      }
-
-      const touchLayer = document.getElementById("gameTouchLayer");
-      const touchToggle = document.getElementById("gameTouchToggleBtn");
-      let touchMode = "auto"; // auto | on | off
-      if (touchLayer && touchToggle) {
-        touchToggle.addEventListener("click", () => {
-          touchMode = touchMode === "auto" ? "on" : (touchMode === "on" ? "off" : "auto");
-          touchLayer.classList.toggle("force-on", touchMode === "on");
-          touchLayer.classList.toggle("force-off", touchMode === "off");
-          touchToggle.textContent = touchMode === "auto" ? "Touch: Auto" : (touchMode === "on" ? "Touch: On" : "Touch: Off");
-        });
-      }
-
-      const fsBtn = document.getElementById("gameFsBtn");
-      const vpWrap = document.getElementById("gameViewportWrap");
-      if (fsBtn && vpWrap) {
-        fsBtn.addEventListener("click", () => {
-          if (document.fullscreenElement) {
-            document.exitFullscreen().catch(() => {});
-          } else if (vpWrap.requestFullscreen) {
-            vpWrap.requestFullscreen().catch(() => {});
-          }
-        });
-      }
-    }
-
-    if (Emu) {
-      Emu.mount({
-        iframe: document.getElementById("psxEmuFrame"),
-        stageWrap: document.getElementById("emuStageWrap"),
-        setupBox: document.getElementById("emuSetupBox"),
-        status: document.getElementById("emuStatusText"),
-        localBanner: document.getElementById("emuLocalBanner"),
-        localText: document.getElementById("emuLocalText"),
-        localBtn: document.getElementById("emuLocalBootBtn"),
-        vaultBanner: document.getElementById("emuVaultBanner"),
-        vaultText: document.getElementById("emuVaultText"),
-        vaultPlayBtn: document.getElementById("emuVaultBootBtn"),
-        vaultClearBtn: document.getElementById("emuVaultClearBtn"),
-        dropzone: document.getElementById("emuDropzone"),
-        romInput: document.getElementById("emuRomInput"),
-        biosInput: document.getElementById("emuBiosInput"),
-        biosLabel: document.getElementById("emuBiosLabel"),
-        saveVaultCheck: document.getElementById("emuSaveVaultCheck"),
-        resetBtn: document.getElementById("emuResetBtn"),
-        stopBtn: document.getElementById("emuStopBtn"),
-        fsBtn: document.getElementById("emuFsBtn"),
-      });
-    }
-
-    modeTabs.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-pmode]");
-      if (!b) return;
-      modeTabs.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      const mode = b.dataset.pmode;
-      panelWebgl.style.display = mode === "webgl" ? "block" : "none";
-      panelEmu.style.display = mode === "emu" ? "block" : "none";
-      if (mode === "emu" && G) {
-        G.pause();
-        if (window.PSXMediaEngine) window.PSXMediaEngine.stopBackgroundMidi();
-      } else if (mode === "webgl" && G && G.getStats().status === "playing") {
-        G.resume();
-      }
+    Emu.mount({
+      canvasMount: document.getElementById("psxCanvasMount"),
+      stageWrap: document.getElementById("emuStageWrap"),
+      setupBox: document.getElementById("emuSetupBox"),
+      status: document.getElementById("emuStatusText"),
+      progressWrap: document.getElementById("emuProgressWrap"),
+      progressFill: document.getElementById("emuProgressFill"),
+      progressText: document.getElementById("emuProgressText"),
+      diagBox: document.getElementById("emuDiagBox"),
+      telemetryBar: document.getElementById("emuTelemetryBar"),
+      gamepadBadge: document.getElementById("emuGamepadBadge"),
+      localBanner: document.getElementById("emuLocalBanner"),
+      localText: document.getElementById("emuLocalText"),
+      localBtn: document.getElementById("emuLocalBootBtn"),
+      vaultBanner: document.getElementById("emuVaultBanner"),
+      vaultText: document.getElementById("emuVaultText"),
+      vaultPlayBtn: document.getElementById("emuVaultBootBtn"),
+      vaultClearBtn: document.getElementById("emuVaultClearBtn"),
+      dropzone: document.getElementById("emuDropzone"),
+      fsPickerBtn: document.getElementById("emuFsPickerBtn"),
+      romInput: document.getElementById("emuRomInput"),
+      biosInput: document.getElementById("emuBiosInput"),
+      biosClearBtn: document.getElementById("emuBiosClearBtn"),
+      biosLabel: document.getElementById("emuBiosLabel"),
+      saveVaultCheck: document.getElementById("emuSaveVaultCheck"),
+      remoteRomInput: document.getElementById("emuRemoteRomInput"),
+      remoteBiosInput: document.getElementById("emuRemoteBiosInput"),
+      remoteLoadBtn: document.getElementById("emuRemoteLoadBtn"),
+      pauseBtn: document.getElementById("emuPauseBtn"),
+      resetBtn: document.getElementById("emuResetBtn"),
+      muteBtn: document.getElementById("emuMuteBtn"),
+      stopBtn: document.getElementById("emuStopBtn"),
+      fsBtn: document.getElementById("emuFsBtn"),
+      biosModeSelect: document.getElementById("emuBiosModeSelect"),
+      padTypeSelect: document.getElementById("emuPadTypeSelect"),
+      keyPresetSelect: document.getElementById("emuKeyPresetSelect"),
+      videoFilterSelect: document.getElementById("emuVideoFilterSelect"),
+      aspectSelect: document.getElementById("emuAspectSelect"),
+      touchToggleBtn: document.getElementById("emuTouchToggleBtn"),
+      touchLayer: document.getElementById("psxTouchLayer"),
+      mcStatus: document.getElementById("emuMcStatus"),
+      mcExportBtn: document.getElementById("emuMcExportBtn"),
+      mcImportInput: document.getElementById("emuMcImportInput"),
+      stateSlotsWrap: document.getElementById("emuStateSlotsWrap"),
+      stateImportInput: document.getElementById("emuStateImportInput"),
     });
   }
 

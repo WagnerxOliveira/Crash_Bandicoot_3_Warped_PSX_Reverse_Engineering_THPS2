@@ -1,5 +1,20 @@
 # Changelog — Engenharia Reversa Crash Bandicoot 3 (PS1) -> THPS2
 
+## [v3.0.0] — Console PlayStation 1 Real em WebAssembly (*Crash Bandicoot 3: Warped* Autêntico no Navegador)
+- **Remoção Completa do Mini-Game Inventado (`crash3_webgl_game.js`, `crash3_playable.bin`, `web/emulator.html`, `build_playable_crash3_asset.py`):**
+  - A seção `#jogar-crash3` ([`index.html`](index.html), [`web/css/style.css`](web/css/style.css), [`web/js/app.js`](web/js/app.js)) agora entrega **direta e exclusivamente o console PlayStation 1 real em WebAssembly**, rodando o executável autêntico `SCUS_942.44` e os `42` `.NSF` originais de 1998.
+- **Novo Motor PlayStation 1 Real (`Nostalgist.js + Libretro pcsx_rearmed` WASM + `OpenBIOS MIT`):**
+  - Reescrita completa de [`web/js/psx_emulator_bridge.js`](web/js/psx_emulator_bridge.js) com runtime offline-first (`web/assets/psx_runtime/`, `3,12 MiB` via [`Tools/setup_local_psx_runtime.py`](Tools/setup_local_psx_runtime.py)) e fallback automático para jsDelivr CDN no GitHub Pages.
+  - Embarcado **OpenBIOS (PCSX-Redux · Licença MIT Clean-Room · `524.288 B`)** em [`web/assets/bios/openbios.bin`](web/assets/bios/openbios.bin) (+ [`OPENBIOS_LICENSE.txt`](web/assets/bios/OPENBIOS_LICENSE.txt)), validado empiricamente em *Crash Bandicoot 3: Warped* (boot → logos → tela de título → jogo + Memory Card `128 KiB`), mantendo prioridade automática para BIOS retail do próprio usuário (`scph5501.bin` etc.).
+  - Otimização crítica de compositor WebGL (`body.psx-running` removendo `backdrop-filter`, `border-radius + overflow: hidden` e `radial-gradient` durante a emulação + pausa automática dos loops ociosos de `audioScopeCanvas` e `vidoMainCanvas`), eliminando *GPU ReadPixels stall* (`0 FPS` → **`37–40 FPS`** em headless SwiftShader e `60 Hz` em GPU real).
+- **Pipeline Lossless `.CHD` (`-63,5%`) + Inspetor Forense Client-Side + Cofre OPFS / Memory Card `.MCR`:**
+  - Novo [`Tools/prepare_crash3_disc.py`](Tools/prepare_crash3_disc.py) validando `MODE2/2352` / `CD001` / `SCUS_942.44` e convertendo `.cue+.bin` (`285.130.608 B` / `271,92 MiB`) para `.chd` v5 (`104.058.228 B` / `99,24 MiB`, `chdman verify PASS`).
+  - Novo [`web/js/psx_disc_inspector.js`](web/js/psx_disc_inspector.js) validando cabeçalhos em `< 5 ms` (`<= 64 KiB`), normalizando `.cue`, sintetizando `.cue` `MODE2/2352` para `.bin` isolado e validando BIOS `512 KiB`.
+  - Novo [`web/js/psx_storage_vault.js`](web/js/psx_storage_vault.js) com **OPFS** em blocos de `4 MiB`, **File System Access API Zero-Copy**, fallback **IndexedDB em chunks**, **Memory Card Slot 1 (`131.072 B` / `.mcr` exportável/importável)**, **4 Save States** com thumbnail via `nostalgist.screenshot()` e suporte opcional a **URL Privada de Backup Pessoal**.
+- **Servidor Turnkey Local/Wi-Fi LAN & Suítes Automatizadas (`4/4` Unit + `7/7` E2E Chrome Real):**
+  - [`Tools/start_play_server.py`](Tools/start_play_server.py) corrigido e acelerado (whitelist `.zip` corrigida, pareamento `.cue+.bin`, prioridade `.chd`, `GET/HEAD Range 206`, `TCP_NODELAY` + chunks `4 MiB` reduzindo boot local de `31,5 s` → **`3,3 s`**, flags `--lan` e `--open`) + lançadores [`JOGAR_CRASH_3.bat`](JOGAR_CRASH_3.bat) e [`JOGAR_CRASH_3.ps1`](JOGAR_CRASH_3.ps1).
+  - Adicionadas suítes reproduzíveis [`Tools/test_psx_unit_and_server.py`](Tools/test_psx_unit_and_server.py) (`4/4 PASS`) e [`Tools/test_psx_browser_e2e.mjs`](Tools/test_psx_browser_e2e.mjs) (`7/7 PASS` em Google Chrome real via Playwright, incluindo modo offline local e simulação GitHub Pages BYOR).
+
 ## [v2.0.0] — Redesign Responsivo Multi-Dispositivo + Arena Jogável no Navegador (`#jogar-crash3`)
 - **Identidade Visual Moderna & 100% Responsiva ([`index.html`](index.html), [`web/css/style.css`](web/css/style.css), [`web/js/app.js`](web/js/app.js)):**
   - Tipografia editorial (`Space Grotesk` + `Plus Jakarta Sans` + `JetBrains Mono`) sobre tema escuro *Time Twister* com vidro translúcido, hierarquia Play-First (`Hero -> #jogar-crash3 -> #audios-jogo -> #videos-jogo -> #galeria -> #skatista-thps2 -> #memoria-pc -> #extracao -> #pipeline -> #auditoria-repo`) e grids fluidos `minmax(min(100%, ...), 1fr)`.

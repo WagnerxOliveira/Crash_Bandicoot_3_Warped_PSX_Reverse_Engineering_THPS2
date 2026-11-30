@@ -1,10 +1,17 @@
-# Ignora binarios comerciais, caches Python, dumps brutos e diretorios de runtime
+# Ignora binarios comerciais, ROMs/BIOS proprietarias, saves, caches Python e runtimes baixados localmente
 *.bin
 *.cue
+*.chd
+*.pbp
 *.iso
 *.img
 *.mdf
 *.mds
+*.zip
+*.rom
+*.mcr
+*.srm
+*.state
 *.nsf
 *.nsd
 *.wad
@@ -26,13 +33,15 @@
 *.wav
 *.fbx
 
+Tools/bin/
+web/assets/psx_runtime/
 __pycache__/
 *.pyc
 *.pyo
 .DS_Store
 Thumbs.db
 
-# Permite especificamente os JSONs tecnicos, scripts, galeria PNG e bancos compactos Web do showcase
+# Permite especificamente os JSONs tecnicos, scripts, galeria PNG, bancos compactos Web e OpenBIOS MIT clean-room
 !Specs_And_Reports/*.json
 !Tools/*.py
 !web/assets/images/*.png
@@ -43,6 +52,6 @@ Thumbs.db
 !web/assets/media/audio/*.xa
 !web/assets/media/video/*.bin
 !web/assets/media/video/*.webm
-!web/assets/models/
-!web/assets/models/crash3_playable.bin
-!web/assets/models/crash3_atlas.png
+!web/assets/bios/
+!web/assets/bios/openbios.bin
+!web/assets/bios/OPENBIOS_LICENSE.txt
