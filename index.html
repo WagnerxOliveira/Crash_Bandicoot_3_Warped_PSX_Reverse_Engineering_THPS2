@@ -148,10 +148,10 @@
           </div>
         </div>
 
-        <!-- 1-Click Remote Private Backup Banner (?romUrl=... / Cloudflare R2 / S3) -->
+        <!-- 1-Click Remote Private Backup Banner (?romUrl=... / Cloudflare Worker / R2 / S3) -->
         <div class="emu-banner emu-banner-cyan" id="emuRemoteBanner">
           <div>
-            <strong style="color:#7dd3fc; display:block; font-size:0.98rem;">Backup Remoto Pronto (Cloudflare R2 / URL Privada)!</strong>
+            <strong style="color:#7dd3fc; display:block; font-size:0.98rem;">Backup Remoto Pronto (Cloudflare Worker / R2 / URL Privada)!</strong>
             <span class="mono" id="emuRemoteBannerText" style="font-size:0.8rem; color:var(--text-muted);"></span>
           </div>
           <div class="audio-controls">
@@ -216,7 +216,7 @@
             <pre class="code-block" style="margin:0;">python Tools/prepare_crash3_disc.py --download-chdman</pre>
             <details class="emu-remote-details" id="emuRemoteDetails">
               <summary class="mono" style="cursor:pointer; font-size:0.8rem; color:var(--accent-2); font-weight:700;">
-                3. Carregar de URL Privada (Backup Pessoal HTTPS/CORS — Cloudflare R2 / S3 / NAS)
+                3. Carregar de URL Privada (Backup Pessoal HTTPS/CORS — Cloudflare Worker + Google Drive / R2 / S3)
               </summary>
               <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:0.55rem;">
                 <input type="url" id="emuRemoteRomInput" class="input-box" placeholder="https://pub-xxxx.r2.dev/Crash3_Warped_USA.chd" />

@@ -206,22 +206,35 @@
     });
   }
 
+  function isLocalHostOrLan() {
+    const h = (root.location && root.location.hostname) || "";
+    return (
+      h === "127.0.0.1" ||
+      h === "localhost" ||
+      /^192\.168\./.test(h) ||
+      /^10\./.test(h) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(h)
+    );
+  }
+
   async function ensureNostalgistLoaded() {
     if (root.Nostalgist) return runtimeMode;
     if (cachedScriptPromise) return cachedScriptPromise;
 
     cachedScriptPromise = (async () => {
-      // Probe local offline runtime first
-      try {
-        const probe = await fetch(`${LOCAL_RUNTIME_BASE}/pcsx_rearmed_libretro.wasm`, { method: "HEAD", cache: "no-store" });
-        if (probe.ok) {
-          await loadScriptTag(`${LOCAL_RUNTIME_BASE}/nostalgist.umd.js`);
-          if (root.Nostalgist) {
-            runtimeMode = "local-offline";
-            return runtimeMode;
+      // Probe local offline runtime only when served from localhost / LAN (avoids 404 noise on GitHub Pages)
+      if (isLocalHostOrLan()) {
+        try {
+          const probe = await fetch(`${LOCAL_RUNTIME_BASE}/pcsx_rearmed_libretro.wasm`, { method: "HEAD", cache: "no-store" });
+          if (probe.ok) {
+            await loadScriptTag(`${LOCAL_RUNTIME_BASE}/nostalgist.umd.js`);
+            if (root.Nostalgist) {
+              runtimeMode = "local-offline";
+              return runtimeMode;
+            }
           }
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
 
       // Fallback to pinned jsDelivr CDN (GitHub Pages / remote)
       await loadScriptTag(CDN_NOSTALGIST);
@@ -865,14 +878,7 @@
 
   async function probeLocalServer() {
     if (!els.localBanner) return;
-    const h = root.location.hostname || "";
-    const isLocalHostOrLan =
-      h === "127.0.0.1" ||
-      h === "localhost" ||
-      /^192\.168\./.test(h) ||
-      /^10\./.test(h) ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(h);
-    if (!isLocalHostOrLan) {
+    if (!isLocalHostOrLan()) {
       els.localBanner.style.display = "none";
       return;
     }

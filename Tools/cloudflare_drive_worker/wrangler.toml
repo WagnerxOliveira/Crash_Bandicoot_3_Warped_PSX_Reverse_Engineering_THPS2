@@ -1,0 +1,12 @@
+name = "crash3-drive-proxy"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ROM_FILENAME = "Crash3_Warped_USA.chd"
+ALLOWED_ORIGINS = "https://wagnerxoliveira.github.io,http://127.0.0.1:8765,http://localhost:8765"
+
+# IMPORTANT: Never commit your private GDRIVE_FILE_ID to Git!
+# Configure it as a Cloudflare Worker secret/variable:
+#   npx wrangler secret put GDRIVE_FILE_ID
+# Or in Cloudflare Dashboard -> Workers & Pages -> crash3-drive-proxy -> Settings -> Variables and Secrets.

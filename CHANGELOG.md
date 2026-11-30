@@ -1,5 +1,12 @@
 # Changelog — Engenharia Reversa Crash Bandicoot 3 (PS1) -> THPS2
 
+## [v3.2.0] — Template Cloudflare Worker Gratuito (Zero Cartão) para Google Drive + Zero 404 no GitHub Pages
+- **Proxy Streaming CORS Grátis (`Tools/cloudflare_drive_worker/` — [`worker.js`](Tools/cloudflare_drive_worker/worker.js), [`wrangler.toml`](Tools/cloudflare_drive_worker/wrangler.toml), [`README.md`](Tools/cloudflare_drive_worker/README.md)):**
+  - Permite reproduzir seu backup pessoal `.chd` hospedado no **Google Drive (15 GB grátis, zero cartão)** através do **Cloudflare Workers Plano Free (100.000 req/dia, \$0, zero cartão)** em streaming puro Web Streams (`Cache-Control: private, no-store`, suporte a `HEAD` e `Range 206`).
+  - Resolve automaticamente a tela de confirmação de antivírus > 25 MB do Google Drive (`drive.usercontent.google.com/download` + formulário `uuid`/`confirm` + cookies), restringe CORS estritamente via `ALLOWED_ORIGINS` e mantém `GDRIVE_FILE_ID` exclusivamente como *Secret* criptografado fora do Git.
+- **Eliminado 404 cosmético no GitHub Pages ([`web/js/psx_emulator_bridge.js`](web/js/psx_emulator_bridge.js), [`index.html`](index.html)):**
+  - `ensureNostalgistLoaded()` agora só sonda o runtime offline local (`web/assets/psx_runtime/`) quando servido em `localhost` ou rede privada LAN, indo direto ao CDN `jsDelivr` no GitHub Pages (zero 404s no console).
+
 ## [v3.1.0] — Banner 1-Clique Nuvem (`?romUrl=...`), Auto-Cache OPFS & Assistente Cloudflare R2
 - **Experiência 1-Clique de Qualquer Lugar (`#emuRemoteBanner` em [`index.html`](index.html), [`web/css/style.css`](web/css/style.css), [`web/js/psx_emulator_bridge.js`](web/js/psx_emulator_bridge.js), [`web/js/app.js`](web/js/app.js)):**
   - Ao abrir o site com `?romUrl=https://...` (ou com URL pessoal já salva no `localStorage`), exibe automaticamente o banner azul no topo com botão **"▶ Jogar Crash 3 da Nuvem (1 Clique)"**.
